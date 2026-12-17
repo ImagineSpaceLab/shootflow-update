@@ -1802,7 +1802,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
 /* ================= 基础 ================= */
 const $ = id => document.getElementById(id);
 let toastTimer = null;
-function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'), 2200); }
+function toast(msg,ms){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'), ms||2200); } // V118 可指定时长
 function esc(s){ return String(s==null?'':s).replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^_+|_+$/g,''); }
 function fmtSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; if(b<1073741824)return (b/1048576).toFixed(1)+' MB'; return (b/1073741824).toFixed(2)+' GB'; }
 function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -1833,7 +1833,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261217-117'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261217-118'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -4244,7 +4244,7 @@ async function openFolder(){
   }
   window.Android.openFolder();
 }
-async function syncToFolder(quiet){
+async function syncToFolder(quiet,onProg){ // V118 onProg(done,total)
   if(!(window.Android && typeof window.Android.syncFolderStart==='function')){
     toast('当前环境不支持文件夹同步，请使用安卓 APK 或用 ZIP 导出'); return;
   }
@@ -4266,8 +4266,10 @@ async function syncToFolder(quiet){
         for(const a of ANGLES){ const p=photos[it.id+'#'+a.k]; if(p) items.push({rel:base+'/'+ib+a.sfx+'.jpg', id:it.id+'#'+a.k, ts:p.ts, blob:p.blob}); }
       }
     }
-    let added=0, updated=0, skipped=0, failed=0;
+    let added=0, updated=0, skipped=0, failed=0, doneN=0, sinceYield=0;
     for(const it of items){
+      doneN++;
+      if(onProg && (doneN===1 || doneN%5===0 || doneN===items.length)) onProg(doneN,items.length);
       const old=map[it.id];
       if(old===it.ts || old===(it.ts+'|'+it.rel)){ skipped++; continue; } // 未变化则跳过（增量核心；V113 记录含路径，改号后必重写新路径）
       try{
@@ -4275,9 +4277,12 @@ async function syncToFolder(quiet){
         const b64=base64FromArrayBuffer(buf);
         const CH=512*1024; let ok=true;
         for(let i=0;i<b64.length;i+=CH){ if(!window.Android.syncFolderWrite(it.rel, b64.substr(i,CH))){ ok=false; break; } }
-        if(ok){ map[it.id]=it.ts+'|'+it.rel; if(old===undefined) added++; else updated++; }
+        if(ok){ map[it.id]=it.ts+'|'+it.rel; if(old===undefined) added++; else updated++;
+          if((added+updated)%300===0){ try{ localStorage.setItem('sp_syncMap', JSON.stringify(map)); }catch(_){} } // V118 定期落盘，中断可续
+        }
         else failed++;
       }catch(e){ failed++; }
+      if(++sinceYield>=8){ sinceYield=0; await new Promise(r=>setTimeout(r,0)); } // V118 节流让出主线程，进度条能刷新
     }
     window.Android.syncFolderFinish();
     try{ localStorage.setItem('sp_syncMap', JSON.stringify(map)); }catch(_){}
@@ -4285,7 +4290,8 @@ async function syncToFolder(quiet){
     const hint=$('syncPathHint');
     if(hint) hint.innerHTML='上次同步：'+new Date().toLocaleString()+' · 新增 '+added+' · 更新 '+updated+' · 跳过 '+skipped+(failed?(' · 失败 '+failed):'');
     if(!quiet) toast('同步完成：新增 '+added+' · 更新 '+updated+(failed?(' · 失败 '+failed):''));
-  }catch(e){ toast('同步失败：'+e.message); }
+    return {added,updated,skipped,failed,total:items.length};
+  }catch(e){ if(!quiet) toast('同步失败：'+e.message); throw e; }
 }
 function checkSyncGuard(){
   const banner=$('syncGuard'); if(!banner) return;
@@ -4460,15 +4466,35 @@ async function exportBackup(){
 function importBackup(){ $('backupInput').click(); }
 function importOldBackup(){ $('oldBackupInput').click(); } // V116 老版迁移：合并导入
 let __oldScan=null, __failedItems=[];
-function __setBackupProg(t){ const a=$('backupProgress'); if(a) a.textContent=t; const b=$('oldScanProgress'); if(b) b.textContent=t; }
+// V118 全程可视进度：文字+进度条+已用时心跳（1 秒刷新，证明没卡死）
+let __prog={text:'',pct:-1,t0:0,timer:null};
+function __renderProg(){
+  const el=__prog.t0?('（已用 '+Math.round((Date.now()-__prog.t0)/1000)+' 秒，请勿关闭 App）'):'';
+  const html=__prog.text
+    ? '<div>'+escHtml(__prog.text+el)+'</div>'
+      +(__prog.pct>=0?'<div class="progress" style="margin:6px 0 2px;"><i style="width:'+Math.max(0,Math.min(100,__prog.pct))+'%"></i></div><div>'+Math.round(__prog.pct)+'%</div>':'')
+    : '';
+  const a=$('backupProgress'); if(a) a.innerHTML=html;
+  const b=$('oldScanProgress'); if(b) b.innerHTML=html;
+}
+function __setBackupProg(t,pct){ __prog.text=t||''; __prog.pct=(pct==null?-1:pct); __renderProg(); }
+function __progStart(){ __prog.t0=Date.now(); clearInterval(__prog.timer); __prog.timer=setInterval(__renderProg,1000); }
+function __progStop(){ clearInterval(__prog.timer); __prog.timer=null; __prog.t0=0; }
 // V117 导入核心：items=[{name,getBlob()}]，逐卷解压导入逐卷释放，单卷失败记录后继续
+let __importing=false;
 async function importBackupItems(items,mode){
   const merge=(mode==='merge');
+  if(__importing){ toast('正在导入中，请等当前进度走完'); return null; }
   try{ await ensureJSZip(); }catch(e){ toast('压缩组件加载失败，请检查网络'); return null; }
+  __importing=true; __progStart();
+  const t0=Date.now(), warn=[];
   let first=true, cnt=0, setCnt=0, used=0, skipped=0; const failed=[];
+  const paint=()=>new Promise(r=>setTimeout(r,30)); // 让进度文字先画出来再干重活
+  try{
   for(let fi=0; fi<items.length; fi++){
     const it=items[fi];
-    __setBackupProg('正在导入第 '+(fi+1)+'/'+items.length+' 个：'+it.name+' …');
+    const basePct=items.length?fi/items.length*70:70;
+    __setBackupProg('正在导入第 '+(fi+1)+'/'+items.length+' 个分卷：'+it.name+' …',basePct);
     try{
       const blob=await it.getBlob();
       const zip=await JSZip.loadAsync(blob);
@@ -4499,9 +4525,11 @@ async function importBackupItems(items,mode){
         first=false;
       }
       const phFolder=zip.folder('photos');
-      for(const name in phFolder.files){
-        const zf=phFolder.files[name]; if(zf.dir) continue;
-        if(!/\.jpg$/i.test(name)) continue;
+      const names=Object.keys(phFolder.files).filter(n=>!phFolder.files[n].dir&&/\.jpg$/i.test(n));
+      let pi=0;
+      for(const name of names){
+        pi++;
+        const zf=phFolder.files[name];
         const id0=name.replace(/^photos\//,'').replace(/\.jpg$/i,'');
         let id=id0, type='angle', itemId=null, setId='';
         if(id0.endsWith('#overall')){ id=id0.replace(/#overall$/,'#ov_a1'); type='overall'; setId=id0.replace(/#overall$/,''); }
@@ -4509,35 +4537,61 @@ async function importBackupItems(items,mode){
           setId=(data.sets||[]).find(s=>s.items&&s.items.some(x=>x.id===itemId))?.id||''; }
         else if(id0.endsWith('#ov_a1')||id0.endsWith('#ov_a2')){ type='overall'; setId=id0.split('#')[0]; }
         else if(/#a[12]$/.test(id0)){ type='angle'; itemId=id0.split('#')[0]; setId=(data.sets||[]).find(s=>s.items&&s.items.some(x=>x.id===itemId))?.id||''; }
-        if(merge && photos[id]){ skipped++; continue; }
-        const pblob=await zf.async('blob');
-        await putPhoto({id,blob:pblob,ts:Date.now(),type,setId,itemId}); cnt++;
+        if(!(merge && photos[id])){
+          const pblob=await zf.async('blob');
+          await putPhoto({id,blob:pblob,ts:Date.now(),type,setId,itemId});
+          photos[id]={id,blob:pblob,ts:Date.now(),type,setId,itemId}; cnt++;
+        }else skipped++;
+        if(pi%25===0){
+          __setBackupProg('正在导入第 '+(fi+1)+'/'+items.length+' 个分卷（本卷照片 '+pi+'/'+names.length+'，已新增 '+cnt+' 张）…',
+            basePct+(items.length?pi/Math.max(1,names.length)*70/items.length:0));
+          await new Promise(r=>setTimeout(r,0));
+        }
       }
       used++;
     }catch(e){ failed.push({item:it,index:fi,err:String(e&&e.message||e)}); console.error('导入失败',it.name,e); }
     await new Promise(r=>setTimeout(r,0));
   }
-  await refreshData();
-  if(merge){ try{ if(autoSyncEnabled && LOCAL_APP) await syncToFolder(true); }catch(_){} }
-  __setBackupProg('');
-  return {cnt,setCnt,used,skipped,failed,total:items.length,merge};
+  // V118 收尾分阶段报进度；任一阶段出错也绝不吞掉、绝不停在「导入中」
+  __setBackupProg('分卷导入完成，正在刷新清单与照片索引（照片多时需一会儿）…',72); await paint();
+  try{ await refreshData(); }catch(e){ warn.push('刷新索引失败：'+(e&&e.message||e)+'，重启 App 后会自动恢复'); console.error(e); }
+  if(merge && autoSyncEnabled && LOCAL_APP){
+    __setBackupProg('正在把照片同步到归档文件夹…',75); await paint();
+    try{
+      let lastUi=0;
+      await syncToFolder(true,(done,total)=>{
+        const now=Date.now(); if(now-lastUi<200 && done<total) return; lastUi=now;
+        __setBackupProg('正在同步到归档文件夹：'+done+'/'+total+' 张照片…',75+(total?done/total*24:24));
+      });
+    }catch(e){ warn.push('同步到归档文件夹未完成：'+(e&&e.message||e)+'，照片已在 App 内，可稍后手动同步'); console.error(e); }
+  }
+  __setBackupProg('导入完成 ✓',100);
+  return {cnt,setCnt,used,skipped,failed,total:items.length,merge,warn,
+          secs:Math.max(1,Math.round((Date.now()-t0)/1000))};
+  }finally{ __importing=false; __progStop(); }
 }
 function __reportImport(r){
-  if(!r) return;
+  if(!r){ __setBackupProg(''); return; }
   __failedItems=r.failed.map(f=>f.item);
   let msg=r.merge
-    ? ('老版迁移完成：并入 '+r.setCnt+' 个套装、新增 '+r.cnt+' 张照片'+(r.skipped?'，已有 '+r.skipped+' 张保留未覆盖':'')+'（成功 '+r.used+'/'+r.total+' 个分卷）。请核对套装与照片，确认前老版先别删')
-    : ('已恢复 '+r.setCnt+' 个套装、'+r.cnt+' 张照片（成功 '+r.used+'/'+r.total+' 个分卷）');
+    ? ('老版迁移完成 ✓ 并入 '+r.setCnt+' 个套装、新增 '+r.cnt+' 张照片'+(r.skipped?'，已有 '+r.skipped+' 张保留未覆盖':'')+'（成功 '+r.used+'/'+r.total+' 个分卷，用时约 '+r.secs+' 秒）。请核对套装与照片，确认前老版先别删')
+    : ('恢复完成 ✓ '+r.setCnt+' 个套装、'+r.cnt+' 张照片（成功 '+r.used+'/'+r.total+' 个分卷，用时约 '+r.secs+' 秒）');
   if(r.failed.length) msg+='\n⚠ '+r.failed.length+' 个文件失败：第 '+r.failed.map(f=>(f.index+1)).join('、')+' 个（'+r.failed[0].item.name+' 等），点「续导失败的分卷」重试';
-  toast(msg);
+  if(r.warn&&r.warn.length) msg+='\n⚠ '+r.warn.join('；');
+  toast(msg,8000);
+  // V118 结果常驻面板，不靠一闪而过的 toast
   const area=$('oldScanArea');
-  if(area && r.failed.length) area.innerHTML='<button class="btn warn block" onclick="retryFailedOldBackup()">↻ 续导失败的 '+r.failed.length+' 个分卷</button><div class="hint" id="oldScanProgress" style="font-weight:600;min-height:18px;"></div>';
+  if(area) area.innerHTML='<div class="hint" style="line-height:1.8;font-weight:600;">'+escHtml(msg).replace(/\n/g,'<br/>')+'</div>'
+    +(r.failed.length?'<button class="btn warn block" style="margin-top:6px;" onclick="retryFailedOldBackup()">↻ 续导失败的 '+r.failed.length+' 个分卷</button>':'')
+    +'<div class="hint" id="oldScanProgress" style="font-weight:600;min-height:18px;"></div>';
+  const bp=$('backupProgress'); if(bp) bp.innerHTML='<div>'+escHtml(msg).replace(/\n/g,'<br/>')+'</div>';
 }
-async function retryFailedOldBackup(){ if(__failedItems.length) __reportImport(await importBackupItems(__failedItems,'merge')); }
+async function retryFailedOldBackup(){ if(__failedItems.length){ try{ __reportImport(await importBackupItems(__failedItems,'merge')); }catch(e){ __setBackupProg(''); toast('续导失败：'+(e&&e.message||e),6000); } } }
 async function onBackupPicked(input,mode){
   const files=Array.from(input.files||[]); input.value=''; if(!files.length) return;
   const items=files.map(f=>({name:f.name,getBlob:async()=>f}));
-  __reportImport(await importBackupItems(items,mode));
+  try{ __reportImport(await importBackupItems(items,mode)); }
+  catch(e){ __setBackupProg(''); toast('导入失败：'+(e&&e.message||e)+'，可重新导入（已有照片自动跳过）',6000); }
 }
 // V117 一键扫描：原生扫老版备份目录，列出后一次全部合并导入
 function __fmtSize(n){ if(!n) return '大小未知'; return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'; }
@@ -4576,7 +4630,8 @@ async function importScannedOldBackups(){
     if(!r.ok) throw new Error('读取文件失败（'+r.status+'）');
     return await r.blob();
   }}));
-  __reportImport(await importBackupItems(items,'merge'));
+  try{ __reportImport(await importBackupItems(items,'merge')); }
+  catch(e){ __setBackupProg(''); toast('导入失败：'+(e&&e.message||e)+'，可重新导入（已有照片自动跳过）',6000); }
 }
 
 let __clearArmed=false;
@@ -5353,7 +5408,7 @@ function renderWeekBar(){
 setTimeout(function(){ if(window.renderWeekBar)renderWeekBar(); },900);
 </script>
 <script>/* ===== V108：OCR 攻坚 / 每日清单 / 分享战报 / 应用内 APK 更新 ===== */
-var APP_VERSION_CODE=15, APP_VERSION_NAME='2.4-pro';
+var APP_VERSION_CODE=16, APP_VERSION_NAME='2.5-pro';
 var VERSION_JSON_URL='https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/version.json';
 
 /* ---------- 日期工具 ---------- */
@@ -6330,9 +6385,10 @@ function sweepSyncOrphans(){
   return orphans.length;
 }
 var _syncToFolderV113=syncToFolder;
-syncToFolder=async function(quiet){
-  await _syncToFolderV113(quiet);
+syncToFolder=async function(quiet,onProg){ // V118 透传进度回调
+  const r=await _syncToFolderV113(quiet,onProg);
   try{ sweepSyncOrphans(); }catch(_){}
+  return r;
 };
 </script>
 
