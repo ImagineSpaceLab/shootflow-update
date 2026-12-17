@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6-pro",
-  "minVersionCode": 7,
-  "apkUrl": "https://github.com/Janzhang0621/shootflow-update/releases/download/v109/shootflow-pro-v109.apk",
-  "apkUrlAlt": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v109.apk",
-  "notes": "V109：更新入口合并为一个「检查更新」，一次查全部；修复更新源拉不到的问题（自动换备选地址）。"
+  "versionCode": 8,
+  "versionName": "1.7-pro",
+  "minVersionCode": 8,
+  "apkUrl": "https://github.com/Janzhang0621/shootflow-update/releases/download/v110/shootflow-pro-v110.apk",
+  "apkUrlAlt": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v110.apk",
+  "notes": "V110：修复更新逻辑——检查更新三路比版本取最新，CDN 缓存旧版不再误判已是最新；装新版后不再被旧在线缓存盖住界面。"
 }
