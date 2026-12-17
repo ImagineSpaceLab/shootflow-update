@@ -1,15 +1,15 @@
 {
-  "versionCode": 14,
-  "versionName": "2.3-pro",
-  "minVersionCode": 14,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v116.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v116.apk",
+  "versionCode": 15,
+  "versionName": "2.4-pro",
+  "minVersionCode": 15,
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v117.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v117.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v116.apk",
-    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v116.apk",
-    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v116.apk",
-    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v116.apk",
-    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v116.apk"
+    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v117.apk",
+    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v117.apk",
+    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v117.apk",
+    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v117.apk",
+    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v117.apk"
   ],
-  "notes": "V116：数据管理新增「从老版迁移」，老版备份合并导入不清空现有数据，附三步引导。"
+  "notes": "V117：老版迁移一键扫描导入（89 个分卷一次导完），修复文件多选，失败可续导。"
 }
