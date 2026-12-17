@@ -2,7 +2,7 @@
   "versionCode": 9,
   "versionName": "1.8-pro",
   "minVersionCode": 9,
-  "apkUrl": "https://github.com/Janzhang0621/shootflow-update/releases/download/v111/shootflow-pro-v111.apk",
-  "apkUrlAlt": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v111.apk",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v111.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v111.apk",
   "notes": "V111 大精简：定时邮件修复（配置不再被清空、错过周五自动补发）；拍照提速；数据管理精简；苹果风主题；更新页只留一个检查更新；分享改报表图片。"
 }
