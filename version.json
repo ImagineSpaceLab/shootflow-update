@@ -1,15 +1,15 @@
 {
-  "versionCode": 18,
-  "versionName": "2.7-pro",
-  "minVersionCode": 18,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v120.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v120.apk",
+  "versionCode": 19,
+  "versionName": "2.8-pro",
+  "minVersionCode": 19,
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v121.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v121.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v120.apk",
-    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v120.apk",
-    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v120.apk",
-    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v120.apk",
-    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v120.apk"
+    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v121.apk",
+    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v121.apk",
+    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v121.apk",
+    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v121.apk",
+    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v121.apk"
   ],
-  "notes": "V120：清单管理移入设置「配置套装清单」，可改名（归档文件夹同步改名）和删除清单；首页与套装页不再放删除按钮。"
+  "notes": "V121：统计口径修正——照片按张数显示，完成率按套装算（整体照拍到即完成，单品不进分母）；首页精简为今日概览+扫码开拍+未完成套装+最近拍摄。"
 }
