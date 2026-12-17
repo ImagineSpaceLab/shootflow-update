@@ -1,8 +1,15 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8-pro",
-  "minVersionCode": 9,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v111.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v111.apk",
-  "notes": "V111 大精简：定时邮件修复（配置不再被清空、错过周五自动补发）；拍照提速；数据管理精简；苹果风主题；更新页只留一个检查更新；分享改报表图片。"
+  "versionCode": 10,
+  "versionName": "1.9-pro",
+  "minVersionCode": 10,
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v112.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v112.apk",
+  "apkUrls": [
+    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v112.apk",
+    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v112.apk",
+    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v112.apk",
+    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v112.apk",
+    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v112.apk"
+  ],
+  "notes": "V112 应用内一键自动更新：打开 App 自动检查，有新版顶部横幅点一下自动下载安装，不用再手动下载 APK。"
 }
