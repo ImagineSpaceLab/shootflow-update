@@ -1131,7 +1131,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
     </div>
     <div class="toolbar home-toolbar">
       <select id="listSel" class="list-sel" onchange="onListSelChange()" title="按清单筛选"><option value="">全部 (0)</option></select>
-      <input type="text" class="search" id="searchInput" placeholder="搜索 套装 AS 号…" oninput="renderSetList()" />
+      <input type="text" class="search" id="searchInput" placeholder="搜索 套装 AS 号…" oninput="if(window.scheduleRenderSetList127)scheduleRenderSetList127();else renderSetList()" />
       <button class="btn" onclick="resetSearch()" title="清除搜索与筛选条件">✕ 清除</button>
     </div>
     <div class="muted" id="listHint" style="margin-top:4px;"></div>
@@ -1840,7 +1840,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261218-126'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261218-127'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -1980,6 +1980,12 @@ function overallPhoto(setId){ for(const a of ANGLES){ const p=photos[setId+'#ov_
 function setThumbPhoto(s){
   for(const a of ANGLES){ const p=photos[s.id+'#ov_'+a.k]; if(p) return p; }
   for(const it of (s.items||[])) for(const a of ANGLES){ const p=photos[it.id+'#'+a.k]; if(p) return p; }
+  return null;
+}
+/* V127：同上回退顺序，但带照片 id，供列表懒加载 + objectURL 缓存复用 */
+function setThumbEntry(s){
+  for(const a of ANGLES){ const id=s.id+'#ov_'+a.k; if(photos[id]) return {pid:id,p:photos[id]}; }
+  for(const it of (s.items||[])) for(const a of ANGLES){ const id=it.id+'#'+a.k; if(photos[id]) return {pid:id,p:photos[id]}; }
   return null;
 }
 function itemCount(itId){ let n=0; for(const a of ANGLES) if(photos[itId+'#'+a.k]) n++; return n; }
@@ -2710,9 +2716,10 @@ async function renderSetList(){
     const badge = setState(s)==='done'?'<span class="badge done">✅ 已完成</span>': setState(s)==='doing'?'<span class="badge doing">进行中</span>':'<span class="badge todo">未开始</span>';
     const n = (s.items||[]).length;
     const div=document.createElement('div'); div.className='set-item';
-    // V124：缩略图取图回退 整体正面->反面->单品照（优先轻量 thumb），都没有才留统一框底占位；加载失败 onerror 移除 img 退回占位框
-    const ov=setThumbPhoto(s);
-    const thumbHtml = ov ? `<img src="${urlOf(ov.thumb||ov.blob)}" alt="" onerror="this.onerror=null;this.remove();" />` : '';
+    // V127：缩略图懒加载——渲染时不塞 src（旧版一页 50 张全量立即解码是卡顿真因），
+    // 只挂 data-pid，由 IntersectionObserver 在进入可见区时才生成 192px 小图并缓存 objectURL
+    const ovE=(typeof setThumbEntry==='function')?setThumbEntry(s):null;
+    const thumbHtml = ovE ? `<img class="lazy-thumb" data-pid="${escHtml(ovE.pid)}" loading="lazy" decoding="async" alt="" />` : '';
     div.innerHTML=`<div class="set-thumb">${thumbHtml}</div>
       <div class="info"><div class="as">${escHtml(s.asNo)} <span class="grad-tag">${n} 单品</span></div><div class="name">${escHtml(s.name)||'未命名套装'}</div>
       <div class="sub">整体 ${oc}/${MAX_ANGLES} 张 · 单品 ${n} 个 · 已拍 ${totalC} 张</div>
@@ -2725,6 +2732,7 @@ async function renderSetList(){
     div.onclick=e=>{ if(e.target.tagName!=='BUTTON') openGallery(s.id); };
     box.appendChild(div);
   }
+  if(window.observeListThumbs127) observeListThumbs127(box);
   const pg=$('pager'); pg.innerHTML='';
   if(pages>1){ pg.innerHTML=`<button class="btn sm" ${listPage<=0?'disabled':''} onclick="listPage--;renderSetList()">上一页</button><span class="muted" style="margin:0 6px;">${listPage+1}/${pages}</span><button class="btn sm" ${listPage>=pages-1?'disabled':''} onclick="listPage++;renderSetList()">下一页</button>`; }
   renderStats();
@@ -5488,7 +5496,7 @@ function renderWeekBar(){
 setTimeout(function(){ if(window.renderWeekBar)renderWeekBar(); },900);
 </script>
 <script>/* ===== V108：OCR 攻坚 / 每日清单 / 分享战报 / 应用内 APK 更新 ===== */
-var APP_VERSION_CODE=24, APP_VERSION_NAME='3.3-pro';
+var APP_VERSION_CODE=25, APP_VERSION_NAME='3.4-pro';
 var VERSION_JSON_URL='https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/version.json';
 
 /* ---------- 日期工具 ---------- */
@@ -7896,6 +7904,279 @@ window.exportZip=async function(){
 };
 
 setTimeout(function(){ injectStatsExport(); buildExportFilter(); },800);
+})();
+</script>
+
+
+<style>
+/* V127 首页工作台 + 缩略图提速（去深灰框渐变/阴影，简单边框零重绘） */
+#v121Ov,#v122HomeCard,#v121TodoSec,.v121-scan{display:none !important;}
+.set-item{content-visibility:auto;contain-intrinsic-size:1px 94px;box-shadow:none !important;}
+.set-item .set-thumb{padding:0;background:var(--t-surface2);border:1px solid var(--t-line);
+  box-shadow:none;overflow:hidden;}
+.set-item .set-thumb img{border-radius:15px;width:100%;height:100%;object-fit:cover;display:block;}
+.v127-dash{margin-top:12px;}
+.v127-greet{font-size:13px;color:var(--t-muted);margin:2px 2px 10px;line-height:1.55;}
+.v127-greet b{color:var(--t-text);font-size:14px;}
+.v127-main{display:flex;gap:16px;align-items:center;background:var(--t-card);
+  border:1px solid var(--t-line);border-radius:20px;padding:18px;}
+.v127-ring{position:relative;width:104px;height:104px;flex-shrink:0;}
+.v127-ring svg{transform:rotate(-90deg);display:block;}
+.v127-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;}
+.v127-ring-c b{font-size:24px;color:var(--t-text);line-height:1;}
+.v127-ring-c span{font-size:11px;color:var(--t-muted);margin-top:3px;}
+.v127-main-r{flex:1;min-width:0;}
+.v127-main-r .t{font-size:13px;font-weight:700;color:var(--t-muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.v127-main-r .big{font-size:30px;font-weight:800;color:var(--t-text);line-height:1.2;margin-top:2px;}
+.v127-main-r .s{font-size:13px;color:var(--t-muted);margin-top:4px;line-height:1.6;}
+.v127-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.v127-tile{background:var(--t-card);border:1px solid var(--t-line);border-radius:16px;
+  padding:13px 15px;text-align:left;}
+.v127-tile b{display:block;font-size:21px;font-weight:800;color:var(--t-text);line-height:1.15;}
+.v127-tile span{display:block;font-size:12px;color:var(--t-muted);margin-top:3px;}
+.v127-card{background:var(--t-card);border:1px solid var(--t-line);border-radius:20px;
+  padding:16px 18px;margin-top:10px;}
+.v127-card h3{margin:0 0 10px;font-size:15px;color:var(--t-text);}
+.v127-week{display:flex;align-items:flex-end;gap:6px;height:76px;}
+.v127-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;min-width:0;}
+.v127-col .v{font-size:10.5px;font-weight:700;color:var(--t-muted);line-height:1;margin-bottom:3px;}
+.v127-col .bar{flex:1;width:100%;display:flex;align-items:flex-end;}
+.v127-col .bar i{display:block;width:100%;background:var(--t-primary);border-radius:5px 5px 2px 2px;
+  min-height:3px;opacity:.75;}
+.v127-col.today .bar i{background:#1E9E4A;opacity:1;}
+.v127-col .l{font-size:11px;color:var(--t-muted);margin-top:6px;white-space:nowrap;}
+.v127-col.today .l{color:#1E9E4A;font-weight:800;}
+.v127-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;}
+.v127-quick button{background:var(--t-card);border:1px solid var(--t-line);border-radius:16px;
+  padding:13px 4px 11px;cursor:pointer;color:var(--t-text);text-align:center;}
+.v127-quick button:active{transform:scale(.97);}
+.v127-quick .qi{color:var(--t-primary);display:flex;justify-content:center;}
+.v127-quick b{display:block;font-size:12.5px;font-weight:700;margin-top:6px;white-space:nowrap;}
+.v127-listrow{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid var(--t-line);
+  padding:10px 0;cursor:pointer;text-align:left;color:var(--t-text);}
+.v127-listrow:last-child{border-bottom:0;padding-bottom:2px;}
+.v127-listrow .lr-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;}
+.v127-listrow .lr-top b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.v127-listrow .lr-top span{color:var(--t-muted);white-space:nowrap;}
+.v127-listrow .lr-bar{height:6px;border-radius:99px;background:var(--t-surface2);
+  overflow:hidden;margin-top:7px;}
+.v127-listrow .lr-bar i{display:block;height:100%;background:var(--t-primary);border-radius:99px;}
+.v127-share{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:16px;
+  background:var(--t-primary);color:var(--t-on-primary);font-size:16px;font-weight:800;cursor:pointer;}
+.v127-share:active{transform:scale(.985);}
+</style>
+<script>
+/* ===== V127：首页工作台 + 套装缩略图懒加载提速 ===== */
+(function(){
+'use strict';
+
+/* ---------- 缩略图提速 ---------- */
+var thumbUrlCache=new Map();   /* pid|ts -> objectURL，跨渲染复用，不再反复解码 */
+var thumbBlobCache=new Map();  /* pid|ts -> 192px 小图 blob */
+var thumbIO=null;
+window.__thumbStats127={observed:0,loaded:0,cacheHit:0};
+function thumbKey(pid,p){ return pid+'|'+(p&&p.ts||0); }
+function cacheSet(map,k,v,cap){
+  map.set(k,v);
+  if(map.size>cap){ var first=map.keys().next().value;
+    var old=map.get(first); map.delete(first);
+    if(map===thumbUrlCache && old){ try{URL.revokeObjectURL(old);}catch(_){} } }
+}
+async function smallThumb127(srcBlob){
+  /* 生成 192px 小图：列表只显示约 60px，480px thumb 甚至原图全量解码是卡顿真因 */
+  try{
+    if(typeof createImageBitmap==='function'){
+      var bmp=await createImageBitmap(srcBlob,{resizeWidth:192,resizeQuality:'low'});
+      var c=document.createElement('canvas'); c.width=bmp.width; c.height=bmp.height;
+      c.getContext('2d').drawImage(bmp,0,0);
+      if(bmp.close) bmp.close();
+      var b=await new Promise(function(r){ c.toBlob(r,'image/jpeg',0.7); });
+      if(b) return b;
+    }
+  }catch(_){}
+  return srcBlob;
+}
+async function loadThumb127(img){
+  if(!img||img.dataset.done) return;
+  img.dataset.done='1';
+  var pid=img.getAttribute('data-pid');
+  var p=(typeof photos!=='undefined')?photos[pid]:null;
+  if(!p){ img.remove(); return; }
+  var key=thumbKey(pid,p);
+  var url=thumbUrlCache.get(key);
+  if(url){ window.__thumbStats127.cacheHit++; img.src=url; return; }
+  var blob=thumbBlobCache.get(key);
+  if(!blob){
+    blob=await smallThumb127(p.thumb||p.blob);
+    cacheSet(thumbBlobCache,key,blob,160);
+  }
+  url=URL.createObjectURL(blob);
+  cacheSet(thumbUrlCache,key,url,160);
+  window.__thumbStats127.loaded++;
+  img.onerror=function(){ img.onerror=null; img.remove(); };
+  img.src=url;
+}
+window.observeListThumbs127=function(box){
+  if(!box) return;
+  var imgs=box.querySelectorAll('img.lazy-thumb:not([data-done])');
+  window.__thumbStats127.observed=imgs.length;
+  if(!('IntersectionObserver' in window)){
+    imgs.forEach(function(img){ loadThumb127(img); });
+    return;
+  }
+  if(thumbIO) thumbIO.disconnect();
+  thumbIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ thumbIO.unobserve(en.target); loadThumb127(en.target); }
+    });
+  },{root:null,rootMargin:'320px 0px',threshold:0.01});
+  imgs.forEach(function(img){ thumbIO.observe(img); });
+};
+var searchTimer127=null;
+window.scheduleRenderSetList127=function(){
+  if(searchTimer127) clearTimeout(searchTimer127);
+  searchTimer127=setTimeout(function(){ searchTimer127=null; renderSetList(); },180);
+};
+
+/* ---------- 首页工作台 ---------- */
+function buckets7_127(){
+  var buckets=[];
+  for(var i=6;i>=0;i--){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-i);
+    buckets.push({start:d.getTime(),photo:0}); }
+  for(var k in photos){ var p=photos[k]; if(!p||!p.ts) continue;
+    for(var j=buckets.length-1;j>=0;j--){ var b=buckets[j];
+      if(p.ts>=b.start&&p.ts<b.start+86400000){ b.photo++; break; } } }
+  return buckets;
+}
+function greeting127(){
+  var h=new Date().getHours();
+  if(h<6) return '夜深了';
+  if(h<9) return '早上好';
+  if(h<12) return '上午好';
+  if(h<14) return '中午好';
+  if(h<18) return '下午好';
+  return '晚上好';
+}
+window.renderHome127=function(){
+  var home=document.getElementById('v103Home'); if(!home) return;
+  var dash=document.getElementById('v127Dash');
+  if(!sets.length){ if(dash) dash.remove(); return; }
+  if(!dash){ dash=document.createElement('div'); dash.id='v127Dash'; dash.className='v127-dash'; }
+  /* 固定排在拍摄清单选择器下方 */
+  var bar=document.getElementById('v119ShootBar');
+  if(bar&&bar.parentNode===home){ if(dash.previousSibling!==bar) home.insertBefore(dash,bar.nextSibling); }
+  else if(dash.parentNode!==home) home.appendChild(dash);
+
+  var sc=(typeof shootScopeSets==='function')?shootScopeSets():sets;
+  var pr=setsProgress121(sc);
+  var listName=(typeof shootListDisplayName==='function')?shootListDisplayName():'全部套装';
+  var t0=new Date(); t0.setHours(0,0,0,0);
+  var monday=new Date(t0); monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+  var todayPhotos=0, weekPhotos=0, totalPhotos=0;
+  for(var k in photos){ var p=photos[k]; if(!p) continue; totalPhotos++;
+    if(p.ts&&p.ts>=t0.getTime()) todayPhotos++;
+    if(p.ts&&p.ts>=monday.getTime()) weekPhotos++; }
+  var todayDone=sc.filter(function(s){
+    return setDone(s)&&completionTs(s)>=t0.getTime(); }).length;
+  var buckets=buckets7_127();
+  var maxP=Math.max(1,Math.max.apply(null,buckets.map(function(b){return b.photo;})));
+  var wd=['日','一','二','三','四','五','六'];
+  var C=2*Math.PI*46;
+  var statusTxt=pr.left>0
+    ? '还差 <b>'+pr.left+' 套</b>，扫一扫继续拍下一套'
+    : '<b>全部拍完了 🎉</b>，可以分享今日完成';
+
+  var listRows=(lists||[]).map(function(l){
+      var ls=sets.filter(function(s){return s.listId===l.id;});
+      if(!ls.length) return '';
+      var lp=setsProgress121(ls);
+      return '<button type="button" class="v127-listrow" data-listval="list:'+escHtml(l.id)+'">'
+        +'<span class="lr-top"><b>'+escHtml(l.name||'未分类清单')+'</b>'
+        +'<span>'+lp.done+' / '+lp.n+' 套 · '+lp.rate+'%</span></span>'
+        +'<span class="lr-bar"><i style="width:'+lp.rate+'%"></i></span></button>';
+    }).join('');
+
+  dash.innerHTML=
+    '<div class="v127-greet"><b>'+greeting127()+'</b> · 今天已拍 '+todayPhotos+' 张，'+statusTxt+'</div>'
+    +'<div class="v127-main">'
+    +'<div class="v127-ring"><svg width="104" height="104">'
+    +'<circle cx="52" cy="52" r="46" fill="none" stroke="var(--t-line)" stroke-width="10"/>'
+    +'<circle cx="52" cy="52" r="46" fill="none" stroke="'+(pr.rate>=100?'#1E9E4A':'var(--t-primary)')+'"'
+    +' stroke-width="10" stroke-linecap="round" stroke-dasharray="'
+    +(pr.rate/100*C).toFixed(1)+' '+C.toFixed(1)+'"/></svg>'
+    +'<div class="v127-ring-c"><b>'+pr.rate+'%</b><span>完成率</span></div></div>'
+    +'<div class="v127-main-r"><div class="t">'+escHtml(listName)+'</div>'
+    +'<div class="big">'+pr.done+' / '+pr.n+' 套</div>'
+    +'<div class="s">已完成 '+pr.done+' 套 · 还差 '+pr.left+' 套</div></div></div>'
+    +'<div class="v127-tiles">'
+    +'<div class="v127-tile"><b>'+todayPhotos+' 张</b><span>今日已拍</span></div>'
+    +'<div class="v127-tile"><b>'+todayDone+' 套</b><span>今日完成套装</span></div>'
+    +'<div class="v127-tile"><b>'+weekPhotos+' 张</b><span>本周已拍</span></div>'
+    +'<div class="v127-tile"><b>'+totalPhotos+' 张</b><span>已拍共</span></div>'
+    +'</div>'
+    +'<div class="v127-card"><h3>近 7 天拍摄量</h3><div class="v127-week">'
+    +buckets.map(function(b,i){
+        var d=new Date(b.start), today=(i===6);
+        return '<div class="v127-col'+(today?' today':'')+'"><div class="v">'+(b.photo||'')+'</div>'
+          +'<div class="bar"><i style="height:'+Math.max(4,Math.round(b.photo/maxP*100))+'%"></i></div>'
+          +'<div class="l">'+(today?'今天':'周'+wd[d.getDay()])+'</div></div>';
+      }).join('')
+    +'</div></div>'
+    +'<div class="v127-quick">'
+    +'<button type="button" data-act="import"><span class="qi">'+icon('upload',22)+'</span><b>导入清单</b></button>'
+    +'<button type="button" data-act="week"><span class="qi">'+icon('camera',22)+'</span><b>拍表导入</b></button>'
+    +'<button type="button" data-act="stats"><span class="qi">'+icon('chart',22)+'</span><b>统计战报</b></button>'
+    +'<button type="button" data-act="lists"><span class="qi">'+icon('sliders',22)+'</span><b>配置清单</b></button>'
+    +'</div>'
+    +(listRows?'<div class="v127-card"><h3>各清单进度</h3>'+listRows+'</div>':'')
+    +'<button type="button" class="v127-share" data-act="share">分享今日完成</button>';
+
+  dash.querySelectorAll('[data-act]').forEach(function(btn){
+    btn.onclick=function(){
+      var act=btn.getAttribute('data-act');
+      if(act==='import') go('import');
+      else if(act==='week'){ if(window.weekPickImage) weekPickImage(); else go('import'); }
+      else if(act==='stats') go('stats');
+      else if(act==='lists'){ go('settings'); openSettings('lists'); }
+      else if(act==='share') openShareSheet('today');
+    };
+  });
+  dash.querySelectorAll('.v127-listrow').forEach(function(row){
+    row.onclick=function(){
+      if(typeof setShootListVal==='function') setShootListVal(row.getAttribute('data-listval'));
+      renderHome127();
+    };
+  });
+};
+
+/* 刷新挂钩：进首页 / 统计刷新 / 切换拍摄清单后重画工作台 */
+var _go127=window.go;
+if(typeof _go127==='function'){
+  window.go=function(v){
+    var r=_go127.apply(this,arguments);
+    if(v==='home') setTimeout(function(){ try{ renderHome127(); }catch(_){} },160);
+    return r;
+  };
+}
+var _renderStats127=window.renderStats;
+if(typeof _renderStats127==='function'){
+  window.renderStats=async function(){
+    var r=await _renderStats127.apply(this,arguments);
+    try{ renderHome127(); }catch(_){}
+    return r;
+  };
+}
+var _setShootListVal127=window.setShootListVal;
+if(typeof _setShootListVal127==='function'){
+  window.setShootListVal=function(v){
+    var r=_setShootListVal127.apply(this,arguments);
+    setTimeout(function(){ try{ renderHome127(); }catch(_){} },60);
+    return r;
+  };
+}
+setTimeout(function(){ try{ renderHome127(); }catch(_){} },1000);
 })();
 </script>
 
