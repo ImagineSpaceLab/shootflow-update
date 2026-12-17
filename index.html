@@ -1841,7 +1841,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261217-121'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261217-122'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -4803,7 +4803,8 @@ function buildHome(){
 }
 function refreshHome(){
   buildHome();
-  var tp=todayPhotos();
+  var _t0=new Date(); _t0.setHours(0,0,0,0);
+  var tp=Object.keys(photos).map(function(k){return photos[k];}).filter(function(x){return x&&x.ts>=_t0.getTime();});
   var tw=(typeof dayListFor==='function'&&typeof dayStr==='function')?dayListFor(dayStr()):null;
   var sc=tw?weekSets(tw):scopedSets();
   var pr=setsProgress121(sc), rate=pr.rate;
@@ -5473,7 +5474,7 @@ function renderWeekBar(){
 setTimeout(function(){ if(window.renderWeekBar)renderWeekBar(); },900);
 </script>
 <script>/* ===== V108：OCR 攻坚 / 每日清单 / 分享战报 / 应用内 APK 更新 ===== */
-var APP_VERSION_CODE=19, APP_VERSION_NAME='2.8-pro';
+var APP_VERSION_CODE=20, APP_VERSION_NAME='2.9-pro';
 var VERSION_JSON_URL='https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/version.json';
 
 /* ---------- 日期工具 ---------- */
@@ -7146,5 +7147,463 @@ if(_afterListDeleted120){
 .v121-row-side{font-size:13px;color:var(--t-muted);white-space:nowrap;}
 .v121-more{font-size:13px;color:var(--t-muted);padding:8px 2px;}
 </style>
+
+<style>
+/* V122 改名键盘避让：弹层容器跟随 visualViewport 收缩，输入框不被键盘挡 */
+.v119-mask.kb{align-items:flex-end;}
+.v119-mask.kb .v119-sheet{max-height:100%;overflow-y:auto;}
+/* V122 近7天图表 */
+#chartDays{display:block;height:auto;}
+.v122-legend span{white-space:nowrap;}
+.v122-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--t-muted);margin:2px 0 6px;}
+.v122-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;}
+.v122-chart{display:flex;align-items:flex-end;gap:4px;height:170px;padding-top:34px;}
+.v122-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;min-width:0;}
+.v122-trio{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;}
+.v122-sub{flex:1;max-width:16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;}
+.v122-val{font-size:9.5px;font-weight:700;color:var(--t-muted);line-height:1;white-space:nowrap;margin-bottom:2px;}
+.v122-sub.s1 .v122-val{transform:translateY(-11px);}
+.v122-sub.s2 .v122-val{transform:translateY(-22px);}
+.v122-bar{width:100%;border-radius:5px 5px 2px 2px;min-height:0;}
+.v122-bar.cp{background:#0071E3;} .v122-bar.cs{background:#1E9E4A;} .v122-bar.ci{background:#E8A13A;}
+.v122-zero{width:100%;height:3px;border-radius:2px;background:var(--t-line);}
+.v122-lbl{font-size:11px;color:var(--t-muted);margin-top:6px;white-space:nowrap;}
+.v122-col.today .v122-lbl{color:#0071E3;font-weight:800;}
+.v122-note{font-size:11.5px;color:var(--t-muted);margin-top:6px;line-height:1.6;}
+/* V122 首页新卡 */
+.v122-home{display:flex;gap:14px;align-items:center;background:var(--t-card);border:1px solid var(--t-line);
+  border-radius:20px;padding:18px;margin-top:12px;}
+.v122-ring{position:relative;width:118px;height:118px;flex-shrink:0;}
+.v122-ring svg{transform:rotate(-90deg);}
+.v122-ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.v122-ring-c b{font-size:26px;color:var(--t-text);line-height:1;}
+.v122-ring-c span{font-size:11px;color:var(--t-muted);margin-top:3px;}
+.v122-home-r{flex:1;min-width:0;}
+.v122-home-r .t{font-size:15px;font-weight:800;color:var(--t-text);}
+.v122-home-r .s{font-size:13px;color:var(--t-muted);margin-top:4px;line-height:1.6;}
+.v122-week{display:flex;align-items:flex-end;gap:5px;height:44px;margin-top:12px;}
+.v122-week i{flex:1;background:#0071E3;border-radius:4px 4px 2px 2px;min-height:3px;opacity:.85;}
+.v122-week i.today{opacity:1;background:#1E9E4A;}
+.v122-share{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:16px;
+  background:var(--t-primary);color:var(--t-on-primary);font-size:16px;font-weight:800;cursor:pointer;}
+/* V122 每晚打包设置 */
+.v122-f{margin-top:12px;}
+.v122-f label{display:block;font-size:13px;font-weight:700;color:var(--t-text);margin-bottom:6px;}
+.v122-f input,.v122-f select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--t-line);
+  background:var(--t-bg,#f5f5f7);color:var(--t-text);font-size:14px;box-sizing:border-box;}
+.v122-row2{display:flex;gap:10px;} .v122-row2>div{flex:1;}
+.v122-switch{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--t-line);font-size:14px;color:var(--t-text);}
+.v122-switch input{width:22px;height:22px;flex-shrink:0;}
+</style>
+<script>
+/* ================= V122 ================= */
+(function(){
+'use strict';
+/* ---- 1. 改名弹层键盘避让 ---- */
+function kbAdjust(){
+  var m=document.getElementById('v119Mask');
+  if(!m||!m.classList.contains('show')) return;
+  var vv=window.visualViewport;
+  if(vv && vv.height < window.innerHeight-80){
+    m.classList.add('kb');
+    m.style.height=vv.height+'px';
+    m.style.top=(vv.offsetTop||0)+'px';
+    m.style.bottom='auto';
+  }else{
+    m.classList.remove('kb');
+    m.style.height=''; m.style.top=''; m.style.bottom='';
+  }
+  var inp=m.querySelector('input');
+  if(inp && document.activeElement===inp){
+    setTimeout(function(){ try{ inp.scrollIntoView({block:'center'}); }catch(_){} },60);
+  }
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',kbAdjust);
+  window.visualViewport.addEventListener('scroll',kbAdjust);
+}
+document.addEventListener('focusin',function(e){
+  if(e.target && e.target.id==='v120RenameInput'){
+    setTimeout(kbAdjust,120); setTimeout(kbAdjust,350);
+  }
+});
+document.addEventListener('focusout',function(){ setTimeout(kbAdjust,120); });
+var _showSheet=window.showV119Sheet;
+if(typeof _showSheet==='function'){
+  window.showV119Sheet=function(html){ _showSheet(html); setTimeout(kbAdjust,90); };
+}
+var _hideSheet=window.hideV119Sheet;
+if(typeof _hideSheet==='function'){
+  window.hideV119Sheet=function(){
+    var m=document.getElementById('v119Mask');
+    if(m){ m.classList.remove('kb'); m.style.height=''; m.style.top=''; m.style.bottom=''; }
+    _hideSheet();
+  };
+}
+
+/* ---- 2+3. 统计页：近7天图表重做 + 去掉各套装完成情况 ---- */
+function buckets7(){
+  var buckets=[];
+  for(var i=6;i>=0;i--){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-i);
+    buckets.push({start:d.getTime(),photo:0,set:0,item:0}); }
+  function inB(ts){ for(var j=buckets.length-1;j>=0;j--){ var b=buckets[j];
+    if(ts>=b.start&&ts<b.start+86400000) return b; } return null; }
+  for(var k in photos){ var p=photos[k]; if(p&&p.ts){ var b=inB(p.ts); if(b)b.photo++; } }
+  var doneT=function(s){ return setState(s)==='done' && completionTs(s)>0; };
+  (sets||[]).forEach(function(s){
+    if(!doneT(s)) return;
+    var b=inB(completionTs(s)); if(!b) return;
+    if(isRealSet(s)) b.set++; else b.item++;
+  });
+  return buckets;
+}
+function renderChart122(){
+  var days=document.getElementById('chartDays'); if(!days) return;
+  var buckets=buckets7();
+  var maxP=Math.max(1,Math.max.apply(null,buckets.map(function(b){return b.photo;})));
+  var maxS=Math.max(1,Math.max.apply(null,buckets.map(function(b){return b.set;})));
+  var maxI=Math.max(1,Math.max.apply(null,buckets.map(function(b){return b.item;})));
+  var wd=['日','一','二','三','四','五','六'];
+  function sub(val,max,cls,si){
+    if(!val) return '<div class="v122-sub s'+si+'"><div class="v122-zero"></div></div>';
+    var h=Math.max(5,Math.round(val/max*100));
+    return '<div class="v122-sub s'+si+'"><div class="v122-val">'+val+'</div>'
+      +'<div class="v122-bar '+cls+'" style="height:'+h+'%"></div></div>';
+  }
+  days.innerHTML='<div class="v122-legend">'
+    +'<span><i style="background:#0071E3"></i>新增照片（张）</span>'
+    +'<span><i style="background:#1E9E4A"></i>完成套装（套）</span>'
+    +'<span><i style="background:#E8A13A"></i>完成单品（个）</span></div>'
+    +'<div class="v122-chart">'+buckets.map(function(b,i){
+      var d=new Date(b.start), today=(i===6);
+      return '<div class="v122-col'+(today?' today':'')+'"><div class="v122-trio">'
+        +sub(b.photo,maxP,'cp',0)+sub(b.set,maxS,'cs',1)+sub(b.item,maxI,'ci',2)
+        +'</div><div class="v122-lbl">'+(today?'今天':'周'+wd[d.getDay()])+'</div></div>';
+    }).join('')+'</div>'
+    +'<div class="v122-note">三色柱高各按本色 7 天最大值缩放，看柱顶数字为准；某天某项为 0 时不画柱，只留一条底线。</div>';
+  /* 去掉各套装完成情况整块 */
+  var box=document.getElementById('chartSets');
+  if(box){ var panel=box.closest?box.closest('.panel'):box.parentNode;
+    if(panel) panel.style.display='none'; }
+  /* 旧图例隐藏，避免与新图例重复 */
+  var old=document.querySelector('#view-stats .cd-legend');
+  if(old) old.style.display='none';
+}
+var _renderCharts=window.renderCharts;
+if(typeof _renderCharts==='function'){
+  window.renderCharts=function(){
+    var r=_renderCharts.apply(this,arguments);
+    try{ renderChart122(); }catch(_){}
+    return r;
+  };
+}
+var _renderStats=window.renderStats;
+if(typeof _renderStats==='function'){
+  window.renderStats=async function(){
+    var r=await _renderStats.apply(this,arguments);
+    try{ renderChart122(); }catch(_){}
+    try{ homeCard122(); }catch(_){}
+    return r;
+  };
+}
+
+/* ---- 4. 首页：去未完成/扫码开拍，换环形进度+本周趋势+分享 ---- */
+function homeCard122(){
+  var home=document.getElementById('v103Home'); if(!home) return;
+  var scan=home.querySelector('.v121-scan'); if(scan) scan.remove();
+  var ov=document.getElementById('v121Ov'); if(ov) ov.style.display='none';
+  var todo=document.getElementById('v121TodoSec'); if(todo) todo.remove();
+  if(!sets.length) return;
+  var tw=(typeof dayListFor==='function')?dayListFor(dayStr()):null;
+  var sc=tw?weekSets(tw):scopedSets();
+  var pr=setsProgress121(sc);
+  var _t0=new Date(); _t0.setHours(0,0,0,0);
+  var tp=Object.keys(photos).map(function(k){return photos[k];}).filter(function(x){return x&&x.ts>=_t0.getTime();});
+  var buckets=buckets7();
+  var maxP=Math.max(1,Math.max.apply(null,buckets.map(function(b){return b.photo;})));
+  var card=document.getElementById('v122HomeCard');
+  if(!card){
+    card=document.createElement('div'); card.id='v122HomeCard';
+    var recent=document.getElementById('v121RecentSec');
+    if(recent&&recent.parentNode) recent.parentNode.insertBefore(card,recent);
+    else home.appendChild(card);
+  }
+  var C=2*Math.PI*52;
+  card.innerHTML='<div class="v122-home">'
+    +'<div class="v122-ring"><svg width="118" height="118">'
+    +'<circle cx="59" cy="59" r="52" fill="none" stroke="var(--t-line)" stroke-width="11"/>'
+    +'<circle cx="59" cy="59" r="52" fill="none" stroke="'+(pr.rate>=100?'#1E9E4A':'#0071E3')
+    +'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'
+    +(pr.rate/100*C).toFixed(1)+' '+C.toFixed(1)+'"/></svg>'
+    +'<div class="v122-ring-c"><b>'+pr.rate+'%</b><span>'+(tw?'今日完成率':'完成率')+'</span></div></div>'
+    +'<div class="v122-home-r"><div class="t">'+(tw?escHtml(tw.name):'拍摄进度')+'</div>'
+    +'<div class="s">已完成 '+pr.done+' / '+pr.n+' 套 · 还差 '+pr.left+' 套<br>今日已拍 '
+    +tp.length+' 张 · 已拍共 '+pr.photos+' 张</div>'
+    +'<div class="v122-week" title="近7天每日新增照片">'
+    +buckets.map(function(b,i){
+      return '<i class="'+(i===6?'today':'')+'" style="height:'
+        +Math.max(7,Math.round(b.photo/maxP*100))+'%"></i>'; }).join('')
+    +'</div><div class="s" style="margin-top:4px;font-size:11.5px;">近 7 天拍摄量（绿色为今天）</div>'
+    +'</div></div>'
+    +'<button type="button" class="v122-share" onclick="openShareSheet(\'today\')">分享今日完成</button>';
+}
+/* refreshHome 在旧模块闭包内，改挂 go('home') 与 renderStats 后刷新首页卡 */
+var _go122=window.go;
+if(typeof _go122==='function'){
+  window.go=function(v){
+    var r=_go122.apply(this,arguments);
+    if(v==='home') setTimeout(function(){ try{ homeCard122(); }catch(_){} },120);
+    return r;
+  };
+}
+setTimeout(function(){ try{ homeCard122(); }catch(_){} },900);
+
+/* ---- 5. 分享图：环形图可视化，不罗列料号 ---- */
+window.reportImageBlob=async function(d){
+  var W=900,H=1150,pad=64;
+  var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  var c=cv.getContext('2d');
+  c.fillStyle='#F5F5F7'; c.fillRect(0,0,W,H);
+  c.fillStyle='#6E6E73'; c.font='600 30px sans-serif';
+  c.fillText(d.dateTxt+' · 套装拍 Pro',pad,88);
+  c.fillStyle='#1D1D1F'; c.font='800 62px sans-serif'; c.fillText(d.title,pad,172);
+  c.fillStyle='#0071E3'; c.fillRect(pad,196,W-pad*2,6);
+  /* 环形完成率 */
+  var cx=W/2, cy=520, R=210, LW=52;
+  c.lineWidth=LW; c.lineCap='round';
+  c.strokeStyle='#E5E5EA'; c.beginPath(); c.arc(cx,cy,R,0,Math.PI*2); c.stroke();
+  var frac=Math.max(0,Math.min(1,d.total?d.doneN/d.total:0));
+  if(frac>0){
+    c.strokeStyle=frac>=1?'#1E9E4A':'#0071E3';
+    c.beginPath(); c.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+frac*Math.PI*2); c.stroke();
+  }
+  c.fillStyle='#1D1D1F'; c.font='900 118px sans-serif'; c.textAlign='center';
+  c.fillText(d.rate+'%',cx,cy+22);
+  c.fillStyle='#6E6E73'; c.font='700 32px sans-serif';
+  c.fillText('套装完成率',cx,cy+82);
+  c.textAlign='left';
+  /* 完成/未完成占比条（树状比例） */
+  var bx=pad, bw=W-pad*2, by=820, bh=54;
+  c.fillStyle='#E5E5EA'; c.beginPath(); c.roundRect(bx,by,bw,bh,16); c.fill();
+  if(frac>0){
+    c.fillStyle=frac>=1?'#1E9E4A':'#0071E3';
+    c.beginPath(); c.roundRect(bx,by,Math.max(32,bw*frac),bh,16); c.fill();
+  }
+  c.font='700 32px sans-serif';
+  c.fillStyle='#1E9E4A'; c.fillText('■ 已完成 '+d.doneN+' 套',pad,by+bh+58);
+  c.fillStyle='#6E6E73';
+  var leftTxt='■ 还差 '+d.left+' 套';
+  c.fillText(leftTxt,W-pad-c.measureText(leftTxt).width,by+bh+58);
+  c.fillStyle='#424245'; c.font='600 31px sans-serif';
+  c.fillText('共 '+d.total+' 套 · 已拍 '+d.shot+' 张 · 今日新增 '+d.todayFaces+' 张',pad,by+bh+132);
+  c.fillStyle='#8A8574'; c.font='600 27px sans-serif';
+  c.fillText('套装拍 Pro · 拍摄完成情况',pad,H-52);
+  return await new Promise(function(r){ cv.toBlob(r,'image/png'); });
+};
+
+/* ---- 6. 每晚自动打包设置 ---- */
+function nightBridge(){ return (window.Android && typeof window.Android.getNightConfig==='function'
+  && !window.__spStubStore) ? window.Android : null; }
+function buildNightSettings(){
+  var grid=document.querySelector('#view-settings .settings-grid');
+  if(grid && !document.getElementById('v122NightTile')){
+    var tile=document.createElement('div');
+    tile.className='settings-tile'; tile.id='v122NightTile';
+    tile.onclick=function(){ openSettings('night'); };
+    tile.innerHTML='<div class="st-ic green"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" '
+      +'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+      +'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></div>'
+      +'<div class="st-txt"><b>每晚自动打包</b><small>定时打包今日照片 · 上传云端 / 钉钉通知</small></div>'
+      +'<div class="st-arrow">›</div>';
+    grid.appendChild(tile);
+  }
+  var view=document.getElementById('view-settings');
+  if(view && !document.getElementById('v122NightPanel')){
+    var panel=document.createElement('div');
+    panel.className='panel settings-group hidden';
+    panel.setAttribute('data-sg','night'); panel.id='v122NightPanel';
+    panel.innerHTML='<h3>每晚自动打包</h3>'
+      +'<div class="hint" style="margin:0 0 6px;line-height:1.7;">每晚到点把<b>今天拍摄的照片</b>'
+      +'按「清单 / 套装」结构打包成 ZIP，上传到你的云端文件夹，并可发钉钉通知。'
+      +'钉钉群机器人只能发文字、不能直接收文件，所以文件走云端（WebDAV），钉钉发完成通知。'
+      +'账号密码只存在这台手机里。</div>'
+      +'<div class="v122-switch"><span>开启每晚自动打包</span>'
+      +'<input type="checkbox" id="nightEnabled"></div>'
+      +'<div class="v122-switch"><span>只在连上 WiFi 时打包上传</span>'
+      +'<input type="checkbox" id="nightWifiOnly" checked></div>'
+      +'<div class="v122-row2"><div class="v122-f"><label>打包时间（时）</label>'
+      +'<input type="number" id="nightHour" min="0" max="23" value="21"></div>'
+      +'<div class="v122-f"><label>（分）</label>'
+      +'<input type="number" id="nightMinute" min="0" max="59" value="0"></div></div>'
+      +'<div class="v122-f"><label>发送方式</label><select id="nightMode">'
+      +'<option value="webdav">上传云端文件夹（WebDAV）</option>'
+      +'<option value="both">上传云端 + 钉钉通知</option>'
+      +'<option value="dingtalk">只发钉钉通知（ZIP 留手机本地）</option></select></div>'
+      +'<div class="v122-f"><label>云端文件夹地址（WebDAV）</label>'
+      +'<input id="nightDavUrl" placeholder="如 https://dav.jianguoyun.com/dav/套装拍打包" autocomplete="off"></div>'
+      +'<div class="v122-row2"><div class="v122-f"><label>云端账号</label>'
+      +'<input id="nightDavUser" autocomplete="off"></div>'
+      +'<div class="v122-f"><label>云端密码</label>'
+      +'<input id="nightDavPass" type="password" placeholder="已保存则留空" autocomplete="off"></div></div>'
+      +'<div class="v122-f"><label>钉钉群机器人 webhook</label>'
+      +'<input id="nightDing" placeholder="https://oapi.dingtalk.com/robot/send?access_token=…" autocomplete="off"></div>'
+      +'<div class="hint" id="nightStatus" style="margin-top:12px;line-height:1.7;"></div>'
+      +'<button class="btn primary" style="width:100%;margin-top:12px;padding:13px;" '
+      +'onclick="saveNight122()">保存配置</button>'
+      +'<button class="btn" style="width:100%;margin-top:8px;padding:13px;" '
+      +'onclick="testNight122()">测试发送</button>'
+      +'<button class="btn" style="width:100%;margin-top:8px;padding:13px;" '
+      +'onclick="packNow122()">立即打包今天照片</button>';
+    view.appendChild(panel);
+  }
+  if(typeof SETTINGS_TITLES!=='undefined') SETTINGS_TITLES.night='每晚自动打包';
+}
+window.loadNight122=function(){
+  buildNightSettings();
+  var st=document.getElementById('nightStatus');
+  var b=nightBridge();
+  if(!b){ if(st)st.textContent='此功能需在安卓 App 内使用（网页版不可用）。'; return; }
+  try{
+    var cfg=JSON.parse(b.getNightConfig()||'{}');
+    var set=function(id,v){ var e=document.getElementById(id); if(e)e.value=v; };
+    var chk=function(id,v){ var e=document.getElementById(id); if(e)e.checked=!!v; };
+    chk('nightEnabled',cfg.enabled); chk('nightWifiOnly',cfg.wifiOnly!==false);
+    set('nightHour',cfg.hour!=null?cfg.hour:21); set('nightMinute',cfg.minute||0);
+    set('nightMode',cfg.mode||'webdav'); set('nightDavUrl',cfg.davUrl||'');
+    set('nightDavUser',cfg.davUser||''); set('nightDing',cfg.dingWebhook||'');
+    var pass=document.getElementById('nightDavPass');
+    if(pass) pass.placeholder=cfg.davPassSet?'已保存（留空不改）':'填写云端密码';
+    var lines=[];
+    lines.push(cfg.enabled?('已开启 · 每晚 '+String(cfg.hour).padStart(2,'0')+':'
+      +String(cfg.minute||0).padStart(2,'0')+' 打包'+(cfg.wifiOnly?'（仅 WiFi）':'')):'未开启');
+    lines.push('当前网络：'+(cfg.onWifi?'WiFi 已连接':'未连 WiFi'));
+    if(cfg.lastResult) lines.push('上次结果：'+cfg.lastResult);
+    if(st) st.textContent=lines.join('；');
+  }catch(e){ if(st)st.textContent='读取配置失败：'+e.message; }
+};
+window.saveNight122=function(){
+  var b=nightBridge(); if(!b){ toast('需在安卓 App 内使用'); return; }
+  var v=function(id){ var e=document.getElementById(id); return e?e.value.trim():''; };
+  var cfg={enabled:document.getElementById('nightEnabled').checked,
+    wifiOnly:document.getElementById('nightWifiOnly').checked,
+    hour:parseInt(v('nightHour'),10)||21, minute:parseInt(v('nightMinute'),10)||0,
+    mode:v('nightMode')||'webdav', davUrl:v('nightDavUrl'), davUser:v('nightDavUser'),
+    davPass:v('nightDavPass'), dingWebhook:v('nightDing')};
+  var r=b.setNightConfig(JSON.stringify(cfg));
+  toast(r==='ok'?'每晚自动打包配置已保存':'保存失败：'+r,4000);
+  loadNight122();
+};
+window.testNight122=function(){
+  var b=nightBridge(); if(!b){ toast('需在安卓 App 内使用'); return; }
+  saveNight122();
+  toast('正在测试发送…');
+  b.nightPackTest();
+};
+window.packNow122=function(){
+  var b=nightBridge(); if(!b){ toast('需在安卓 App 内使用'); return; }
+  saveNight122();
+  toast('开始打包今天照片，进度看通知栏',4000);
+  b.nightPackNow();
+};
+window.onNightPackResult=function(msg){
+  toast(msg,7000);
+  try{ loadNight122(); }catch(_){}
+};
+var _openSettings=window.openSettings;
+if(typeof _openSettings==='function'){
+  window.openSettings=function(sec){
+    buildNightSettings();
+    var r=_openSettings(sec);
+    if(sec==='night') loadNight122();
+    return r;
+  };
+}
+
+/* ---- 7. 扫码识别卡死/闪退兜底 ---- */
+var scanTimeouts=0, scanHeartbeat=null;
+function scanStatus122(txt){
+  var e=document.getElementById('liveStatus'); if(e)e.textContent=txt;
+}
+function ensureManualScanBtn(){
+  var live=document.getElementById('scanLive'); if(!live) return;
+  if(document.getElementById('v122ManualScan')) return;
+  var btn=document.createElement('button');
+  btn.id='v122ManualScan'; btn.type='button'; btn.className='btn';
+  btn.textContent='识别不到？手动输入 AS 号';
+  btn.style.cssText='position:absolute;left:50%;transform:translateX(-50%);'
+    +'bottom:calc(96px + env(safe-area-inset-bottom));z-index:5;padding:12px 20px;'
+    +'border-radius:99px;font-size:15px;font-weight:700;';
+  btn.onclick=function(){
+    var code=prompt('输入套装 AS 号（料号）：','');
+    if(code && code.trim()){ stopLiveScan(); applyScan(code.trim()); }
+  };
+  live.appendChild(btn);
+}
+var _startLiveScan=window.startLiveScan;
+if(typeof _startLiveScan==='function'){
+  window.startLiveScan=async function(){
+    scanTimeouts=0;
+    var r=_startLiveScan.apply(this,arguments);
+    setTimeout(ensureManualScanBtn,300);
+    if(scanHeartbeat) clearInterval(scanHeartbeat);
+    var t0=Date.now();
+    scanHeartbeat=setInterval(function(){
+      var live=document.getElementById('scanLive');
+      if(!live||live.classList.contains('hidden')){
+        clearInterval(scanHeartbeat); scanHeartbeat=null; return;
+      }
+      ensureManualScanBtn();
+      if(Date.now()-t0>45000 && scanTimeouts===0){
+        scanStatus122('识别较慢，可点下方「手动输入 AS 号」，或返回重试');
+      }
+    },3000);
+    return r;
+  };
+}
+var _stopLiveScan=window.stopLiveScan;
+if(typeof _stopLiveScan==='function'){
+  window.stopLiveScan=function(){
+    if(scanHeartbeat){ clearInterval(scanHeartbeat); scanHeartbeat=null; }
+    return _stopLiveScan.apply(this,arguments);
+  };
+}
+/* 识别单帧超时：8 秒无结果判定引擎卡住，回收引擎并提示手动输入，
+   不再无限停在「识别中」；连续超时 2 次自动停扫码回退。 */
+var _liveTick=window.liveTick;
+if(typeof _liveTick==='function'){
+  window.liveTick=async function(force){
+    var done=false;
+    var timer=setTimeout(function(){
+      if(done) return;
+      scanTimeouts++;
+      try{ if(typeof tessWorker!=='undefined' && tessWorker){ tessWorker.terminate(); } }catch(_){}
+      try{ tessWorker=null; }catch(_){}
+      try{ liveBusy=false; }catch(_){}
+      if(scanTimeouts>=2){
+        scanStatus122('识别引擎无响应，已停止自动识别');
+        try{ stopLiveScan(); }catch(_){}
+        toast('识别引擎卡住了，已退出扫码。可手动搜索套装，或重新打开扫一扫',6000);
+      }else{
+        scanStatus122('识别超时，正在重启识别引擎…也可点下方手动输入');
+      }
+    },8000);
+    try{ return await _liveTick.apply(this,arguments); }
+    catch(e){ scanStatus122('识别出错，可手动输入 AS 号或返回重试'); }
+    finally{ done=true; clearTimeout(timer); }
+  };
+}
+window.addEventListener('error',function(e){
+  try{
+    var live=document.getElementById('scanLive');
+    if(live&&!live.classList.contains('hidden')){
+      scanStatus122('识别出错，可点下方手动输入 AS 号，或返回重试');
+    }
+  }catch(_){}
+});
+setTimeout(buildNightSettings,500);
+})();
+</script>
+
 </body>
 </html>

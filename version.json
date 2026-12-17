@@ -1,15 +1,15 @@
 {
-  "versionCode": 19,
-  "versionName": "2.8-pro",
-  "minVersionCode": 19,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v121.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v121.apk",
+  "versionCode": 20,
+  "versionName": "2.9-pro",
+  "minVersionCode": 20,
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v122.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v122.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v121.apk",
-    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v121.apk",
-    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v121.apk",
-    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v121.apk",
-    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v121.apk"
+    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v122.apk",
+    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v122.apk",
+    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v122.apk",
+    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v122.apk",
+    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v122.apk"
   ],
-  "notes": "V121：统计口径修正——照片按张数显示，完成率按套装算（整体照拍到即完成，单品不进分母）；首页精简为今日概览+扫码开拍+未完成套装+最近拍摄。"
+  "notes": "V122：改名键盘不挡输入框；近7天图表重做（图例清楚、数字不重叠）；统计页去各套装区块；首页换环形进度+本周趋势+分享；分享图改环形图；新增每晚自动打包（定时+WiFi+上传云端/钉钉通知）；扫码识别卡死兜底。"
 }
