@@ -1104,12 +1104,12 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
 
   <!-- V115 套装：今日清单 / 全部套装同页分段切换 -->
   <section id="view-sets" class="hidden">
-    <div class="v114-head"><div class="v114-eyebrow">SETS</div>
-      <div class="v114-title">套装</div>
-      <div class="v114-sub">今日清单是今天要拍的，全部套装可按清单 / 状态 / AS 号查找补拍。</div></div>
+    <div class="v114-head"><div class="v114-eyebrow">TASKS</div>
+      <div class="v114-title">任务</div>
+      <div class="v114-sub">今日清单是今天要拍的，全部清单可按清单 / 状态 / 日期 / AS 号查找补拍。</div></div>
     <div class="v115-seg" role="tablist">
       <button type="button" id="segToday" class="on" onclick="setSetsTab('today')">今日清单</button>
-      <button type="button" id="segAll" onclick="setSetsTab('all')">全部套装</button>
+      <button type="button" id="segAll" onclick="setSetsTab('all')">全部清单</button>
     </div>
     <div id="setsPaneToday">
     <div class="week-bar" id="weekBar"></div>
@@ -1117,7 +1117,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
       <button class="btn primary" type="button" onclick="startTodayQueue()">▶ 开始 / 继续拍摄今日清单</button>
       <button class="btn" type="button" onclick="go('stats')">统计 / 战报</button>
     </div>
-    <div class="v114-sec"><h2>今天要拍的套装</h2><span id="todayCount"></span></div>
+    <div class="v114-sec"><h2>今天要拍的任务</h2><span id="todayCount"></span></div>
     <div id="todayList"></div>
     <div class="v114-sec"><h2>切换清单</h2><span>历史日 / 本周汇总</span></div>
     <div class="v114-chips" id="dayChips"></div>
@@ -1131,8 +1131,17 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
     </div>
     <div class="toolbar home-toolbar">
       <select id="listSel" class="list-sel" onchange="onListSelChange()" title="按清单筛选"><option value="">全部 (0)</option></select>
-      <input type="text" class="search" id="searchInput" placeholder="搜索 套装 AS 号…" oninput="if(window.scheduleRenderSetList127)scheduleRenderSetList127();else renderSetList()" />
+      <input type="text" class="search" id="searchInput" placeholder="搜索 AS 号 / 名称…" oninput="if(window.scheduleRenderSetList127)scheduleRenderSetList127();else renderSetList()" />
       <button class="btn" onclick="resetSearch()" title="清除搜索与筛选条件">✕ 清除</button>
+    </div>
+
+    <div class="v129-datebar" id="dateBar129" role="group" aria-label="按拍摄日期筛选">
+      <button type="button" class="v129-chip on" data-df="all" onclick="setDateFilter129('all')">全部日期</button>
+      <button type="button" class="v129-chip" data-df="today" onclick="setDateFilter129('today')">今天</button>
+      <button type="button" class="v129-chip" data-df="yesterday" onclick="setDateFilter129('yesterday')">昨天</button>
+      <button type="button" class="v129-chip" data-df="week" onclick="setDateFilter129('week')">近7天</button>
+      <button type="button" class="v129-chip" data-df="month" onclick="setDateFilter129('month')">本月</button>
+      <label class="v129-datepick">指定日期<input type="date" id="datePick129" onchange="onDatePick129(this)" /></label>
     </div>
     <div class="muted" id="listHint" style="margin-top:4px;"></div>
     <div class="set-list" id="setList"></div>
@@ -1205,7 +1214,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
     </div>
 
     <div class="shoot-actions">
-      <button class="btn" onclick="go('sets')">◀ 返回套装</button>
+      <button class="btn" onclick="go('sets')">◀ 返回任务</button>
       <button class="btn danger" onclick="deleteSet(getCurSet()?getCurSet().id:null)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></svg> 删除本套装</button>
     </div>
   </section>
@@ -1225,7 +1234,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
     <div class="gal-grid" id="galGrid"></div>
     <div class="shoot-actions">
       <button class="btn" onclick="openSet(getCurSet()?getCurSet().id:null)">✎ 套装详情 / 编辑单品</button>
-      <button class="btn" onclick="go('sets')">◀ 返回套装</button>
+      <button class="btn" onclick="go('sets')">◀ 返回任务</button>
     </div>
   </section>
 
@@ -1254,7 +1263,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
     <div class="muted" id="shootTip" style="text-align:center;margin-top:4px;"></div>
 
     <div class="shoot-actions">
-      <button class="btn" onclick="exitShoot()">◀ 返回套装详情</button>
+      <button class="btn" onclick="exitShoot()">◀ 返回任务详情</button>
       <button class="btn ok" onclick="finishSetAndExit()">完成本套装 ▸</button>
     </div>
   </section>
@@ -1424,7 +1433,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
           <div class="st-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div><div class="st-txt"><b>邮件</b><small>每周五进度周报 · SMTP 发送</small></div><div class="st-arrow">›</div>
         </div>
         <div class="settings-tile" onclick="openSettings('general')">
-          <div class="st-ic cyan"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg></div><div class="st-txt"><b>拍摄与照片</b><small>防抖连拍 / 画质 / 取景辅助线</small></div><div class="st-arrow">›</div>
+          <div class="st-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><div class="st-txt"><b>拍摄与照片</b><small>防抖连拍 / 画质 / 取景辅助线</small></div><div class="st-arrow">›</div>
         </div>
         <div class="settings-tile" onclick="go('board')">
           <div class="st-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></div><div class="st-txt"><b>副屏看板</b><small>平板遥控拍摄 · 看板地址</small></div><div class="st-arrow">›</div>
@@ -1433,7 +1442,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
           <div class="st-ic purple"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13"/><path d="M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8"/></svg></div><div class="st-txt"><b>数据管理</b><small>导入清单 / 导出照片 / 换机备份</small></div><div class="st-arrow">›</div>
         </div>
         <div class="settings-tile" onclick="openSettings('lists')">
-          <div class="st-ic green"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg></div><div class="st-txt"><b>配置套装清单</b><small>导入 / 添加 / 改名 / 删除清单</small></div><div class="st-arrow">›</div>
+          <div class="st-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="m8.8 12.2 2 2 3.6-3.8"/><path d="M8.8 17.5h6.4"/></svg></div><div class="st-txt"><b>配置套装清单</b><small>导入 / 添加 / 改名 / 删除清单</small></div><div class="st-arrow">›</div>
         </div>
         <div class="settings-tile" onclick="openSettings('theme')">
           <div class="st-ic purple"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".5" fill="currentColor"/><circle cx="12" cy="7.5" r=".5" fill="currentColor"/><circle cx="15.5" cy="10" r=".5" fill="currentColor"/><path d="M12 21c4 0 9-2.5 9-9"/></svg></div><div class="st-txt"><b>主题外观</b><small>石墨银 / 午夜黑 / 天蓝 / 薄荷 / 星光</small></div><div class="st-arrow">›</div>
@@ -1698,11 +1707,11 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
 </div>
 
 <nav>
-  <div class="tab on" data-t="home" onclick="go('home')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>首页</div>
-  <div class="tab" data-t="sets" onclick="go('sets')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>套装</div>
+  <div class="tab on" data-t="home" onclick="go('home')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>首页</div>
+  <div class="tab" data-t="sets" onclick="go('sets')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="m8.8 12.2 2 2 3.6-3.8"/><path d="M8.8 17.5h6.4"/></svg></span>任务</div>
   <button class="nav-scan" onclick="startLiveScan()" title="扫一扫识别 AS 号"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M3.5 12h17"/></svg></span><span class="ns-tx">扫一扫</span></button>
-  <div class="tab" data-t="stats" onclick="go('stats')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V6"/><path d="M17 20v-9"/></svg></span>统计</div>
-  <div class="tab" data-t="settings" onclick="go('settings')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg></span>设置</div>
+  <div class="tab" data-t="stats" onclick="go('stats')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="13" width="3.2" height="7" rx="1"/><rect x="10.4" y="8" width="3.2" height="12" rx="1"/><rect x="14.8" y="4.5" width="3.2" height="15.5" rx="1"/></svg></span>统计</div>
+  <div class="tab" data-t="settings" onclick="go('settings')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6M6 14v6M12 4v2M12 10v10M18 4v10M18 18v2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="16" r="2"/></svg></span>设置</div>
 </nav>
 
 <div class="modal-mask hidden" id="scanModal" onclick="if(event.target===this)closeScanModal()">
@@ -1754,18 +1763,34 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
   </div>
 </div>
 
-<!-- V96 启动欢迎页：S 字母呼吸/旋转光晕动画 -->
+<!-- V129 开屏：舍弗勒风格配色（深绿 #006747/亮绿 #08954c/墨黑），轴承感旋转环+取景框；
+     只借配色与运动感，不复制商标 logo、不写商标字样。1.5 秒自动进入，点击可跳过。 -->
 <div id="splash" class="hidden" onclick="hideSplash()">
   <div class="splash-stage">
     <div class="splash-ring r3"></div>
     <div class="splash-ring"></div>
     <div class="splash-ring r2"></div>
-    <div class="splash-glow"></div>
-    <div class="splash-s">S</div>
-    <div class="splash-shine"></div>
+    <svg class="splash-bearing" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="86" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="62" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="74" stroke="#08954c" stroke-width="7" stroke-linecap="round"
+              stroke-dasharray="150 315"/>
+      <g fill="#ffffff">
+        <circle cx="100" cy="26" r="7"/><circle cx="164" cy="63" r="7"/>
+        <circle cx="164" cy="137" r="7"/><circle cx="100" cy="174" r="7"/>
+        <circle cx="36" cy="137" r="7"/><circle cx="36" cy="63" r="7"/>
+      </g>
+    </svg>
+    <svg class="splash-frame" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.7"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+      <circle cx="12" cy="12" r="3.4"/>
+    </svg>
   </div>
-  <div class="splash-title">SCHAEFFLER</div>
-  <div class="splash-sub">产品拍 Studio</div>
+  <div class="splash-title">产品拍 <span>Studio</span></div>
+  <div class="splash-sub">拍好每一套 · 任务井井有条</div>
+  <div class="splash-bar"><i></i></div>
   <button class="splash-enter" onclick="hideSplash()">进 入</button>
   <div class="splash-tip">点击任意处可跳过</div>
 </div>
@@ -1840,7 +1865,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261218-128'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261218-129'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -2692,6 +2717,7 @@ function currentList(){
   if(q) list=list.filter(s=> (s.asNo||'').toLowerCase().includes(q) || (s.name||'').toLowerCase().includes(q));
   if(filterMode==='done') list=list.filter(s=>setState(s)==='done');
   else if(filterMode==='todo') list=list.filter(s=>setState(s)!=='done');
+  if(window.dateMatch129) list=list.filter(s=>dateMatch129(s)); // V129 日期筛选与状态组合
   return list;
 }
 function setFilter(f){
@@ -2710,7 +2736,7 @@ async function renderSetList(){
   if(listPage>=pages)listPage=pages-1;
   const start=listPage*PAGE, part=list.slice(start,start+PAGE);
   const box=$('setList'); box.innerHTML='';
-  $('listHint').textContent = total? `共 ${total} 个套装${lname?'（清单：'+lname+'）':''}${filterMode==='done'?'（已完成）':filterMode==='todo'?'（未完成）':''}${q?'（搜索筛选）':''}` : (sets.length?'未找到匹配的套装':'还没有数据，请在 设置 → 数据管理 → 导入清单 上传清单，或加载示例数据。');
+  $('listHint').textContent = total? `共 ${total} 个任务${lname?'（清单：'+lname+'）':''}${filterMode==='done'?'（已完成）':filterMode==='todo'?'（未完成）':''}${window.dateFilterLabel129&&dateFilterLabel129()?'（'+dateFilterLabel129()+'）':''}${q?'（搜索筛选）':''}` : (sets.length?'未找到匹配的任务':'还没有数据，请在 设置 → 数据管理 → 导入清单 上传清单，或加载示例数据。');
   for(const s of part){
     const pc=partCount(s), oc=overallCount(s), totalC=oc+pc, pct= setDone(s)?100: oc*50;
     const badge = setState(s)==='done'?'<span class="badge done">✅ 已完成</span>': setState(s)==='doing'?'<span class="badge doing">进行中</span>':'<span class="badge todo">未开始</span>';
@@ -2722,7 +2748,7 @@ async function renderSetList(){
     const thumbHtml = ovE ? `<img class="lazy-thumb" data-pid="${escHtml(ovE.pid)}" loading="lazy" decoding="async" alt="" />` : '';
     div.innerHTML=`<div class="set-thumb">${thumbHtml}</div>
       <div class="info"><div class="as">${escHtml(s.asNo)} <span class="grad-tag">${n} 单品</span></div><div class="name">${escHtml(s.name)||'未命名套装'}</div>
-      <div class="sub">整体 ${oc}/${MAX_ANGLES} 张 · 单品 ${n} 个 · 已拍 ${totalC} 张</div>
+      <div class="sub">整体 ${oc}/${MAX_ANGLES} 张 · 单品 ${n} 个 · 已拍 ${totalC} 张 · <span class="v129-date">${window.shootDateLabel129?shootDateLabel129(s):''}</span></div>
       <div class="progress"><i style="width:${pct}%"></i></div></div>
       <div class="set-right">
         ${badge}
@@ -2737,7 +2763,10 @@ async function renderSetList(){
   if(pages>1){ pg.innerHTML=`<button class="btn sm" ${listPage<=0?'disabled':''} onclick="listPage--;renderSetList()">上一页</button><span class="muted" style="margin:0 6px;">${listPage+1}/${pages}</span><button class="btn sm" ${listPage>=pages-1?'disabled':''} onclick="listPage++;renderSetList()">下一页</button>`; }
   renderStats();
 }
-function resetSearch(){ $('searchInput').value=''; listPage=0; renderSetList(); }
+function resetSearch(){ $('searchInput').value=''; listPage=0;
+  filterMode='all'; document.querySelectorAll('#statsBar .stat[data-f]').forEach(b=>b.classList.toggle('on', b.dataset.f==='all'));
+  if(window.resetDateFilter129) resetDateFilter129(true); // V129 清除含日期筛选
+  renderSetList(); }
 
 /* ================= 扫一扫识别 AS 号 ================= */
 let tessWorker=null;
@@ -3180,7 +3209,7 @@ async function renderGallery(){
     for(const a of ANGLES){ const p=photos[it.id+'#'+a.k]; if(p) cells.push({ id:it.id+'#'+a.k, label:(it.asNo||'')+(it.name?(' · '+it.name):'')+' · '+a.label, thumb:p.thumb||p.blob }); }
   }
   const cnt=cells.length;
-  $('galHint').textContent = cnt? `共 ${cnt} 张照片（整体 ${overallCount(s)} 张 · 单品 ${partCount(s)} 张）` : '本套装还没有照片，请先拍摄。';
+  $('galHint').textContent = cnt? `共 ${cnt} 张照片（整体 ${overallCount(s)} 张 · 单品 ${partCount(s)} 张）· 拍摄日期：${window.shootDateLabel129?shootDateLabel129(s):''}` : '本套装还没有照片，请先拍摄。';
   const box=$('galGrid'); box.innerHTML='';
   cells.forEach(c=>{
     const d=document.createElement('div'); d.className='gal-cell';
@@ -3193,7 +3222,7 @@ async function renderSetDetail(){
   const s=getCurSet(); if(!s){ go('home'); return; }
   $('setAs').textContent=s.asNo; $('setName').textContent=s.name||'';
   const pc=partCount(s), oc=overallCount(s), totalC=oc+pc;
-  $('setProgress').innerHTML=`整体 ${oc}/${MAX_ANGLES} 张 · 单品已拍 ${totalC-oc} 张 · 共 ${totalC} 张`
+  $('setProgress').innerHTML=`整体 ${oc}/${MAX_ANGLES} 张 · 单品已拍 ${totalC-oc} 张 · 共 ${totalC} 张 · 拍摄日期：${window.shootDateLabel129?shootDateLabel129(s):''}`
     + (setDone(s)?' · ✅ 整套已完成':' · 未完成（拍到整体照即算完成）')
     + ` <button class="btn sm" type="button" onclick="toggleDoneMark121()">${s.doneMark?'取消完成标记':'标记完成'}</button>`;
   const box=$('itemList'); box.innerHTML='';
@@ -5030,6 +5059,7 @@ currentList=function(){
   });
   if(filterMode==='done') list=list.filter(function(s){return setState(s)==='done';});
   else if(filterMode==='todo') list=list.filter(function(s){return setState(s)!=='done';});
+  if(window.dateMatch129) list=list.filter(function(s){return dateMatch129(s);}); // V129 日期筛选
   return list;
 };
 
@@ -6562,7 +6592,7 @@ window.renderTodayPage=function(){
       return '<div class="set-item" onclick="openGallery(\''+s.id+'\')">'
         +'<div class="info"><div class="as">'+escHtml(s.asNo)+' <span class="grad-tag">'+(s.items||[]).length+' 单品</span></div>'
         +'<div class="name">'+escHtml(s.name||'未命名套装')+'</div>'
-        +'<div class="sub">已拍 '+f.shot+' 张 · 单品 '+(s.items||[]).length+' 个</div>'
+        +'<div class="sub">已拍 '+f.shot+' 张 · 单品 '+(s.items||[]).length+' 个 · '+'<span class="v129-date">'+(window.shootDateLabel129?shootDateLabel129(s):'')+'</span></div>'
         +'<div class="progress"><i style="width:'+pct+'%"></i></div></div>'
         +'<div class="set-right">'+badge+'</div></div>';
     }).join('')||'<div class="v114-empty">今日清单是空的，重新拍表导入一次。</div>';
@@ -6580,7 +6610,7 @@ window.renderTodayPage=function(){
     html+='<button type="button" class="'+(curId==='weekall'?'on':'')+'" '
       +'onclick="selectList(\'weekall\');onListSelChange();setSetsTab(\'all\')">本周汇总</button>';
     html+='<button type="button" class="'+(curId===''?'on':'')+'" '
-      +'onclick="selectList(\'\');onListSelChange();setSetsTab(\'all\')">全部套装</button>';
+      +'onclick="selectList(\'\');onListSelChange();setSetsTab(\'all\')">全部清单</button>';
     chips.innerHTML=html;
   }
 };
@@ -8289,6 +8319,170 @@ return info;
 }catch(e){ /* 静默，不打扰 */}
 return null;
 };
+</script>
+
+
+<style>/* ===== V129：任务改名配套 / 日期筛选 / 图标统一 / 舍弗勒绿开屏 ===== */
+:root{--sch-green:#006747; --sch-bright:#08954c; --sch-ink:#1A1A1A;}
+/* 导航：选中态舍弗勒绿，图标尺寸线宽统一 */
+nav .tab .ic svg{width:23px;height:23px;}
+nav .tab.on{background:var(--sch-green) !important;color:#fff !important;}
+nav .tab.on .ic{color:#fff;}
+.nav-scan{background:linear-gradient(150deg,var(--sch-bright),var(--sch-green)) !important;
+  box-shadow:0 8px 20px rgba(0,103,71,.35) !important;}
+/* 设置页图标：统一绿调底 + 线性 SVG 同尺寸对齐 */
+#view-settings .st-ic{width:42px;height:42px;border-radius:14px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,103,71,.09) !important;color:var(--sch-green) !important;}
+#view-settings .st-ic svg{width:22px;height:22px;stroke-width:1.8;}
+#view-settings .settings-tile{align-items:center;}
+/* 日期筛选条 */
+.v129-datebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 2px;}
+.v129-chip{border:1px solid var(--t-line,#e3e3e8);background:var(--t-card,#fff);
+  color:var(--t-text,#1A1A1A);border-radius:99px;padding:7px 14px;font-size:13px;
+  font-weight:600;cursor:pointer;}
+.v129-chip.on{background:var(--sch-green);border-color:var(--sch-green);color:#fff;}
+.v129-datepick{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+  color:var(--t-muted,#6e6e73);border:1px solid var(--t-line,#e3e3e8);
+  background:var(--t-card,#fff);border-radius:99px;padding:5px 12px;}
+.v129-datepick.on{border-color:var(--sch-green);color:var(--sch-green);}
+.v129-datepick input{border:0;background:transparent;font:inherit;color:inherit;outline:none;max-width:138px;}
+.v129-date{color:var(--sch-green);font-weight:700;white-space:nowrap;}
+/* 开屏：固定品牌绿风格，不随主题变 */
+#splash{background:radial-gradient(120% 90% at 50% 0%,#0a7a52 0%,var(--sch-green) 46%,#00382a 100%) !important;
+  color:#fff !important;}
+#splash .splash-stage{width:240px;height:240px;}
+#splash .splash-ring{border-color:rgba(255,255,255,.20) !important;}
+#splash .splash-ring.r2{border-color:rgba(255,255,255,.34) !important;}
+#splash .splash-ring.r3{border-color:rgba(255,255,255,.10) !important;}
+.splash-bearing{position:absolute;width:208px;height:208px;animation:spSpin 9s linear infinite;}
+.splash-frame{position:absolute;width:74px;height:74px;animation:v129Pulse 1.6s ease-in-out infinite;}
+@keyframes v129Pulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.07);opacity:1}}
+#splash .splash-title{color:#fff !important;font-size:27px;font-weight:800;letter-spacing:3px;
+  margin-top:22px;animation:v129Rise .7s ease both;}
+#splash .splash-title span{color:#7fe3b1;font-weight:700;letter-spacing:1px;}
+#splash .splash-sub{color:rgba(255,255,255,.78) !important;font-size:13px;letter-spacing:4px;
+  margin-top:10px;animation:v129Rise .7s .12s ease both;}
+@keyframes v129Rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.splash-bar{width:128px;height:3px;border-radius:99px;background:rgba(255,255,255,.25);
+  margin:26px auto 0;overflow:hidden;}
+.splash-bar i{display:block;height:100%;width:40%;border-radius:99px;background:#fff;
+  animation:v129Bar 1.4s ease-in-out infinite;}
+@keyframes v129Bar{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+#splash .splash-enter{background:#fff !important;color:var(--sch-green) !important;border:0;
+  font-weight:800;letter-spacing:6px;}
+#splash .splash-tip{color:rgba(255,255,255,.55) !important;}
+@media (prefers-reduced-motion: reduce){
+  .splash-bearing,.splash-frame,.splash-bar i,#splash .splash-title,#splash .splash-sub,
+  #splash .splash-ring{animation:none !important;}
+}
+</style>
+<script>/* ===== V129：拍摄日期 + 日期筛选 =====
+口径：拍摄日期取整体照中最近一张的时间；无整体照取任一照片最近一张；
+无照片显示「未拍摄」；有照片但无有效时间戳显示「日期未知」（不编造）。
+日期筛选按该日期匹配，与已完成/未完成状态筛选组合；无日期只在「全部日期」出现。 */
+(function(){
+'use strict';
+function photoTs129(p){
+  if(!p) return 0;
+  var v=p.ts||p.createdAt||p.importedAt||p.time||p.date||0;
+  var n=(typeof v==='number')?v:Date.parse(v);
+  return (n&&isFinite(n)&&n>0)?n:0;
+}
+function setPhotoIds129(s,overallOnly){
+  var ids=[];
+  ['a1','a2'].forEach(function(a){ ids.push(s.id+'#ov_'+a); });
+  if(!overallOnly) (s.items||[]).forEach(function(it){
+    ['a1','a2'].forEach(function(a){ ids.push(it.id+'#'+a); }); });
+  return ids;
+}
+window.hasPhoto129=function(s){
+  return setPhotoIds129(s,false).some(function(id){ return !!photos[id]; });
+};
+window.shootTs129=function(s){
+  var mx=0;
+  setPhotoIds129(s,true).forEach(function(id){
+    var t=photoTs129(photos[id]); if(t>mx) mx=t; });
+  if(mx) return mx;
+  setPhotoIds129(s,false).forEach(function(id){
+    var t=photoTs129(photos[id]); if(t>mx) mx=t; });
+  return mx;
+};
+function dayStart129(d){ var x=new Date(d); x.setHours(0,0,0,0); return x; }
+window.shootDateLabel129=function(s){
+  if(!hasPhoto129(s)) return '未拍摄';
+  var ts=shootTs129(s);
+  if(!ts) return '日期未知';
+  var d=new Date(ts), today=dayStart129(new Date());
+  var diff=Math.round((today-dayStart129(d))/86400000);
+  if(diff===0) return '今天拍';
+  if(diff===1) return '昨天拍';
+  var base=(d.getMonth()+1)+'月'+d.getDate()+'日拍';
+  return d.getFullYear()!==today.getFullYear() ? d.getFullYear()+'年'+base : base;
+};
+window.dateFilter129={mode:'all',date:''};
+window.dateMatch129=function(s){
+  var f=window.dateFilter129;
+  if(!f||f.mode==='all') return true;
+  var ts=shootTs129(s);
+  if(!ts) return false; /* 无日期只在全部日期出现 */
+  var d=dayStart129(new Date(ts)).getTime();
+  var today=dayStart129(new Date());
+  if(f.mode==='today') return d===today.getTime();
+  if(f.mode==='yesterday'){ var y=new Date(today); y.setDate(y.getDate()-1);
+    return d===y.getTime(); }
+  if(f.mode==='week'){ var w=new Date(today); w.setDate(w.getDate()-6);
+    return d>=w.getTime()&&d<=today.getTime(); }
+  if(f.mode==='month'){ var m=new Date(today.getFullYear(),today.getMonth(),1);
+    return d>=m.getTime()&&d<=today.getTime(); }
+  if(f.mode==='custom'&&f.date){
+    var parts=f.date.split('-').map(Number);
+    if(parts.length!==3) return true;
+    return d===new Date(parts[0],parts[1]-1,parts[2]).getTime();
+  }
+  return true;
+};
+window.dateFilterLabel129=function(){
+  var f=window.dateFilter129;
+  if(!f||f.mode==='all') return '';
+  var names={today:'今天拍',yesterday:'昨天拍',week:'近7天拍',month:'本月拍'};
+  if(f.mode==='custom'&&f.date){
+    var p=f.date.split('-'); return (+p[1])+'月'+(+p[2])+'日拍';
+  }
+  return names[f.mode]||'';
+};
+function syncDateUI129(){
+  var f=window.dateFilter129;
+  document.querySelectorAll('#dateBar129 .v129-chip').forEach(function(b){
+    b.classList.toggle('on', b.dataset.df===f.mode); });
+  var pick=document.getElementById('datePick129');
+  if(pick){
+    if(f.mode!=='custom') pick.value='';
+    var lab=pick.closest('.v129-datepick');
+    if(lab) lab.classList.toggle('on', f.mode==='custom');
+  }
+}
+window.setDateFilter129=function(mode){
+  window.dateFilter129={mode:mode||'all',date:''};
+  syncDateUI129();
+  if(typeof listPage!=='undefined') listPage=0;
+  if(typeof renderSetList==='function') renderSetList();
+};
+window.onDatePick129=function(input){
+  var v=input&&input.value;
+  if(!v){ setDateFilter129('all'); return; }
+  window.dateFilter129={mode:'custom',date:v};
+  syncDateUI129();
+  if(typeof listPage!=='undefined') listPage=0;
+  if(typeof renderSetList==='function') renderSetList();
+};
+window.resetDateFilter129=function(silent){
+  window.dateFilter129={mode:'all',date:''};
+  syncDateUI129();
+  if(!silent&&typeof renderSetList==='function') renderSetList();
+};
+syncDateUI129();
+})();
 </script>
 
 </body>
