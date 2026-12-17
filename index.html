@@ -906,7 +906,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--t-primary);}
 .v103-tile.klein{background:var(--t-primary); color:var(--t-on-primary);}
 .v103-empty{border-color:var(--t-line);}
 .v103-empty .e-art{color:var(--t-primary);}
-.set-item .set-thumb{background:linear-gradient(135deg,var(--t-surface2),var(--t-line));}
+/* V124 统一小框框：所有列表预览小图都带一致深灰框底（padding 露边）+边框+阴影，
+   照片内缩带圆角；无照片时同一框底作占位，不再有的有框有的没框 */
+.set-item .set-thumb{box-sizing:border-box; padding:4px;
+  background:linear-gradient(145deg,var(--t-muted),var(--t-dark));
+  border:1px solid var(--t-line);
+  box-shadow:0 2px 8px rgba(0,0,0,.18), inset 0 0 0 1px rgba(255,255,255,.14);}
+.set-item .set-thumb img{border-radius:12px;}
 .set-item .name{color:var(--t-muted);}
 .badge.done{background:var(--t-ok-bg); color:var(--t-ok);}
 .badge.doing{background:var(--t-warn-bg); color:var(--t-warn);}
@@ -1833,7 +1839,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261217-123'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261217-124'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -1968,6 +1974,13 @@ function urlOf(blob){ const u=URL.createObjectURL(blob); liveUrls.push(u); retur
 function anglePid(kind, ownerId, ak){ return kind==='overall' ? ownerId+'#ov_'+ak : ownerId+'#'+ak; }
 function overallCount(s){ let n=0; for(const a of ANGLES) if(photos[s.id+'#ov_'+a.k]) n++; return n; }
 function overallPhoto(setId){ for(const a of ANGLES){ const p=photos[setId+'#ov_'+a.k]; if(p) return p; } return null; } // 返回首个已拍整体面（用于列表/统计概览）
+/* V124 列表缩略图取图回退：整体正面 -> 其他整体角度（反面）-> 任一单品照；
+   都没有才返回 null 显示占位框。已完成套装尽量显示真实照片而不是空框。 */
+function setThumbPhoto(s){
+  for(const a of ANGLES){ const p=photos[s.id+'#ov_'+a.k]; if(p) return p; }
+  for(const it of (s.items||[])) for(const a of ANGLES){ const p=photos[it.id+'#'+a.k]; if(p) return p; }
+  return null;
+}
 function itemCount(itId){ let n=0; for(const a of ANGLES) if(photos[itId+'#'+a.k]) n++; return n; }
 function itemPhoto(itId, ak){ return photos[itId+'#'+ak] || null; }
 function partCount(s){ let n=0; for(const it of (s.items||[])) n+=itemCount(it.id); return n; } // 所有单品已拍面总数
@@ -2696,8 +2709,8 @@ async function renderSetList(){
     const badge = setState(s)==='done'?'<span class="badge done">✅ 已完成</span>': setState(s)==='doing'?'<span class="badge doing">进行中</span>':'<span class="badge todo">未开始</span>';
     const n = (s.items||[]).length;
     const div=document.createElement('div'); div.className='set-item';
-    // V97：缩略图 = 套装整体正面照（#ov_a1，优先轻量 thumb）；未拍过正面照则留空白占位，不再显示字母/序号；加载失败 onerror 移除 img 退回占位
-    const ov=photos[s.id+'#ov_a1'];
+    // V124：缩略图取图回退 整体正面->反面->单品照（优先轻量 thumb），都没有才留统一框底占位；加载失败 onerror 移除 img 退回占位框
+    const ov=setThumbPhoto(s);
     const thumbHtml = ov ? `<img src="${urlOf(ov.thumb||ov.blob)}" alt="" onerror="this.onerror=null;this.remove();" />` : '';
     div.innerHTML=`<div class="set-thumb">${thumbHtml}</div>
       <div class="info"><div class="as">${escHtml(s.asNo)} <span class="grad-tag">${n} 单品</span></div><div class="name">${escHtml(s.name)||'未命名套装'}</div>
@@ -5472,7 +5485,7 @@ function renderWeekBar(){
 setTimeout(function(){ if(window.renderWeekBar)renderWeekBar(); },900);
 </script>
 <script>/* ===== V108：OCR 攻坚 / 每日清单 / 分享战报 / 应用内 APK 更新 ===== */
-var APP_VERSION_CODE=21, APP_VERSION_NAME='3.0-pro';
+var APP_VERSION_CODE=22, APP_VERSION_NAME='3.1-pro';
 var VERSION_JSON_URL='https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/version.json';
 
 /* ---------- 日期工具 ---------- */

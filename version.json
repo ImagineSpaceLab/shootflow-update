@@ -1,15 +1,15 @@
 {
-  "versionCode": 21,
-  "versionName": "3.0-pro",
-  "minVersionCode": 21,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v123.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v123.apk",
+  "versionCode": 22,
+  "versionName": "3.1-pro",
+  "minVersionCode": 22,
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v124.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v124.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v123.apk",
-    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v123.apk",
-    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v123.apk",
-    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v123.apk",
-    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v123.apk"
+    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v124.apk",
+    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v124.apk",
+    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v124.apk",
+    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v124.apk",
+    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v124.apk"
   ],
-  "notes": "V123：画廊返回直接回套装列表；配置套装清单可添加套装/单品并直接拍摄；首页去最近拍摄；邮件只留立即发送；导出报表移到统计页；连拍再提速；拍摄与照片设置合并、使用说明移到关于版本下；导出照片可按时间/清单/状态/类型筛选。"
+  "notes": "V124：套装列表预览小图统一加上深灰小框框（有照片和没照片的都一样带框）；缩略图取图改为整体正面→反面→单品照回退，只拍了反面或单品的已完成套装也显示真实照片，不再是空框。"
 }
