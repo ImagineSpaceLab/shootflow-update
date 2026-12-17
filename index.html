@@ -1094,6 +1094,29 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
       <div class="hero-bar"><i id="ovBar"></i></div>
       <div class="hero-foot"><span>今日新增 <b id="ovToday">0</b> 张 · 照片 <b id="ovPhoto">0</b> 张</span><span>已完成 / 总任务</span></div>
     </div>
+  </section>
+
+  <!-- V114 今日清单（独立导航页） -->
+  <section id="view-today" class="hidden">
+    <div class="v114-head"><div class="v114-eyebrow">TODAY'S LIST</div>
+      <div class="v114-title">今日清单</div>
+      <div class="v114-sub">今天要拍的套装都在这里，拍完分享完成情况。</div></div>
+    <div class="week-bar" id="weekBar"></div>
+    <div class="v114-acts">
+      <button class="btn primary" type="button" onclick="startTodayQueue()">▶ 开始 / 继续拍摄今日清单</button>
+      <button class="btn" type="button" onclick="go('stats')">今日战报</button>
+    </div>
+    <div class="v114-sec"><h2>今天要拍的套装</h2><span id="todayCount"></span></div>
+    <div id="todayList"></div>
+    <div class="v114-sec"><h2>切换清单</h2><span>历史日 / 本周汇总</span></div>
+    <div class="v114-chips" id="dayChips"></div>
+  </section>
+
+  <!-- V114 全部套装（独立导航页） -->
+  <section id="view-all" class="hidden">
+    <div class="v114-head"><div class="v114-eyebrow">ALL SETS</div>
+      <div class="v114-title">全部套装</div>
+      <div class="v114-sub">按清单、完成状态或 AS 号查找，点开任意套装查看 / 补拍。</div></div>
     <div class="stats" id="statsBar" style="padding:0 0 4px;">
       <div class="stat on" data-f="all" onclick="setFilter('all')"><div class="num c-accent" id="stTotal">0</div><div class="lbl">全部</div></div>
       <div class="stat" data-f="done" onclick="setFilter('done')"><div class="num c-ok" id="stDone">0</div><div class="lbl">已完成</div></div>
@@ -1141,7 +1164,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
       </div>
     </div>
     <div class="shoot-actions">
-      <button class="btn" onclick="go('home')">◀ 返回工作台</button>
+      <button class="btn" onclick="go('settings')">◀ 返回设置</button>
     </div>
   </section>
 
@@ -1224,7 +1247,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
     <div class="muted" id="shootTip" style="text-align:center;margin-top:4px;"></div>
 
     <div class="shoot-actions">
-      <button class="btn" onclick="go('home')">◀ 工作台</button>
+      <button class="btn" onclick="exitShoot()">◀ 返回套装详情</button>
       <button class="btn ok" onclick="finishSetAndExit()">完成本套装 ▸</button>
     </div>
   </section>
@@ -1394,6 +1417,9 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
         </div>
         <div class="settings-tile" onclick="openSettings('guide')">
           <div class="st-ic orange"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><div class="st-txt"><b>使用说明</b><small>拍摄流程与常见问题</small></div><div class="st-arrow">›</div>
+        </div>
+        <div class="settings-tile" onclick="go('board')">
+          <div class="st-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></div><div class="st-txt"><b>副屏看板</b><small>平板遥控拍摄 · 看板地址</small></div><div class="st-arrow">›</div>
         </div>
         <div class="settings-tile" onclick="openSettings('data')">
           <div class="st-ic purple"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13"/><path d="M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8"/></svg></div><div class="st-txt"><b>数据管理</b><small>导入清单 / 导出照片 / 换机备份</small></div><div class="st-arrow">›</div>
@@ -1645,9 +1671,9 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
 
 <nav>
   <div class="tab on" data-t="home" onclick="go('home')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>首页</div>
-  <div class="tab" data-t="board" onclick="go('board')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></span>副屏</div>
+  <div class="tab" data-t="today" onclick="go('today')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>今日清单</div>
   <button class="nav-scan" onclick="startLiveScan()" title="扫一扫识别 AS 号"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M3.5 12h17"/></svg></span><span class="ns-tx">扫一扫</span></button>
-  <div class="tab" data-t="stats" onclick="go('stats')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V6"/><path d="M17 20v-9"/></svg></span>战报</div>
+  <div class="tab" data-t="all" onclick="go('all')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>全部套装</div>
   <div class="tab" data-t="settings" onclick="go('settings')"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></svg></span>设置</div>
 </nav>
 
@@ -1786,7 +1812,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261217-112'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261217-114'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -2452,12 +2478,14 @@ function go(v){
   document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
   const sec=$('view-'+v); if(sec) sec.classList.remove('hidden');
   // 导入/导出已并入设置，导航高亮「设置」
-  const tabKey=(v==='import'||v==='export')?'settings':v;
+  const tabKey=(v==='import'||v==='export'||v==='board')?'settings':(v==='set'||v==='shoot'||v==='gallery')?'all':v;
   document.querySelectorAll('nav .tab').forEach(t=>t.classList.toggle('on', t.dataset.t===tabKey));
   if(v==='shoot'){ renderShoot(); }
   else if(v==='set'){ renderSetDetail(); }
   else if(v==='gallery'){ renderGallery(); }
   else if(v==='home'){ renderSetList(); }
+  else if(v==='all'){ renderSetList(); }
+  else if(v==='today'){ if(window.renderWeekBar)renderWeekBar(); if(window.renderTodayPage)renderTodayPage(); }
   else if(v==='stats'){ renderCharts(); }
   else if(v==='board'){ pushBoardQueue(); try{ refreshBoardPanel(); }catch(_){} }
   else if(v==='export'){ renderExport(); }
@@ -2474,7 +2502,8 @@ function refreshCur(){
   if(v==='shoot') renderShoot();
   else if(v==='set') renderSetDetail();
   else if(v==='gallery') renderGallery();
-  else if(v==='home') renderSetList();
+  else if(v==='home'||v==='all') renderSetList();
+  else if(v==='today'){ if(window.renderWeekBar)renderWeekBar(); if(window.renderTodayPage)renderTodayPage(); }
   else if(v==='stats') renderCharts();
   queueMailCache(); // V76：拍照/删除后刷新报表缓存
 }
@@ -3053,6 +3082,7 @@ async function deleteSet(setId){
   const ids=[];
   for(const a of ANGLES) ids.push(setId+'#ov_'+a.k);
   for(const it of (s.items||[])) for(const a of ANGLES) ids.push(it.id+'#'+a.k);
+  deleteLocalForSet(s, ids); // V113：本地同步文件夹整套装目录同步删除
   for(const id of ids){ if(photos[id]){ await delPhoto(id); delete photos[id]; try{ boardThumbDel(id); }catch(_){} } } // V98：同步清掉副屏缩略图
   await delSet(setId);
   if(cur.setId===setId) cur.setId=null;
@@ -3129,6 +3159,7 @@ async function updateItem(setId, itemId, field, val){
 async function deleteItem(setId, itemId){
   if(!confirm('删除该部件？其照片也会一并删除，且不可恢复。')) return;
   const s=sets.find(x=>x.id===setId); if(!s)return;
+  deleteLocalForPids(ANGLES.map(a=>itemId+'#'+a.k)); // V113：本地同步文件同步删除（须在移除部件前算路径）
   s.items=s.items.filter(x=>x.id!==itemId);
   for(const a of ANGLES){ const pid=itemId+'#'+a.k; if(photos[pid]){ await delPhoto(pid); delete photos[pid]; try{ boardThumbDel(pid); }catch(_){} } } // V98：同步清掉副屏缩略图
   await putSet(s); sets=await loadSets();
@@ -3198,7 +3229,7 @@ function angleSlotHtml(kind, ownerId, a, p){
     <div class="aslot-actions">${actions}</div>
   </div>`;
 }
-async function deleteAngle(kind, ownerId, ak){ const pid=anglePid(kind,ownerId,ak); if(photos[pid]){ await delPhoto(pid); delete photos[pid]; try{ boardThumbDel(pid); }catch(_){} } refreshCur(); try{ syncBoardDone(); }catch(_){} } // V93：删除后同步副屏 done 状态；V98：同时清掉副屏缩略图
+async function deleteAngle(kind, ownerId, ak){ const pid=anglePid(kind,ownerId,ak); deleteLocalForPids([pid]); if(photos[pid]){ await delPhoto(pid); delete photos[pid]; try{ boardThumbDel(pid); }catch(_){} } refreshCur(); try{ syncBoardDone(); }catch(_){} } // V93：删除后同步副屏 done 状态；V98：同时清掉副屏缩略图
 
 async function shootAngle(kind, ownerId, ak){
   const s=getCurSet(); if(!s)return;
@@ -3858,6 +3889,7 @@ function lbPointerUp(e){ lbPanX=e.clientX; lbPanY=e.clientY; lbPointers.delete(e
 async function delLightbox(){
   if(!lbId) return;
   const id=lbId; lbId=null; $('lightbox').classList.add('hidden');
+  deleteLocalForPids([id]); // V113：本地同步文件同步删除
   if(photos[id]){ await delPhoto(id); delete photos[id]; try{ boardThumbDel(id); }catch(_){} refreshCur(); try{ syncBoardDone(); }catch(_){} } // V98：删除后清掉副屏缩略图并刷新 done
 }
 
@@ -4217,13 +4249,13 @@ async function syncToFolder(quiet){
     let added=0, updated=0, skipped=0, failed=0;
     for(const it of items){
       const old=map[it.id];
-      if(old===it.ts){ skipped++; continue; } // 未变化则跳过（增量核心）
+      if(old===it.ts || old===(it.ts+'|'+it.rel)){ skipped++; continue; } // 未变化则跳过（增量核心；V113 记录含路径，改号后必重写新路径）
       try{
         const buf=await it.blob.arrayBuffer();
         const b64=base64FromArrayBuffer(buf);
         const CH=512*1024; let ok=true;
         for(let i=0;i<b64.length;i+=CH){ if(!window.Android.syncFolderWrite(it.rel, b64.substr(i,CH))){ ok=false; break; } }
-        if(ok){ map[it.id]=it.ts; if(old===undefined) added++; else updated++; }
+        if(ok){ map[it.id]=it.ts+'|'+it.rel; if(old===undefined) added++; else updated++; }
         else failed++;
       }catch(e){ failed++; }
     }
@@ -4462,6 +4494,7 @@ async function clearAll(){
     return;
   }
   __clearArmed=false;
+  clearLocalSyncAll(); // V113：本地同步文件夹一并清空（只清本 App 同步目录）
   await clearSets();
   await setMeta('lists',[]); lists=[]; // V97：清空清单索引
   const all=await allPhotos(); for(const p of all) await delPhoto(p.id);
@@ -4540,8 +4573,9 @@ function buildHome(){
   var wrap=document.createElement('div'); wrap.id='v103Home';
   wrap.innerHTML=
    '<div class="v103-head"><div class="v103-date">'+(d.getMonth()+1)+'月'+d.getDate()+'日 · '+wk+' · SHOOTFLOW STUDIO</div>'
-  +'<div class="v103-title">今天，<em>拍点什么？</em></div>'
-  +'<div class="v103-sub" id="v103Sub">导入清单后，跟着队列一面一面拍完。</div></div>'
+  +'<div class="v103-title">套装拍 <em>Pro</em></div>'
+  +'<div class="v103-sub" id="v103Sub">套装产品拍摄流水线：导入清单，逐套装拍正反面，自动命名归档。</div>'
+  +'<div class="v114-flow"><span><b>1</b>导入清单</span><i>→</i><span><b>2</b>拍正反面</span><i>→</i><span><b>3</b>自动命名归档</span><i>→</i><span><b>4</b>分享 / 周报</span></div></div>'
   +'<div id="v103Empty"></div>'
   +'<div class="v103-bento" id="v103Bento">'
   + '<div class="v103-tile dark"><div><div class="t-num" id="v103Rate">0%</div><div class="t-lbl">总进度</div></div><div class="v103-ringbar"><i id="v103Bar" style="width:0%"></i></div></div>'
@@ -4551,8 +4585,12 @@ function buildHome(){
   +'<div class="v103-cta" id="v103Cta"><div class="cta-ic">▶</div><div class="cta-main">'
   + '<div class="cta-t" id="v103CtaT">开始连拍</div><div class="cta-s" id="v103CtaS">拍完一面自动跳下一面，不用回列表</div></div>'
   + '<div class="cta-go">→</div></div>'
-  +'<div class="week-bar" id="weekBar"></div>'
-  +'<div class="v103-sec"><h2>全部套装</h2></div>';
+  +'<div class="v114-quick">'
+  +'<button type="button" onclick="go(\'import\')"><b>导入清单</b><small>Excel / 拍表</small></button>'
+  +'<button type="button" onclick="go(\'today\')"><b>今日清单</b><small>今天要拍的</small></button>'
+  +'<button type="button" onclick="go(\'all\')"><b>全部套装</b><small>查找 / 补拍</small></button>'
+  +'<button type="button" onclick="go(\'stats\')"><b>今日战报</b><small>进度与分享</small></button>'
+  +'</div>';
   home.insertBefore(wrap, home.firstChild);
   document.getElementById('v103Cta').onclick=function(){ startQueue(); };
     /* V108：多选入口与批量条已去掉，首页更干净 */
@@ -4805,6 +4843,7 @@ async function batchDelete(){
     var s=list[k], ids=[];
     ANGLES.forEach(function(a){ ids.push(s.id+'#ov_'+a.k); });
     (s.items||[]).forEach(function(it){ ANGLES.forEach(function(a){ ids.push(it.id+'#'+a.k); }); });
+    deleteLocalForSet(s, ids); // V113：本地同步文件夹整套装目录同步删除
     for(var i=0;i<ids.length;i++){ if(photos[ids[i]]){ await delPhoto(ids[i]); delete photos[ids[i]]; try{boardThumbDel(ids[i]);}catch(_){} } }
     await delSet(s.id);
   }
@@ -4890,7 +4929,7 @@ go=function(v){
       if(navStack.length>30) navStack.splice(0, navStack.length-30);
     }
   }
-  if(v==='home') navStack.length=0;
+  if(v==='home'||v==='today'||v==='all'||v==='settings') navStack.length=0; // V114 根页
   return _go(v);
 };
 
@@ -4919,6 +4958,21 @@ window.handleAndroidBack=function(){
   var view=(typeof cur!=='undefined' && cur) ? cur.view : null;
   if(view==='settings' && typeof settingsSection!=='undefined' && settingsSection){
     tryCall(settingsBack); return true;
+  }
+  /* ②b V113 确定性层级：拍摄/画廊页返回先回套装详情（编辑单品），
+     不管从哪进来的都不一步跳工作台；套装详情再返回才回工作台。 */
+  if((view==='shoot'||view==='gallery') && typeof cur!=='undefined' && cur.setId
+     && typeof sets!=='undefined' && sets.find(function(x){return x.id===cur.setId;})){
+    navStack.length=0; navStack.push('home');
+    navBacking=true;
+    try{ go('set'); }finally{ navBacking=false; }
+    return true;
+  }
+  if(view==='set'){
+    navStack.length=0;
+    navBacking=true;
+    try{ go('home'); }finally{ navBacking=false; }
+    return true;
   }
   /* ③ 回上一页（套装详情/拍摄/相册等从产品里返回来路/工作台） */
   while(navStack.length){
@@ -5205,7 +5259,7 @@ function renderWeekBar(){
 setTimeout(function(){ if(window.renderWeekBar)renderWeekBar(); },900);
 </script>
 <script>/* ===== V108：OCR 攻坚 / 每日清单 / 分享战报 / 应用内 APK 更新 ===== */
-var APP_VERSION_CODE=10, APP_VERSION_NAME='1.9-pro';
+var APP_VERSION_CODE=12, APP_VERSION_NAME='2.1-pro';
 var VERSION_JSON_URL='https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/version.json';
 
 /* ---------- 日期工具 ---------- */
@@ -5410,7 +5464,7 @@ weekLists.sort(function(a,b){return listDateOf(b)<listDateOf(a)?-1:1;});
 await saveWeekLists();
 weekPending=null;
 renderListSel(); selectList('week:'+w.id); onListSelChange();
-go('home'); toast('已生成「'+name+'」，首页与连拍只按这一天走');
+go('today'); toast('已生成「'+name+'」，今日清单与连拍只按这一天走');
 };
 weekDelete=async function(id){
 var w=weekById(id); if(!w) return;
@@ -6087,6 +6141,219 @@ window.onApkDownloadDone=function(ok,msg){
   if(st)st.textContent='下载没成功（网络问题），已保留当前版本，换个网络再点「立即更新」重试。';
  }
 };
+</script>
+
+<script>/* ===== V113：删除同步本地文件夹 =====
+   拍照自动同步保留；App 内删单张/删部件/删套装/批量删/清空时，
+   本地同步文件夹（app 专属 Documents/套装拍Pro归档）对应文件同步删除，
+   不留孤儿。只删本 App 按「套装号/料号-1.jpg、-2.jpg」同步生成的文件，
+   路径经原生 canonical 校验锁在同步目录内，不碰用户其他文件。
+   删不掉明确提示，不静默失败。同步后另做孤儿清扫（改号/导入替换等）。 */
+function syncBridgeOk(){ return !!(window.Android && typeof window.Android.syncFolderDelete==='function'); }
+function syncRelForPid(pid){
+  try{
+    var m=String(pid).match(/^(.+)#(ov_)?(a[12])$/); if(!m) return null;
+    var ownerId=m[1], isOv=!!m[2], ak=m[3];
+    var ang=ANGLES.find(function(a){return a.k===ak;}); if(!ang) return null;
+    for(var i=0;i<sets.length;i++){
+      var s=sets[i], base=esc(asBase(s));
+      if(isOv && s.id===ownerId) return base+'/'+base+ang.sfx+'.jpg';
+      if(!isOv){
+        var it=(s.items||[]).find(function(x){return x.id===ownerId;});
+        if(it) return base+'/'+esc(asBase(it))+ang.sfx+'.jpg';
+      }
+    }
+  }catch(_){}
+  return null;
+}
+function forgetSyncPids(ids){
+  try{
+    var map=JSON.parse(localStorage.getItem('sp_syncMap')||'{}'), ch=false;
+    (ids||[]).forEach(function(id){ if(id in map){ delete map[id]; ch=true; } });
+    if(ch) localStorage.setItem('sp_syncMap', JSON.stringify(map));
+  }catch(_){}
+}
+function deleteLocalRels(rels){
+  var fails=[];
+  if(!syncBridgeOk()) return fails; // 浏览器环境无本地同步文件夹
+  (rels||[]).forEach(function(rel){
+    if(!rel) return;
+    var ok=false;
+    try{ ok=!!window.Android.syncFolderDelete(rel); }catch(_){ ok=false; }
+    if(!ok) fails.push(rel);
+  });
+  if(fails.length) toast('⚠ 本地文件夹有 '+fails.length+' 个文件没删掉：'+fails[0]+(fails.length>1?' 等':'')+'，请在文件管理器手动删');
+  return fails;
+}
+function deleteLocalForPids(ids){
+  var rels=(ids||[]).map(syncRelForPid).filter(Boolean);
+  forgetSyncPids(ids);
+  return deleteLocalRels(rels);
+}
+function deleteLocalForSet(s, ids){
+  forgetSyncPids(ids);
+  if(!syncBridgeOk() || !s) return [];
+  var dir=esc(asBase(s)), ok=false;
+  try{ ok=!!window.Android.syncFolderDeleteDir(dir); }catch(_){ ok=false; }
+  if(!ok){ toast('⚠ 本地文件夹「'+dir+'」没删掉，请在文件管理器手动删'); return [dir]; }
+  return [];
+}
+function clearLocalSyncAll(){
+  try{ localStorage.removeItem('sp_syncMap'); }catch(_){}
+  if(!syncBridgeOk()) return;
+  var n=-1;
+  try{ n=window.Android.syncFolderClear(); }catch(_){ n=-1; }
+  if(n<0) toast('⚠ 本地同步文件夹清空失败，请在文件管理器手动清空归档文件夹');
+}
+/* 孤儿清扫：每次同步后，删掉同步目录里已不对应任何现存照片的
+   本 App 命名文件（套装号/料号-1.jpg、-2.jpg），覆盖改号、导入替换等路径。
+   数据未加载（套装与照片都为空）时跳过，防误删；清空走 clearLocalSyncAll。 */
+function sweepSyncOrphans(){
+  if(!syncBridgeOk() || typeof window.Android.syncFolderList!=='function') return 0;
+  if(!sets.length && !Object.keys(photos).length) return 0;
+  var cur={};
+  sets.forEach(function(s){
+    var base=esc(asBase(s));
+    ANGLES.forEach(function(a){
+      if(photos[s.id+'#ov_'+a.k]) cur[base+'/'+base+a.sfx+'.jpg']=1;
+      (s.items||[]).forEach(function(it){
+        if(photos[it.id+'#'+a.k]) cur[base+'/'+esc(asBase(it))+a.sfx+'.jpg']=1;
+      });
+    });
+  });
+  var files=[];
+  try{ files=JSON.parse(window.Android.syncFolderList()||'[]'); }catch(_){ return 0; }
+  var orphans=files.filter(function(rel){
+    return /^[^/]+\/[^/]+-[12]\.jpg$/i.test(rel) && !cur[rel];
+  });
+  if(orphans.length) deleteLocalRels(orphans);
+  // 同步记录里已不存在的照片 id 一并清掉
+  try{
+    var map=JSON.parse(localStorage.getItem('sp_syncMap')||'{}'), ch=false;
+    Object.keys(map).forEach(function(id){ if(!photos[id]){ delete map[id]; ch=true; } });
+    if(ch) localStorage.setItem('sp_syncMap', JSON.stringify(map));
+  }catch(_){}
+  return orphans.length;
+}
+var _syncToFolderV113=syncToFolder;
+syncToFolder=async function(quiet){
+  await _syncToFolderV113(quiet);
+  try{ sweepSyncOrphans(); }catch(_){}
+};
+</script>
+
+<style>
+/* V114 首页与导航：苹果风低饱和，延续石墨银主题变量 */
+.v114-head{padding:6px 2px 4px;}
+.v114-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--t-muted);}
+.v114-title{font-size:27px;font-weight:800;color:var(--t-text);margin-top:2px;}
+.v114-sub{font-size:13px;color:var(--t-muted);margin-top:4px;line-height:1.55;}
+.v114-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.v114-flow span{display:inline-flex;align-items:center;gap:6px;background:var(--t-card);
+  border:1px solid var(--t-line);border-radius:99px;padding:6px 11px 6px 7px;
+  font-size:12.5px;font-weight:600;color:var(--t-text);}
+.v114-flow b{width:18px;height:18px;border-radius:50%;background:var(--t-primary);
+  color:var(--t-on-primary);display:inline-flex;align-items:center;justify-content:center;font-size:11px;}
+.v114-flow i{color:var(--t-muted);font-style:normal;font-size:12px;}
+.v114-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.v114-quick button{background:var(--t-card);border:1px solid var(--t-line);border-radius:16px;
+  padding:15px 16px;text-align:left;cursor:pointer;color:var(--t-text);}
+.v114-quick button:active{transform:scale(.98);}
+.v114-quick b{display:block;font-size:16px;font-weight:700;}
+.v114-quick small{display:block;font-size:12px;color:var(--t-muted);margin-top:3px;}
+.v114-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.v114-acts .btn{flex:1 1 auto;padding:12px 10px;}
+.v114-sec{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px;}
+.v114-sec h2{font-size:17px;font-weight:800;color:var(--t-text);margin:0;}
+.v114-sec span{font-size:12px;color:var(--t-muted);}
+.v114-chips{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:8px;}
+.v114-chips button{background:var(--t-card);border:1px solid var(--t-line);border-radius:99px;
+  padding:8px 14px;font-size:13px;font-weight:600;color:var(--t-text);cursor:pointer;}
+.v114-chips button.on{background:var(--t-primary);color:var(--t-on-primary);border-color:var(--t-primary);}
+.v114-empty{background:var(--t-card);border:1px dashed var(--t-line);border-radius:16px;
+  padding:22px 18px;text-align:center;color:var(--t-muted);font-size:13.5px;line-height:1.7;}
+#view-today .set-item,#view-all .set-item{cursor:pointer;}
+</style>
+<script>
+/* V114 首页与导航：今日清单页渲染 / 历史日切换 / 今日连拍入口 */
+(function(){
+'use strict';
+function facesOf(s){
+  var total=2*(1+(s.items||[]).length), shot=0;
+  ['a1','a2'].forEach(function(a){ if(photos[s.id+'#ov_'+a]) shot++; });
+  (s.items||[]).forEach(function(it){ ['a1','a2'].forEach(function(a){ if(photos[it.id+'#'+a]) shot++; }); });
+  return {total:total, shot:shot};
+}
+window.renderTodayPage=function(){
+  var list=document.getElementById('todayList'); if(!list) return;
+  var tw=(typeof dayListFor==='function')?dayListFor(dayStr()):null;
+  var cnt=document.getElementById('todayCount');
+  if(!tw){
+    if(cnt) cnt.textContent='';
+    list.innerHTML='<div class="v114-empty">今天还没有清单。<br>拍一张今天的拍摄表，或导入清单文件，自动生成今日清单。</div>';
+  }else{
+    var sc=weekSets(tw);
+    if(cnt) cnt.textContent='共 '+sc.length+' 套';
+    list.innerHTML=sc.map(function(s){
+      var f=facesOf(s), pct=f.total?Math.round(f.shot/f.total*100):0;
+      var badge=f.shot>=f.total?'<span class="badge done">✅ 已完成</span>'
+        :f.shot>0?'<span class="badge doing">进行中</span>':'<span class="badge todo">未开始</span>';
+      return '<div class="set-item" onclick="openGallery(\''+s.id+'\')">'
+        +'<div class="info"><div class="as">'+escHtml(s.asNo)+' <span class="grad-tag">'+(s.items||[]).length+' 单品</span></div>'
+        +'<div class="name">'+escHtml(s.name||'未命名套装')+'</div>'
+        +'<div class="sub">已拍 '+f.shot+' / '+f.total+' 面</div>'
+        +'<div class="progress"><i style="width:'+pct+'%"></i></div></div>'
+        +'<div class="set-right">'+badge+'</div></div>';
+    }).join('')||'<div class="v114-empty">今日清单是空的，重新拍表导入一次。</div>';
+  }
+  /* 历史日 / 本周汇总 / 全部 切换 */
+  var chips=document.getElementById('dayChips');
+  if(chips){
+    var curId=selectedListId(), html='';
+    (weekLists||[]).forEach(function(w){
+      var isToday=listDateOf(w)===dayStr();
+      html+='<button type="button" class="'+(curId==='week:'+w.id?'on':'')+'" '
+        +'onclick="selectList(\'week:'+w.id+'\');onListSelChange();go(\'all\')">'
+        +(isToday?'今日 · ':'')+escHtml(w.name)+'</button>';
+    });
+    html+='<button type="button" class="'+(curId==='weekall'?'on':'')+'" '
+      +'onclick="selectList(\'weekall\');onListSelChange();go(\'all\')">本周汇总</button>';
+    html+='<button type="button" class="'+(curId===''?'on':'')+'" '
+      +'onclick="selectList(\'\');onListSelChange();go(\'all\')">全部套装</button>';
+    chips.innerHTML=html;
+  }
+};
+window.startTodayQueue=function(){
+  var tw=(typeof dayListFor==='function')?dayListFor(dayStr()):null;
+  if(!tw){ toast('今天还没有清单，先拍表导入今日清单'); if(window.weekPickImage)weekPickImage(); return; }
+  if(selectedListId()!=='week:'+tw.id){ selectList('week:'+tw.id); onListSelChange(); }
+  startQueue();
+};
+/* 首页主行动文案：有今日清单时直达今日连拍（refreshHome 在 V103 闭包内，
+   故挂在 renderWeekBar 包装上同步刷新，renderSetList 每次都会调它） */
+function adjustHomeCta(){
+  var tw=(typeof dayListFor==='function')?dayListFor(dayStr()):null;
+  var t=document.getElementById('v103CtaT'), cta=document.getElementById('v103Cta');
+  if(!t||!cta) return;
+  if(tw&&sets.length){
+    var pr=weekProgress(tw);
+    t.textContent=pr.shot>=pr.total?'今日清单全部拍完 🎉':'继续拍摄今日清单';
+    var sub=document.getElementById('v103CtaS');
+    if(sub) sub.textContent='今天 '+pr.sets+' 套 · 已拍 '+pr.shot+'/'+pr.total+' 面 · 完成率 '+pr.rate+'%';
+    cta.onclick=function(){ startTodayQueue(); };
+  }else{
+    cta.onclick=function(){ startQueue(); };
+  }
+}
+/* 清单变化后同步刷新今日页 */
+var _renderWeekBarV114=(typeof renderWeekBar==='function')?renderWeekBar:null;
+if(_renderWeekBarV114){
+  renderWeekBar=function(){ _renderWeekBarV114(); try{ renderTodayPage(); adjustHomeCta(); }catch(_){} };
+}
+/* 切回首页时也同步主行动文案（renderSetList 异步完成后再校准一次） */
+var _goV114=go;
+go=function(v){ var r=_goV114(v); if(v==='home') setTimeout(adjustHomeCta,350); return r; };
+})();
 </script>
 </body>
 </html>

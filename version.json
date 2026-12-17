@@ -1,15 +1,15 @@
 {
-  "versionCode": 10,
-  "versionName": "1.9-pro",
-  "minVersionCode": 10,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v112.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v112.apk",
+  "versionCode": 12,
+  "versionName": "2.1-pro",
+  "minVersionCode": 12,
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v114.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v114.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v112.apk",
-    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v112.apk",
-    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v112.apk",
-    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v112.apk",
-    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v112.apk"
+    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v114.apk",
+    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v114.apk",
+    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v114.apk",
+    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v114.apk",
+    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v114.apk"
   ],
-  "notes": "V112 应用内一键自动更新：打开 App 自动检查，有新版顶部横幅点一下自动下载安装，不用再手动下载 APK。"
+  "notes": "V114：首页简单化（一眼看懂拍摄流水线）；今日清单、全部套装单独导航；副屏移入设置。"
 }
