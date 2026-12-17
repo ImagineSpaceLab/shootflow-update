@@ -1,15 +1,19 @@
 {
-  "versionCode": 25,
-  "versionName": "3.4-pro",
-  "minVersionCode": 25,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v127.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v127.apk",
+  "versionCode": 26,
+  "versionName": "3.5-pro",
+  "minVersionCode": 26,
+  "webBuild": "20261218-128",
+  "minNativeVersionCode": 26,
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v128.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v127.apk",
-    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v127.apk",
-    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v127.apk",
-    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v127.apk",
-    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v127.apk"
+    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v128.apk",
+    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v128.apk",
+    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v128.apk",
+    "https://cdn.statically.io/gh/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
+    "https://raw.githack.com/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
+    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
+    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v128.apk"
   ],
-  "notes": "V127：首页改工作台（进度环+今日数据+近7天趋势+快捷入口+各清单进度，不再重复显示进度）；套装列表缩略图懒加载提速，只加载看得见的小图，去掉深灰小框，滑动更顺。"
+  "notes": "V128：更新通道多加备用线路（检查更新与安装包下载 8 路并行取最新，缓存滞后不再误判已是最新）；更新只装一次——升到 V128 装这一次，之后界面更新打开 App 自动刷新、不用再安装。界面功能与 V127 一样，数据保留。"
 }
