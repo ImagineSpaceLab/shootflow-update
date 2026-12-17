@@ -1,15 +1,15 @@
 {
-  "versionCode": 23,
-  "versionName": "3.2-pro",
-  "minVersionCode": 23,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v125.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v125.apk",
+  "versionCode": 24,
+  "versionName": "3.3-pro",
+  "minVersionCode": 24,
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v126.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v126.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v125.apk",
-    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v125.apk",
-    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v125.apk",
-    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v125.apk",
-    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v125.apk"
+    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v126.apk",
+    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v126.apk",
+    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v126.apk",
+    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v126.apk",
+    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v126.apk"
   ],
-  "notes": "V125：「配置套装清单」里增加「导入清单」入口（Excel/CSV/拍表）；清单点「添加」改成新套装和它的单品一同添加（单品多行可增删、名称可选），去掉给已有套装加单品（去套装详情里加）；添加完留在清单管理页可继续添加。"
+  "notes": "V126：软件改名为「产品拍 Studio」（桌面名、标题、分享图、钉钉消息同步改名）；包名不变、覆盖更新、数据和照片保留，归档文件夹不变。"
 }
