@@ -1,19 +1,19 @@
 {
-  "versionCode": 26,
-  "versionName": "3.5-pro",
-  "minVersionCode": 26,
-  "webBuild": "20261218-130",
-  "minNativeVersionCode": 26,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v128.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
+  "versionCode": 27,
+  "versionName": "3.6-pro",
+  "minVersionCode": 27,
+  "webBuild": "20261218-131",
+  "minNativeVersionCode": 27,
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v131.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v131.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v128.apk",
-    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v128.apk",
-    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v128.apk",
-    "https://cdn.statically.io/gh/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
-    "https://raw.githack.com/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
-    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
-    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v128.apk"
+    "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v131.apk",
+    "https://fastly.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v131.apk",
+    "https://gcore.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v131.apk",
+    "https://cdn.statically.io/gh/Janzhang0621/shootflow-update/main/shootflow-pro-v131.apk",
+    "https://raw.githack.com/Janzhang0621/shootflow-update/main/shootflow-pro-v131.apk",
+    "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v131.apk",
+    "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v131.apk"
   ],
-  "notes": "V130 界面更新（批量修复 6 条）：连拍开关点开/点关即时切换；配置清单更名/删除打字不再被键盘挡住，删除与改名有进度展示；任务页筛选合并为一个「筛选」入口（状态/清单/日期在面板里选，条件以标签显示），整页布局更紧凑；副屏看板去掉「拍下一个未拍」按钮；新增工业风、清新风、时尚风、赛博朋克 4 套主题，图标样式随主题一起变；拍摄日期移到查看按钮下方，套装详情新增拍照记录。打开 App 自动刷新界面、不用安装。数据保留。"
+  "notes": "V131 更新通道升级：为 GitHub 账号改名做准备，App 同时认新旧两个更新地址，改名后更新不会断。这版要装一次（应用内点更新自动下载安装，数据保留），之后界面更新仍自动刷新不用安装。"
 }
