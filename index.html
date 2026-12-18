@@ -1123,25 +1123,34 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
     <div class="v114-chips" id="dayChips"></div>
     </div>
     <div id="setsPaneAll" class="hidden">
-    <div class="stats" id="statsBar" style="padding:0 0 4px;">
-      <div class="stat on" data-f="all" onclick="setFilter('all')"><div class="num c-accent" id="stTotal">0</div><div class="lbl">全部</div></div>
-      <div class="stat" data-f="done" onclick="setFilter('done')"><div class="num c-ok" id="stDone">0</div><div class="lbl">已完成</div></div>
-      <div class="stat" data-f="todo" onclick="setFilter('todo')"><div class="num c-warn" id="stTodo">0</div><div class="lbl">未完成</div></div>
-      <div class="stat info"><div class="num c-purple" id="stPhoto">0</div><div class="lbl">已拍照片</div></div>
-    </div>
-    <div class="toolbar home-toolbar">
-      <select id="listSel" class="list-sel" onchange="onListSelChange()" title="按清单筛选"><option value="">全部 (0)</option></select>
+    <div class="v130-filterrow">
       <input type="text" class="search" id="searchInput" placeholder="搜索 AS 号 / 名称…" oninput="if(window.scheduleRenderSetList127)scheduleRenderSetList127();else renderSetList()" />
-      <button class="btn" onclick="resetSearch()" title="清除搜索与筛选条件">✕ 清除</button>
+      <button type="button" class="btn v130-filterbtn" id="filterBtn130" onclick="toggleFilter130()" aria-expanded="false">筛选<span id="filterCount130"></span></button>
     </div>
-
-    <div class="v129-datebar" id="dateBar129" role="group" aria-label="按拍摄日期筛选">
-      <button type="button" class="v129-chip on" data-df="all" onclick="setDateFilter129('all')">全部日期</button>
-      <button type="button" class="v129-chip" data-df="today" onclick="setDateFilter129('today')">今天</button>
-      <button type="button" class="v129-chip" data-df="yesterday" onclick="setDateFilter129('yesterday')">昨天</button>
-      <button type="button" class="v129-chip" data-df="week" onclick="setDateFilter129('week')">近7天</button>
-      <button type="button" class="v129-chip" data-df="month" onclick="setDateFilter129('month')">本月</button>
-      <label class="v129-datepick">指定日期<input type="date" id="datePick129" onchange="onDatePick129(this)" /></label>
+    <div class="v130-filtertags" id="filterTags130"></div>
+    <div class="v130-filterpanel hidden" id="filterPanel130">
+      <div class="v130-fsec">状态</div>
+      <div class="stats" id="statsBar" style="padding:0 0 4px;">
+        <div class="stat on" data-f="all" onclick="setFilter('all')"><div class="num c-accent" id="stTotal">0</div><div class="lbl">全部</div></div>
+        <div class="stat" data-f="done" onclick="setFilter('done')"><div class="num c-ok" id="stDone">0</div><div class="lbl">已完成</div></div>
+        <div class="stat" data-f="todo" onclick="setFilter('todo')"><div class="num c-warn" id="stTodo">0</div><div class="lbl">未完成</div></div>
+        <div class="stat info"><div class="num c-purple" id="stPhoto">0</div><div class="lbl">已拍照片</div></div>
+      </div>
+      <div class="v130-fsec">清单</div>
+      <select id="listSel" class="list-sel" onchange="onListSelChange()" title="按清单筛选"><option value="">全部 (0)</option></select>
+      <div class="v130-fsec">拍摄日期</div>
+      <div class="v129-datebar" id="dateBar129" role="group" aria-label="按拍摄日期筛选">
+        <button type="button" class="v129-chip on" data-df="all" onclick="setDateFilter129('all')">全部日期</button>
+        <button type="button" class="v129-chip" data-df="today" onclick="setDateFilter129('today')">今天</button>
+        <button type="button" class="v129-chip" data-df="yesterday" onclick="setDateFilter129('yesterday')">昨天</button>
+        <button type="button" class="v129-chip" data-df="week" onclick="setDateFilter129('week')">近7天</button>
+        <button type="button" class="v129-chip" data-df="month" onclick="setDateFilter129('month')">本月</button>
+        <label class="v129-datepick">指定日期<input type="date" id="datePick129" onchange="onDatePick129(this)" /></label>
+      </div>
+      <div class="v130-facts">
+        <button type="button" class="btn" onclick="resetSearch()">✕ 清除全部筛选</button>
+        <button type="button" class="btn primary" onclick="toggleFilter130(false)">完成</button>
+      </div>
     </div>
     <div class="muted" id="listHint" style="margin-top:4px;"></div>
     <div class="set-list" id="setList"></div>
@@ -1167,7 +1176,6 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
       <div class="toolbar" style="flex-wrap:wrap;gap:8px;">
         <button class="btn" onclick="refreshBoardPanel()"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg> 刷新地址</button>
         <button class="btn" onclick="pushBoardQueue();refreshBoardPanel()"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg> 刷新看板数据</button>
-        <button class="btn primary" onclick="boardNextLocal()">▶ 拍下一个未拍项</button>
       </div>
       <div id="boardCands" class="hint" style="margin-top:8px;"></div>
       <div class="hint" style="margin-top:10px;line-height:1.7;">
@@ -1445,7 +1453,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
           <div class="st-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="m8.8 12.2 2 2 3.6-3.8"/><path d="M8.8 17.5h6.4"/></svg></div><div class="st-txt"><b>配置套装清单</b><small>导入 / 添加 / 改名 / 删除清单</small></div><div class="st-arrow">›</div>
         </div>
         <div class="settings-tile" onclick="openSettings('theme')">
-          <div class="st-ic purple"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".5" fill="currentColor"/><circle cx="12" cy="7.5" r=".5" fill="currentColor"/><circle cx="15.5" cy="10" r=".5" fill="currentColor"/><path d="M12 21c4 0 9-2.5 9-9"/></svg></div><div class="st-txt"><b>主题外观</b><small>石墨银 / 午夜黑 / 天蓝 / 薄荷 / 星光</small></div><div class="st-arrow">›</div>
+          <div class="st-ic purple"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".5" fill="currentColor"/><circle cx="12" cy="7.5" r=".5" fill="currentColor"/><circle cx="15.5" cy="10" r=".5" fill="currentColor"/><path d="M12 21c4 0 9-2.5 9-9"/></svg></div><div class="st-txt"><b>主题外观</b><small>石墨银 / 午夜黑 / 工业 / 清新 / 时尚 / 赛博等 9 套</small></div><div class="st-arrow">›</div>
         </div>
         <div class="settings-tile" onclick="openSettings('update')">
           <div class="st-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg></div><div class="st-txt"><b>在线更新</b><small>检查并下载新版界面</small></div><div class="st-arrow">›</div>
@@ -1636,6 +1644,10 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
         <button type="button" class="theme-card" data-theme-card="klein" onclick="applyTheme('klein')"><div class="theme-sw" style="background:#EFF5FC"><i class="s1" style="background:#0071E3"></i><i class="s2" style="background:#B9D6F5"></i><i class="s3" style="background:#10233B"></i></div><div class="theme-name">天蓝<span class="t-check">✓</span></div><div class="theme-desc">浅色 · 清爽</div></button>
         <button type="button" class="theme-card" data-theme-card="matcha" onclick="applyTheme('matcha')"><div class="theme-sw" style="background:#EEF6F1"><i class="s1" style="background:#248A5A"></i><i class="s2" style="background:#C4E6D2"></i><i class="s3" style="background:#16301F"></i></div><div class="theme-name">薄荷<span class="t-check">✓</span></div><div class="theme-desc">浅色 · 柔和</div></button>
         <button type="button" class="theme-card" data-theme-card="sakura" onclick="applyTheme('sakura')"><div class="theme-sw" style="background:#FAF6EF"><i class="s1" style="background:#9A7B4F"></i><i class="s2" style="background:#EDE3D3"></i><i class="s3" style="background:#2E2A24"></i></div><div class="theme-name">星光<span class="t-check">✓</span></div><div class="theme-desc">浅色 · 温润</div></button>
+        <button type="button" class="theme-card" data-theme-card="industrial" onclick="applyTheme('industrial')"><div class="theme-sw" style="background:#E8E6E1"><i class="s1" style="background:#E8590C"></i><i class="s2" style="background:#9AA0A6"></i><i class="s3" style="background:#1F2225"></i><span class="v130-theme-ic" style="color:#E8590C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 20h16M9 20v-6h6v6"/></svg></span></div><div class="theme-name">工业风<span class="t-check">✓</span></div><div class="theme-desc">粗描边 · 方角</div></button>
+        <button type="button" class="theme-card" data-theme-card="fresh" onclick="applyTheme('fresh')"><div class="theme-sw" style="background:#F2FBF5"><i class="s1" style="background:#0E9F6E"></i><i class="s2" style="background:#BDEBD3"></i><i class="s3" style="background:#14342B"></i><span class="v130-theme-ic" style="color:#0E9F6E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21c-5-2-8-6-8-11V5h5c5 0 9 3 11 8-3 1-6 1-9-1 1 3 1 6 1 9z"/></svg></span></div><div class="theme-name">清新风<span class="t-check">✓</span></div><div class="theme-desc">圆润细线 · 薄荷</div></button>
+        <button type="button" class="theme-card" data-theme-card="fashion" onclick="applyTheme('fashion')"><div class="theme-sw" style="background:#FAFAFA"><i class="s1" style="background:#111111"></i><i class="s2" style="background:#D8D8D8"></i><i class="s3" style="background:#111111"></i><span class="v130-theme-ic" style="color:#111111"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span></div><div class="theme-name">时尚风<span class="t-check">✓</span></div><div class="theme-desc">极简几何 · 黑白</div></button>
+        <button type="button" class="theme-card" data-theme-card="cyber" onclick="applyTheme('cyber')"><div class="theme-sw" style="background:#070812"><i class="s1" style="background:#00E5FF"></i><i class="s2" style="background:#FF2E97"></i><i class="s3" style="background:#E6F6FF"></i><span class="v130-theme-ic" style="color:#00E5FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span></div><div class="theme-name">赛博朋克<span class="t-check">✓</span></div><div class="theme-desc">霓虹描边 · 深色</div></button>
       </div>
     </div>
     <div class="panel settings-group hidden" data-sg="about">
@@ -1865,7 +1877,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261218-129'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261218-130'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -2748,11 +2760,12 @@ async function renderSetList(){
     const thumbHtml = ovE ? `<img class="lazy-thumb" data-pid="${escHtml(ovE.pid)}" loading="lazy" decoding="async" alt="" />` : '';
     div.innerHTML=`<div class="set-thumb">${thumbHtml}</div>
       <div class="info"><div class="as">${escHtml(s.asNo)} <span class="grad-tag">${n} 单品</span></div><div class="name">${escHtml(s.name)||'未命名套装'}</div>
-      <div class="sub">整体 ${oc}/${MAX_ANGLES} 张 · 单品 ${n} 个 · 已拍 ${totalC} 张 · <span class="v129-date">${window.shootDateLabel129?shootDateLabel129(s):''}</span></div>
+      <div class="sub">整体 ${oc}/${MAX_ANGLES} 张 · 单品 ${n} 个 · 已拍 ${totalC} 张</div>
       <div class="progress"><i style="width:${pct}%"></i></div></div>
       <div class="set-right">
         ${badge}
         <button class="btn sm" data-act="open">查看</button>
+        <div class="v130-card-date">${window.shootDateLabel129?shootDateLabel129(s):''}</div>
       </div>`;
     div.querySelector('[data-act=open]').onclick=()=>openGallery(s.id);
     div.onclick=e=>{ if(e.target.tagName!=='BUTTON') openGallery(s.id); };
@@ -3724,7 +3737,7 @@ function stopCapGuide(){
   const g=$('capGuide'); if(g) g.classList.add('hidden');
 }
 function updateCapAntiShakeBtn(){ const b=$('capAntiShakeBtn'); if(!b)return; const on=!!settings.antiShake; b.textContent='🛡 防抖 '+(on?'开':'关'); b.classList.toggle('active',on); }
-function toggleCapAntiShake(){ settings.antiShake=!settings.antiShake; setMeta('settings',settings).catch(()=>{}); updateCapAntiShakeBtn(); toast(settings.antiShake?'防抖连拍已开启（多拍几张挑最清晰，略慢）':'防抖已关（单张快拍，手稳时用）'); }
+function toggleCapAntiShake(){ settings.antiShake=!settings.antiShake; setMeta('settings',settings).catch(()=>{}); var _ac=$('antiShake'); if(_ac)_ac.checked=!!settings.antiShake; updateCapAntiShakeBtn(); toast(settings.antiShake?'防抖连拍已开启（多拍几张挑最清晰，略慢）':'防抖已关（单张快拍，手稳时用）'); }
 function closeCapture(){
   stopCapGuide(); // v69 关闭辅助线计时器
   capWideOn=false; const _wb=$('capWideBtn'); if(_wb){ _wb.textContent='🔭 广角'; _wb.classList.remove('active'); } // V92：关闭相机重置广角状态
@@ -4940,7 +4953,7 @@ setTimeout(function(){ if(queueMode) openCapture(next.kind,next.ownerId,next.ak)
 };
 /* 取消拍摄 = 退出连拍，避免队列和手动操作打架 */
 var _closeCapture=closeCapture;
-closeCapture=function(){ queueMode=false; _closeCapture(); };
+closeCapture=function(){ queueMode=false; _closeCapture(); try{ refreshQueueBar(); }catch(_){} }; /* V130 连拍开关同步 */
 
 /* ---------- 重拍对比抽屉（替代 confirm） ---------- */
 var _shootAngle=shootAngle;
@@ -5021,7 +5034,9 @@ function refreshQueueBar(){
         return '<span class="v103-qchip'+(f.done?' done':'')+(i===nextIdx?' next':'')+'" data-fi="'+i+'">'+(f.done?'✓ ':'')+escHtml(f.label)+'</span>';
       }).join('')+'</div>';
   document.getElementById('v103QueueToggle').onclick=function(){
-    queueMode=!queueMode; refreshQueueBar();
+    queueMode=!queueMode;
+    this.textContent=queueMode?'连拍开':'连拍关'; this.classList.toggle('on',queueMode);
+    refreshQueueBar();
     toast(queueMode?'连拍模式开：拍完自动跳下一面':'连拍模式关');
     if(queueMode){ var n=faces[nextIdx]; if(n)openCapture(n.kind,n.ownerId,n.ak); }
   };
@@ -6592,9 +6607,9 @@ window.renderTodayPage=function(){
       return '<div class="set-item" onclick="openGallery(\''+s.id+'\')">'
         +'<div class="info"><div class="as">'+escHtml(s.asNo)+' <span class="grad-tag">'+(s.items||[]).length+' 单品</span></div>'
         +'<div class="name">'+escHtml(s.name||'未命名套装')+'</div>'
-        +'<div class="sub">已拍 '+f.shot+' 张 · 单品 '+(s.items||[]).length+' 个 · '+'<span class="v129-date">'+(window.shootDateLabel129?shootDateLabel129(s):'')+'</span></div>'
+        +'<div class="sub">已拍 '+f.shot+' 张 · 单品 '+(s.items||[]).length+' 个</div>'
         +'<div class="progress"><i style="width:'+pct+'%"></i></div></div>'
-        +'<div class="set-right">'+badge+'</div></div>';
+        +'<div class="set-right">'+badge+'<div class="v130-card-date">'+(window.shootDateLabel129?shootDateLabel129(s):'')+'</div></div></div>';
     }).join('')||'<div class="v114-empty">今日清单是空的，重新拍表导入一次。</div>';
   }
   /* 历史日 / 本周汇总 / 全部 切换 */
@@ -6973,8 +6988,10 @@ async function deleteListOnly(){
       moved.forEach(function(s){ s.listId=DEFAULT_LIST_ID; s.listName=DEFAULT_LIST_NAME; });
       if(moved.length) await putSets(moved);
       /* 照片归属同步转未分类，归档随下次同步迁到「未分类清单」文件夹 */
+      var _tot130=Object.keys(photos).filter(function(k){return photos[k]&&photos[k].listName===nm2;}).length,_done130=0;
       for(var k in photos){ var p=photos[k];
-        if(p && p.listName===nm2){ p.listName='未分类清单'; try{ await putPhoto(p); }catch(_){} } }
+        if(p && p.listName===nm2){ p.listName='未分类清单'; try{ await putPhoto(p); }catch(_){}
+          _done130++; if(window.__prog130)__prog130(_done130,_tot130,'正在转移照片归属'); } }
       lists=(lists||[]).filter(function(l){return l.id!==id;});
       try{ await setMeta('lists',lists); }catch(_){}
       await afterListDeleted('已删除清单「'+nm2+'」，'+moved.length+' 个套装转入未分类，照片保留');
@@ -7007,6 +7024,7 @@ async function deleteListAllStep2(){
     var isWeek=val.indexOf('week:')===0;
     var sc=isWeek?weekSets(weekById(val.slice(5))):sets.filter(function(s){return s.listId===val.slice(5);});
     for(var i=0;i<sc.length;i++){
+      if(window.__prog130)__prog130(i,sc.length,'正在删除套装与照片');
       var s=sc[i], ids=[];
       ['a1','a2'].forEach(function(a){ ids.push(s.id+'#ov_'+a);
         (s.items||[]).forEach(function(it){ ids.push(it.id+'#'+a); }); });
@@ -7157,8 +7175,10 @@ async function renameList120(){
     }
     /* 照片归属同步改名，归档随同步迁到新名文件夹、旧名清扫 */
     var pn=0;
+    var _tot130=Object.keys(photos).filter(function(k){return photos[k]&&photos[k].listName===old;}).length;
     for(var k in photos){ var p=photos[k];
-      if(p && p.listName===old){ p.listName=nn; pn++; try{ await putPhoto(p); }catch(_){} } }
+      if(p && p.listName===old){ p.listName=nn; pn++; try{ await putPhoto(p); }catch(_){}
+        if(window.__prog130)__prog130(pn,_tot130,'正在更新照片归属'); } }
     hideV119Sheet();
     await refreshData();
     renderShootListBars();
@@ -8482,6 +8502,446 @@ window.resetDateFilter129=function(silent){
   if(!silent&&typeof renderSetList==='function') renderSetList();
 };
 syncDateUI129();
+})();
+</script>
+
+
+<style>/* ===== V130：筛选合并/布局/主题多样化/进度/键盘避让 ===== */
+/* --- 任务页头部压缩 --- */
+#view-sets .v114-head{margin:2px 0 8px;}
+#view-sets .v114-eyebrow{font-size:10px;letter-spacing:3px;}
+#view-sets .v114-title{font-size:24px;line-height:1.15;margin:2px 0;}
+#view-sets .v114-sub{font-size:12.5px;line-height:1.45;}
+#view-sets .v115-seg{margin:8px 0;}
+/* --- 筛选一行 + 面板 + 标签 --- */
+.v130-filterrow{display:flex;gap:8px;align-items:center;margin-top:8px;}
+.v130-filterrow .search{flex:1;min-width:0;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--t-line);background:var(--t-card);color:var(--t-text);font-size:14px;}
+.v130-filterbtn{flex:none;padding:11px 16px;border-radius:12px;font-weight:700;}
+.v130-filterbtn #filterCount130{color:var(--sch-green,#006747);font-weight:800;}
+.v130-filterbtn.open{background:var(--sch-green,#006747);color:#fff;border-color:var(--sch-green,#006747);}
+.v130-filterbtn.open #filterCount130{color:#fff;}
+.v130-filtertags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.v130-filtertags:empty{display:none;}
+.v130-tag{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--sch-green,#006747);
+  color:var(--sch-green,#006747);background:var(--t-card);border-radius:99px;
+  padding:4px 6px 4px 11px;font-size:12px;font-weight:700;cursor:pointer;}
+.v130-tag b{font-weight:900;padding:0 4px;}
+.v130-filterpanel{background:var(--t-card);border:1px solid var(--t-line);border-radius:16px;
+  padding:12px 14px 14px;margin-top:8px;box-shadow:var(--t-shadow);}
+.v130-filterpanel.hidden{display:none;}
+.v130-fsec{font-size:12px;font-weight:800;color:var(--t-muted);margin:10px 0 6px;letter-spacing:1px;}
+.v130-fsec:first-child{margin-top:0;}
+.v130-filterpanel .list-sel{width:100%;padding:11px;border-radius:12px;font-size:14px;}
+.v130-filterpanel .v129-datebar{margin-top:0;}
+.v130-facts{display:flex;gap:8px;margin-top:14px;}
+.v130-facts .btn{flex:1;padding:12px;}
+/* --- 列表卡片紧凑一行化 --- */
+#view-sets .set-item{padding:8px 10px;gap:10px;align-items:center;}
+#view-sets .set-item .as{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#view-sets .set-item .name{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#view-sets .set-item .sub{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#view-sets .set-right{flex-direction:column;align-items:flex-end;gap:4px;}
+.v130-card-date{font-size:11px;color:var(--sch-green,#006747);font-weight:700;white-space:nowrap;}
+/* --- 详情拍照记录 --- */
+.v130-record{background:var(--t-card);border:1px solid var(--t-line);border-radius:16px;
+  padding:12px 14px;margin-top:12px;}
+.v130-record h3{font-size:14px;margin:0 0 8px;color:var(--t-text);}
+.v130-rec-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;
+  border-bottom:1px solid var(--t-line);font-size:13px;color:var(--t-text);}
+.v130-rec-row:last-child{border-bottom:0;}
+.v130-rec-row span{color:var(--t-muted);white-space:nowrap;}
+.v130-rec-row b{font-weight:600;text-align:right;}
+/* --- 进度遮罩 --- */
+.v130-prog-mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10050;
+  display:none;align-items:center;justify-content:center;padding:24px;}
+.v130-prog-mask.show{display:flex;}
+.v130-prog{background:var(--t-card,#fff);color:var(--t-text);border-radius:18px;
+  padding:22px 20px;width:100%;max-width:380px;text-align:center;}
+.v130-prog h3{margin:0 0 6px;font-size:16px;}
+.v130-prog .v130-prog-stage{font-size:13px;color:var(--t-muted);min-height:18px;}
+.v130-prog-bar{height:9px;border-radius:99px;background:var(--t-surface2,#ececf0);
+  overflow:hidden;margin:14px 0 8px;}
+.v130-prog-bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:var(--sch-green,#006747);transition:width .25s;}
+.v130-prog-bar.indet i{width:38%;animation:v130Indet 1.1s ease-in-out infinite;}
+@keyframes v130Indet{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+.v130-prog .v130-prog-num{font-size:12.5px;color:var(--t-muted);}
+/* --- 键盘避让 --- */
+.v119-mask.kb130 .v119-sheet{max-height:calc(100% - 6px);overflow-y:auto;
+  -webkit-overflow-scrolling:touch;}
+.v119-sheet input{scroll-margin-bottom:120px;}
+input,textarea,select{scroll-margin-bottom:110px;}
+/* --- 新主题变量 --- */
+html[data-theme="industrial"]{
+--t-bg:#E8E6E1; --t-card:#F7F5F0; --t-surface2:#DCD9D2;
+--t-text:#1F2225; --t-muted:#5F666D; --t-line:#C9C5BC;
+--t-primary:#D94F04; --t-on-primary:#FFFFFF;
+--t-accent:#F3D9C8; --t-on-accent:#5A2403;
+--t-dark:#24282C; --t-on-dark:#FFFFFF; --t-on-dark-muted:#B9BFC6;
+--t-nav-bg:rgba(36,40,44,.96); --t-nav-text:#B9BFC6;
+--t-nav-on-bg:#D94F04; --t-nav-on-text:#FFFFFF;
+--t-ok:#1D7A3A; --t-ok-bg:#E0EFE3; --t-warn:#8A5A00; --t-warn-bg:#FFF0D2;
+--t-err:#C62F35; --t-err-bg:#FDECEC;
+--t-shadow:0 2px 0 rgba(31,34,37,.14),0 6px 16px rgba(31,34,37,.08);}
+html[data-theme="fresh"]{
+--t-bg:#F2FBF5; --t-card:#FFFFFF; --t-surface2:#DFF5E9;
+--t-text:#14342B; --t-muted:#5E7A6E; --t-line:#CBE9D8;
+--t-primary:#0E9F6E; --t-on-primary:#FFFFFF;
+--t-accent:#CFF3DF; --t-on-accent:#0B4D33;
+--t-dark:#173F32; --t-on-dark:#FFFFFF; --t-on-dark-muted:#A9CBBB;
+--t-nav-bg:rgba(23,63,50,.94); --t-nav-text:#A9CBBB;
+--t-nav-on-bg:#0E9F6E; --t-nav-on-text:#FFFFFF;
+--t-ok:#12805C; --t-ok-bg:#DFF5E9; --t-warn:#8A5A00; --t-warn-bg:#FFF3D6;
+--t-err:#C62F35; --t-err-bg:#FDECEC;
+--t-shadow:0 10px 26px rgba(14,159,110,.10),0 2px 6px rgba(20,52,43,.05);}
+html[data-theme="fashion"]{
+--t-bg:#FAFAFA; --t-card:#FFFFFF; --t-surface2:#EFEFEF;
+--t-text:#111111; --t-muted:#6B6B6B; --t-line:#DDDDDD;
+--t-primary:#111111; --t-on-primary:#FFFFFF;
+--t-accent:#EDEDED; --t-on-accent:#111111;
+--t-dark:#111111; --t-on-dark:#FFFFFF; --t-on-dark-muted:#A8A8A8;
+--t-nav-bg:rgba(17,17,17,.96); --t-nav-text:#A8A8A8;
+--t-nav-on-bg:#FFFFFF; --t-nav-on-text:#111111;
+--t-ok:#1D7A3A; --t-ok-bg:#E4F3E8; --t-warn:#8A5A00; --t-warn-bg:#FFF3D6;
+--t-err:#C62F35; --t-err-bg:#FDECEC;
+--t-shadow:0 1px 0 rgba(17,17,17,.06),0 12px 30px rgba(17,17,17,.06);}
+html[data-theme="cyber"]{
+--t-bg:#070812; --t-card:#12122B; --t-surface2:#1B1B3D;
+--t-text:#E6F6FF; --t-muted:#93A7C4; --t-line:#2A2A55;
+--t-primary:#00B8D9; --t-on-primary:#02141A;
+--t-accent:#2A1150; --t-on-accent:#FF7AC0;
+--t-dark:#05050F; --t-on-dark:#E6F6FF; --t-on-dark-muted:#7E93B8;
+--t-nav-bg:rgba(8,8,24,.96); --t-nav-text:#7E93B8;
+--t-nav-on-bg:#00B8D9; --t-nav-on-text:#02141A;
+--t-ok:#00C853; --t-ok-bg:rgba(0,200,83,.16); --t-warn:#E6C200; --t-warn-bg:rgba(230,194,0,.14);
+--t-err:#FF5277; --t-err-bg:rgba(255,82,119,.16);
+--t-shadow:0 0 0 1px rgba(0,229,255,.12),0 10px 30px rgba(0,0,0,.55);}
+/* 主题圆角/质感 + 图标风格（导航/设置图标随主题变） */
+html[data-theme="industrial"] .panel,html[data-theme="industrial"] .set-item,
+html[data-theme="industrial"] .btn,html[data-theme="industrial"] .settings-tile,
+html[data-theme="industrial"] .v130-filterpanel{border-radius:6px !important;}
+html[data-theme="industrial"] nav .tab{border-radius:6px;}
+html[data-theme="industrial"] nav svg.ic-svg,html[data-theme="industrial"] #view-settings .st-ic svg{
+  stroke-width:2.6;stroke-linecap:square;stroke-linejoin:miter;}
+html[data-theme="industrial"] #view-settings .st-ic{border-radius:6px;
+  background:rgba(217,79,4,.12) !important;color:#D94F04 !important;}
+html[data-theme="industrial"] nav .tab.on{background:#D94F04 !important;}
+html[data-theme="industrial"] .nav-scan{background:linear-gradient(150deg,#F26B1D,#D94F04) !important;
+  border-radius:14px;}
+html[data-theme="fresh"] .panel,html[data-theme="fresh"] .set-item,
+html[data-theme="fresh"] .btn,html[data-theme="fresh"] .settings-tile,
+html[data-theme="fresh"] .v130-filterpanel{border-radius:22px !important;}
+html[data-theme="fresh"] nav svg.ic-svg,html[data-theme="fresh"] #view-settings .st-ic svg{
+  stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+html[data-theme="fresh"] #view-settings .st-ic{border-radius:50%;
+  background:rgba(14,159,110,.12) !important;color:#0E9F6E !important;}
+html[data-theme="fresh"] nav .tab.on{background:#0E9F6E !important;}
+html[data-theme="fresh"] .nav-scan{background:linear-gradient(150deg,#2ECC8F,#0E9F6E) !important;}
+html[data-theme="fashion"] .panel,html[data-theme="fashion"] .set-item,
+html[data-theme="fashion"] .btn,html[data-theme="fashion"] .settings-tile,
+html[data-theme="fashion"] .v130-filterpanel{border-radius:10px !important;}
+html[data-theme="fashion"] nav svg.ic-svg,html[data-theme="fashion"] #view-settings .st-ic svg{
+  stroke-width:1.2;stroke-linecap:butt;stroke-linejoin:miter;}
+html[data-theme="fashion"] #view-settings .st-ic{border-radius:50%;
+  background:#111 !important;color:#fff !important;}
+html[data-theme="fashion"] nav .tab.on{background:#fff !important;color:#111 !important;}
+html[data-theme="fashion"] nav .tab.on .ic{color:#111;}
+html[data-theme="fashion"] .nav-scan{background:#111 !important;box-shadow:0 8px 20px rgba(17,17,17,.35) !important;}
+html[data-theme="cyber"] .panel,html[data-theme="cyber"] .set-item,
+html[data-theme="cyber"] .btn,html[data-theme="cyber"] .settings-tile,
+html[data-theme="cyber"] .v130-filterpanel{border-radius:8px !important;
+  border-color:rgba(0,229,255,.35) !important;}
+html[data-theme="cyber"] nav svg.ic-svg,html[data-theme="cyber"] #view-settings .st-ic svg{
+  stroke-width:2;stroke-linecap:square;
+  filter:drop-shadow(0 0 4px rgba(0,229,255,.85));}
+html[data-theme="cyber"] #view-settings .st-ic{border-radius:8px;
+  background:rgba(0,229,255,.10) !important;color:#00E5FF !important;
+  box-shadow:0 0 10px rgba(0,229,255,.25) inset;}
+html[data-theme="cyber"] nav .tab.on{background:#00B8D9 !important;color:#02141A !important;}
+html[data-theme="cyber"] nav .tab.on .ic{color:#02141A;}
+html[data-theme="cyber"] .nav-scan{background:linear-gradient(150deg,#FF2E97,#7B2FFF) !important;
+  box-shadow:0 0 22px rgba(255,46,151,.55) !important;}
+html[data-theme="cyber"] .v130-card-date,html[data-theme="cyber"] .v129-date{color:#00E5FF;}
+.v130-theme-ic{position:absolute;left:8px;top:6px;width:24px;height:24px;display:block;}
+.v130-theme-ic svg{width:24px;height:24px;}
+</style>
+<script>/* ===== V130 ===== */
+(function(){
+'use strict';
+function $(id){ return document.getElementById(id); }
+
+/* ---------- 3. 筛选面板 + 标签 ---------- */
+window.toggleFilter130=function(force){
+  var p=$('filterPanel130'), b=$('filterBtn130'); if(!p) return;
+  var open=(typeof force==='boolean')?force:p.classList.contains('hidden');
+  p.classList.toggle('hidden',!open);
+  if(b){ b.classList.toggle('open',open); b.setAttribute('aria-expanded',open?'true':'false'); }
+};
+function activeTags130(){
+  var tags=[];
+  if(typeof filterMode!=='undefined'&&filterMode==='done') tags.push({k:'status',t:'已完成'});
+  if(typeof filterMode!=='undefined'&&filterMode==='todo') tags.push({k:'status',t:'未完成'});
+  var dl=(window.dateFilterLabel129&&dateFilterLabel129())||'';
+  if(dl) tags.push({k:'date',t:dl});
+  var sel=$('listSel');
+  if(sel&&sel.value){ var o=sel.options[sel.selectedIndex];
+    tags.push({k:'list',t:o?o.textContent.replace(/\s*\(\d+\)\s*$/,''):'清单'}); }
+  var q=$('searchInput');
+  if(q&&q.value.trim()) tags.push({k:'search',t:'搜索：'+q.value.trim()});
+  return tags;
+}
+window.syncFilterTags130=function(){
+  var box=$('filterTags130'), cnt=$('filterCount130'); if(!box) return;
+  var tags=activeTags130();
+  box.innerHTML=tags.map(function(t){
+    return '<button type="button" class="v130-tag" data-k="'+t.k+'" onclick="clearFilterTag130(\''+t.k+'\')">'
+      +escHtml(t.t)+'<b>✕</b></button>';
+  }).join('')+(tags.length>1
+    ?'<button type="button" class="v130-tag" onclick="resetSearch()">清除全部<b>✕</b></button>':'');
+  if(cnt) cnt.textContent=tags.length?' · '+tags.length:'';
+};
+window.clearFilterTag130=function(k){
+  if(k==='status'&&typeof setFilter==='function') setFilter('all');
+  else if(k==='date'&&window.setDateFilter129) setDateFilter129('all');
+  else if(k==='search'){ var q=$('searchInput'); if(q)q.value='';
+    if(typeof listPage!=='undefined')listPage=0;
+    if(typeof renderSetList==='function')renderSetList(); }
+  else if(k==='list'){ if(window.selectList)selectList('');
+    if(typeof onListSelChange==='function')onListSelChange(); }
+  syncFilterTags130();
+};
+['setFilter','resetSearch','onListSelChange'].forEach(function(fn){
+  var orig=window[fn];
+  if(typeof orig==='function') window[fn]=function(){
+    var r=orig.apply(this,arguments); syncFilterTags130(); return r; };
+});
+['setDateFilter129','onDatePick129','resetDateFilter129'].forEach(function(fn){
+  var orig=window[fn];
+  if(typeof orig==='function') window[fn]=function(){
+    var r=orig.apply(this,arguments); syncFilterTags130(); return r; };
+});
+var _renderSetList130=(typeof renderSetList==='function')?renderSetList:null;
+if(_renderSetList130){
+  renderSetList=async function(){ await _renderSetList130(); syncFilterTags130(); };
+}
+var _si=$('searchInput');
+if(_si) _si.addEventListener('input',function(){ setTimeout(syncFilterTags130,60); });
+syncFilterTags130();
+
+/* ---------- 2a. 进度遮罩 ---------- */
+var progTimer130=null, progStart130=0;
+function progEl130(){
+  var m=$('v130ProgMask');
+  if(!m){ m=document.createElement('div'); m.id='v130ProgMask'; m.className='v130-prog-mask';
+    m.innerHTML='<div class="v130-prog"><h3 id="v130ProgTitle">处理中</h3>'
+      +'<div class="v130-prog-stage" id="v130ProgStage"></div>'
+      +'<div class="v130-prog-bar indet" id="v130ProgBar"><i id="v130ProgFill"></i></div>'
+      +'<div class="v130-prog-num" id="v130ProgNum"></div></div>';
+    document.body.appendChild(m); }
+  return m;
+}
+window.__prog130=function(done,total,stage){
+  var bar=$('v130ProgBar'), fill=$('v130ProgFill'),
+      st=$('v130ProgStage'), num=$('v130ProgNum');
+  if(!bar) return;
+  if(stage&&st) st.textContent=stage+'…';
+  if(total>0){ bar.classList.remove('indet');
+    fill.style.width=Math.min(100,Math.round(done/total*100))+'%';
+    if(num) num.textContent=done+' / '+total;
+  }else{ bar.classList.add('indet'); }
+};
+function showProg130(title,stage){
+  var m=progEl130();
+  $('v130ProgTitle').textContent=title;
+  $('v130ProgStage').textContent=(stage||'正在处理')+'…请勿退出';
+  $('v130ProgBar').classList.add('indet');
+  $('v130ProgFill').style.width='';
+  progStart130=Date.now();
+  $('v130ProgNum').textContent='已用 0 秒';
+  clearInterval(progTimer130);
+  progTimer130=setInterval(function(){
+    var n=$('v130ProgNum');
+    if(n) n.textContent='已用 '+Math.round((Date.now()-progStart130)/1000)+' 秒';
+  },500);
+  m.classList.add('show');
+}
+function hideProg130(){
+  clearInterval(progTimer130);
+  var m=$('v130ProgMask'); if(m) m.classList.remove('show');
+}
+window.showProg130=showProg130; window.hideProg130=hideProg130;
+function wrapProg130(fn,title,stage,skipIf){
+  var orig=window[fn]; if(typeof orig!=='function') return;
+  window[fn]=async function(){
+    if(skipIf&&skipIf()) return orig.apply(this,arguments);
+    showProg130(title,stage);
+    try{ return await orig.apply(this,arguments); }
+    finally{ hideProg130(); }
+  };
+}
+wrapProg130('deleteListOnly','删除清单','正在删除清单');
+wrapProg130('deleteListAllStep2','全部删除','正在删除套装与照片',function(){
+  var inp=$('v119DelConfirmInput');
+  return !inp||inp.value.trim()!==(window.__v119DelName||'');
+});
+wrapProg130('renameList120','清单改名','正在保存新名字',function(){
+  var inp=$('v120RenameInput'), nn=inp?inp.value.trim():'';
+  return !nn||nn==='默认清单'||nn==='未分类清单';
+});
+
+/* ---------- 2b. 键盘避让：所有输入框 ---------- */
+function kbAdjust130(){
+  var vv=window.visualViewport; if(!vv) return;
+  var kb=Math.max(0,window.innerHeight-vv.height-(vv.offsetTop||0));
+  var m=$('v119Mask');
+  if(m&&m.classList.contains('show')){
+    if(kb>80){ m.classList.add('kb130');
+      m.style.height=vv.height+'px'; m.style.top=(vv.offsetTop||0)+'px'; m.style.bottom='auto';
+    }else{ m.classList.remove('kb130');
+      m.style.height=''; m.style.top=''; m.style.bottom=''; }
+  }
+  document.body.style.paddingBottom=kb>80?(kb+70)+'px':'';
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',kbAdjust130);
+  window.visualViewport.addEventListener('scroll',kbAdjust130);
+}
+document.addEventListener('focusin',function(e){
+  var t=e.target;
+  if(!t||!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+  if(t.type==='checkbox'||t.type==='radio'||t.type==='file') return;
+  [120,380].forEach(function(ms){ setTimeout(function(){
+    kbAdjust130();
+    try{ t.scrollIntoView({block:'center',behavior:'smooth'}); }catch(_){}
+  },ms); });
+});
+document.addEventListener('focusout',function(){ setTimeout(kbAdjust130,150); });
+
+/* ---------- 1b. 防抖勾选与相机按钮同步 ---------- */
+var _ash=$('antiShake');
+if(_ash) _ash.addEventListener('change',function(){
+  if(typeof settings!=='undefined'){ settings.antiShake=_ash.checked;
+    if(typeof updateCapAntiShakeBtn==='function') updateCapAntiShakeBtn(); }
+});
+
+/* ---------- 5. 主题多样化：图标集随主题切换 ---------- */
+var NAV_ICONS130={
+  industrial:{
+    home:'<path d="M4 20V9l8-5 8 5v11"/><path d="M4 20h16M9 20v-6h6v6"/>',
+    sets:'<rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+    scan:'<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M3 12h18"/>',
+    stats:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V9M17 20V5"/>',
+    settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>'},
+  fresh:{
+    home:'<path d="M4 11c3-4 6-6 8-6s5 2 8 6"/><path d="M6 10v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-9"/><circle cx="12" cy="15" r="2"/>',
+    sets:'<rect x="5" y="4" width="14" height="17" rx="4"/><path d="m9 13 2 2 4-4"/>',
+    scan:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+    stats:'<path d="M4 19c4-1 5-6 8-7 2-.7 4-3 8-4"/><circle cx="12" cy="12" r="1.4"/><circle cx="20" cy="8" r="1.4"/>',
+    settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>'},
+  fashion:{
+    home:'<path d="M5 20 12 4l7 16"/><path d="M8.5 14h7"/>',
+    sets:'<circle cx="12" cy="12" r="8"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+    scan:'<rect x="5" y="5" width="14" height="14"/><path d="M5 12h14"/>',
+    stats:'<path d="M5 20V10M12 20V4M19 20v-8"/>',
+    settings:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/>'},
+  cyber:{
+    home:'<path d="M3 12 12 3l9 9"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+    sets:'<path d="M5 3h11l3 3v15H5z"/><path d="m9 13 2 2 4-4"/>',
+    scan:'<path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4"/><path d="M7 12h10"/>',
+    stats:'<path d="M4 20h16"/><path d="M6 20v-5l4-3 3 3 5-8"/>',
+    settings:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>'}
+};
+var navOrig130=null;
+function swapNavIcons130(theme){
+  var tabs=document.querySelectorAll('nav .tab[data-t]');
+  var scan=document.querySelector('nav .nav-scan .ns-ic svg');
+  if(!navOrig130){
+    navOrig130={};
+    tabs.forEach(function(t){ var svg=t.querySelector('svg');
+      if(svg) navOrig130[t.dataset.t]=svg.innerHTML; });
+    if(scan) navOrig130.scan=scan.innerHTML;
+  }
+  var set=NAV_ICONS130[theme];
+  tabs.forEach(function(t){ var svg=t.querySelector('svg'); if(!svg) return;
+    svg.innerHTML=(set&&set[t.dataset.t])||navOrig130[t.dataset.t]||svg.innerHTML; });
+  if(scan) scan.innerHTML=(set&&set.scan)||navOrig130.scan||scan.innerHTML;
+  document.documentElement.dataset.iconStyle=theme;
+}
+var THEMES130=['cream','midnight','klein','matcha','sakura',
+               'industrial','fresh','fashion','cyber'];
+window.applyTheme=function(name){
+  if(THEMES130.indexOf(name)<0) name='cream';
+  document.documentElement.dataset.theme=name;
+  try{ localStorage.setItem('sp_theme',name); }catch(e){}
+  document.querySelectorAll('[data-theme-card]').forEach(function(c){
+    c.classList.toggle('on',c.dataset.themeCard===name); });
+  swapNavIcons130(name);
+};
+(function(){ var cur='cream';
+  try{ cur=localStorage.getItem('sp_theme')||'cream'; }catch(e){}
+  applyTheme(cur);
+})();
+
+/* ---------- 6. 详情拍照记录 ---------- */
+function photoTs130(p){
+  if(!p) return 0;
+  var v=p.ts||p.createdAt||p.importedAt||p.time||p.date||0;
+  var n=(typeof v==='number')?v:Date.parse(v);
+  return (n&&isFinite(n)&&n>0)?n:0;
+}
+function fmtTs130(ts){
+  if(!ts) return '';
+  var d=new Date(ts);
+  function p2(x){ return String(x).padStart(2,'0'); }
+  return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())
+    +' '+p2(d.getHours())+':'+p2(d.getMinutes());
+}
+function recText130(p){
+  if(!p) return '未拍摄';
+  var ts=photoTs130(p);
+  return ts?fmtTs130(ts):'日期未知';
+}
+window.renderShootRecord130=function(){
+  var s=(typeof getCurSet==='function')?getCurSet():null;
+  var anchor=$('setProgress'); if(!s||!anchor) return;
+  var old=$('v130ShootRecord'); if(old) old.remove();
+  var rows=[], latest=0, itemLatest=0;
+  [['a1','整体正面'],['a2','整体反面']].forEach(function(a){
+    var p=photos[s.id+'#ov_'+a[0]];
+    rows.push([a[1],recText130(p)]);
+    latest=Math.max(latest,photoTs130(p));
+  });
+  (s.items||[]).forEach(function(it){
+    var best=0, has=false;
+    ['a1','a2'].forEach(function(a){
+      var p=photos[it.id+'#'+a];
+      if(p) has=true;
+      best=Math.max(best,photoTs130(p));
+    });
+    itemLatest=Math.max(itemLatest,best);
+    latest=Math.max(latest,best);
+    rows.push(['单品 '+(it.asNo||'')+(it.name?' · '+it.name:''),
+      has?(best?fmtTs130(best):'日期未知'):'未拍摄']);
+  });
+  rows.push(['单品最近拍摄',itemLatest?fmtTs130(itemLatest)
+    :((s.items||[]).length?'未拍摄 / 日期未知':'无单品')]);
+  rows.push(['最近更新',latest?fmtTs130(latest)
+    :(window.hasPhoto129&&hasPhoto129(s)?'日期未知':'未拍摄')]);
+  var div=document.createElement('div');
+  div.className='v130-record'; div.id='v130ShootRecord';
+  div.innerHTML='<h3>拍照记录</h3>'+rows.map(function(r){
+    return '<div class="v130-rec-row"><span>'+escHtml(r[0])+'</span><b>'
+      +escHtml(r[1])+'</b></div>';
+  }).join('');
+  anchor.parentNode.insertBefore(div,anchor.nextSibling);
+};
+var _renderSetDetail130=(typeof renderSetDetail==='function')?renderSetDetail:null;
+if(_renderSetDetail130){
+  renderSetDetail=async function(){
+    await _renderSetDetail130(); renderShootRecord130();
+  };
+}
 })();
 </script>
 
