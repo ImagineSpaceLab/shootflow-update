@@ -2,10 +2,10 @@
   "versionCode": 33,
   "versionName": "3.12-pro",
   "minVersionCode": 33,
-  "webBuild": "20261218-138",
+  "webBuild": "20261218-139",
   "minNativeVersionCode": 33,
-  "webTag": "v138",
-  "releaseTag": "v138",
+  "webTag": "v139",
+  "releaseTag": "v139",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v137/shootflow-pro-v137.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v137/shootflow-pro-v137.apk",
   "apkUrls": [
@@ -20,13 +20,13 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v137.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v138/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v138/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v138/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v138/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v138/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v138/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v139/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v139/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v139/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v139/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v139/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v139/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V138 拍摄页布局：控件全部移到上下黑色区域，白色拍摄区只留辅助线；「正在拍」加中文套装名/清单名显示在下方黑区；全部锁定开关移到防抖按钮边上，锁定后徽标面板自动消失不干扰拍摄，点「已锁定」解锁。纯界面更新，打开自动刷新不用安装，数据保留。"
+  "notes": "V139 智能锁定+周报防换行：颜色/曝光默认智能锁定——进摄影棚自动测光白平衡、稳定约1秒自动锁定，拿出棚光线剧变自动解锁重测，拍摄页黑区显示状态可手动覆盖；拍后背景归一化智能模式默认开，统一到目标白亮度方便抠图；周报四卡改2x2数字不换行。纯界面更新，打开自动刷新不用安装，数据保留。"
 }
