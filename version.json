@@ -1,19 +1,32 @@
 {
-  "versionCode": 28,
-  "versionName": "3.7-pro",
-  "minVersionCode": 28,
-  "webBuild": "20261218-132",
-  "minNativeVersionCode": 28,
-  "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/shootflow-pro-v132.apk",
-  "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v132.apk",
+  "versionCode": 29,
+  "versionName": "3.8-pro",
+  "minVersionCode": 29,
+  "webBuild": "20261218-133",
+  "minNativeVersionCode": 29,
+  "webTag": "v133",
+  "releaseTag": "v133",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v133/shootflow-pro-v133.apk",
+  "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v133/shootflow-pro-v133.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/shootflow-pro-v132.apk",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/shootflow-pro-v132.apk",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/shootflow-pro-v132.apk",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v132.apk",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v132.apk",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v132.apk",
-    "https://github.com/ImagineSpaceLab/shootflow-update/raw/main/shootflow-pro-v132.apk"
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v133/shootflow-pro-v133.apk",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v133/shootflow-pro-v133.apk",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v133/shootflow-pro-v133.apk",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v133/shootflow-pro-v133.apk",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v133/shootflow-pro-v133.apk",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v133/shootflow-pro-v133.apk",
+    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v133/shootflow-pro-v133.apk",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/shootflow-pro-v133.apk",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v133.apk"
   ],
-  "notes": "V132：邮件收件人改添加模式（逐个添加/删除、下拉选常用收件人、可发多个人，定时与手动共用名单）；副屏改遥控台（状态与主手机实时同步、选产品/选面/拍照/重拍/返回全程副屏完成、指令有回执、拍完点缩略图看大图确认清晰度、iPhone/安卓平板/iPad 自适应）。这版动原生要装一次（应用内点更新自动下载安装，数据保留），副屏连接方法不变；之后界面更新仍自动刷新不用安装。"
+  "webUrls": [
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v133/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v133/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v133/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v133/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v133/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v133/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
+  ],
+  "notes": "V133：含 V132 全部功能（副屏改遥控台：状态与主手机实时同步、选产品/选面/拍照/重拍/返回全程副屏完成、指令有回执、拍完点图看大图确认清晰度、iPhone/安卓平板/iPad 自适应；邮件收件人改添加模式，可逐个添加、下拉选常用收件人、发给多个人）；更新通道根治——检查更新走新鲜线路、下载走固定标签地址，发版即达不再被缓存卡住。这版动原生要装一次（应用内点更新自动下载安装，数据保留），副屏连接方法不变；之后界面更新仍自动刷新不用安装。"
 }
