@@ -2,7 +2,7 @@
   "versionCode": 26,
   "versionName": "3.5-pro",
   "minVersionCode": 26,
-  "webBuild": "20261218-129",
+  "webBuild": "20261218-130",
   "minNativeVersionCode": 26,
   "apkUrl": "https://cdn.jsdelivr.net/gh/Janzhang0621/shootflow-update@main/shootflow-pro-v128.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
@@ -15,5 +15,5 @@
     "https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/shootflow-pro-v128.apk",
     "https://github.com/Janzhang0621/shootflow-update/raw/main/shootflow-pro-v128.apk"
   ],
-  "notes": "V129 界面更新：导航「套装」改「任务」、「全部套装」改「全部清单」；每个产品显示拍摄日期，全部清单可按日期筛选（今天/昨天/近7天/本月/指定日期，可与已完成/未完成组合）；导航与设置图标统一线性风格；开屏换舍弗勒绿风格。打开 App 自动刷新界面、不用安装（还没升 V128 的会先装一次 V128）。数据保留。"
+  "notes": "V130 界面更新（批量修复 6 条）：连拍开关点开/点关即时切换；配置清单更名/删除打字不再被键盘挡住，删除与改名有进度展示；任务页筛选合并为一个「筛选」入口（状态/清单/日期在面板里选，条件以标签显示），整页布局更紧凑；副屏看板去掉「拍下一个未拍」按钮；新增工业风、清新风、时尚风、赛博朋克 4 套主题，图标样式随主题一起变；拍摄日期移到查看按钮下方，套装详情新增拍照记录。打开 App 自动刷新界面、不用安装。数据保留。"
 }
