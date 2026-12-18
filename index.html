@@ -1098,6 +1098,17 @@ background:var(--t-bg);color:var(--t-text);padding:10px;font-size:13px;line-heig
   .cap-top .lk-master138{background:#08954c;color:#fff;border:1.5px solid #22c55e;
     border-radius:9px;padding:5px 12px;font-size:12.5px;font-weight:800;cursor:pointer;}
   .cap-top .lk-master138.on{background:rgba(8,149,76,.35);color:#bbf7d0;}
+
+  /* V139 智能锁定状态条：只在上黑区，不占白色拍摄区 */
+  .smart139{display:flex;align-items:center;gap:8px;margin-top:6px;
+    background:rgba(8,149,76,.16);border:1px solid rgba(34,197,94,.55);
+    border-radius:10px;padding:6px 10px;}
+  .smart139 .sm-tx{flex:1;color:#bbf7d0;font-size:12.5px;font-weight:700;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .smart139.warn139{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.6);}
+  .smart139.warn139 .sm-tx{color:#fde68a;}
+  .smart139 button{background:#08954c;color:#fff;border:0;border-radius:8px;
+    padding:5px 12px;font-size:12.5px;font-weight:800;cursor:pointer;flex:none;}
 </style>
 </head>
 <body>
@@ -1661,7 +1672,14 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
         取景辅助线（九宫格·中心准星）
       </label></div>
       <div class="hint" style="margin:0 0 12px;">📐 拍照时把手机抬高、用九宫格和中心准星对齐构图，确保产品完整落在画面内即可。<b>照片按取景位置原样保存</b>——<b>不平移、不放大、不拉伸、不裁切，像素即相机输出原图</b>，方便后期抠图；不改变相机焦距。青色辅助线在白底/暗底都清晰可见。</div>
-      <div class="field"><label>白平衡（颜色统一：锁定后每张同色，不再一张白一张青绿）</label>
+      <div class="field"><label>颜色/曝光模式（推荐智能锁定：进棚自动测光、稳定自动锁定，拿出棚光线变了自动重测）</label>
+        <select id="colorMode139">
+          <option value="smart">智能锁定（推荐：自动测光→稳定锁定→光线剧变自动重测）</option>
+          <option value="manual">手动锁定（用下面的色温/曝光锁定设置，锁死不变）</option>
+          <option value="auto">自动（相机自己判断，每张可能有色差）</option>
+        </select>
+      </div>
+      <div class="field"><label>白平衡（手动锁定模式用：锁定后每张同色，不再一张白一张青绿）</label>
         <select id="wbMode136">
           <option value="auto">自动（相机自己判断）</option>
           <option value="lock">锁定色温（推荐同一灯光下用）</option>
@@ -1694,8 +1712,16 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
       <div class="hint" id="lockStateHint137" style="margin:0 0 12px;">全锁定开关在拍摄页防抖按钮边上：镜头/广角、防抖、白平衡、曝光一起锁，锁定后徽标隐藏不挡拍摄区。</div>
       <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
         <input type="checkbox" id="whiteNorm136" style="width:18px;height:18px;accent-color:#0a8f3c;">
-        拍后背景白点归一化（兜底校色，默认关；与照片增强二选一）
+        拍后背景白点归一化（手动/自动模式用，默认关；与照片增强二选一）
       </label></div>
+      <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="whiteNormSmart139" checked style="width:18px;height:18px;accent-color:#0a8f3c;">
+        智能模式拍后归一化（默认开：背景统一到目标白亮度，方便抠图；开时照片增强自动关，二选一）
+      </label></div>
+      <div class="field"><label>归一化目标白亮度 <span id="whiteNormTargetVal139">242</span>（220–250，越高背景越亮白，太高易溢出）</label>
+        <input type="range" id="whiteNormTarget139" min="220" max="250" step="1" value="242"
+          oninput="document.getElementById('whiteNormTargetVal139').textContent=this.value" style="width:100%;">
+      </div>
       <div class="hint" style="margin:0 0 12px;">🎨 设备不支持锁定白平衡/曝光时会明确提示，不会假装锁定；那种情况开上面的拍后归一化兜底。白卡校准：打开相机对准白底背景后回来点下面按钮（或在拍摄页对白底时校准）。<span id="wbCalibHint136"></span></div>
       <div class="toolbar" style="flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <button class="btn" onclick="calibrateWhite136()">白卡校准（对白底）</button>
@@ -1814,6 +1840,10 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
         <button class="ev-btn" id="evPlus137" onclick="stepEv137(0.5)" aria-label="曝光加">＋</button>
         <span class="ctrl-val" id="brightVal">EV+1.0</span>
         <button class="ev-lock" id="capEvLockBtn137" onclick="toggleEvLock137()">锁定曝光</button>
+      </div>
+      <div class="smart139" id="smartBar139">
+        <span class="sm-tx" id="smartStatus139">智能测光中…</span>
+        <button id="smartBtn139" onclick="toggleSmart139()">立即锁定</button>
       </div>
     </div>
     <div class="cap-top">
@@ -2017,7 +2047,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261218-138'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261218-139'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -2213,7 +2243,7 @@ async function loadSettings(){ const s=await getMeta('settings'); if(s&&s.v) set
   try{
     if(!localStorage.getItem('sp_origMigrated91')){ settings.autoFit=false; settings.enhance=false; await setMeta('settings',settings); localStorage.setItem('sp_origMigrated91','1'); }
   }catch(_){}
-  $('photoSize').value=String(settings.maxSize); $('photoQuality').value=String(settings.quality); if($('antiShake')) $('antiShake').checked = (settings.antiShake!==false); if($('enhance')) $('enhance').checked = (!!settings.enhance); if($('autoFit')) $('autoFit').checked = (!!settings.autoFit); if($('fitRatio')) $('fitRatio').value=String(Math.round((Number(settings.fitRatio)||0.75)*100)); if($('capGuideChk')) $('capGuideChk').checked = (settings.capGuide!==false); try{ if(typeof ensureColorSettings136==='function') ensureColorSettings136(); if($('wbMode136')) $('wbMode136').value=settings.wbMode||'auto'; if($('wbTemp136')){ $('wbTemp136').value=settings.wbTemp||5500; $('wbTempVal136').textContent=settings.wbTemp||5500; } if($('aeLock136')) $('aeLock136').checked=!!settings.aeLock; if($('evComp136')){ var _ev=(settings.evComp==null?1:+settings.evComp); $('evComp136').value=_ev; $('evCompVal136').textContent=(_ev>0?'+':'')+_ev.toFixed(1); } if($('whiteNorm136')) $('whiteNorm136').checked=!!settings.whiteNorm; if($('antiShakeLock137')) $('antiShakeLock137').checked=!!settings.antiShakeLock137; if($('wideLock137')) $('wideLock137').checked=!!settings.wideLock137; try{ if(typeof syncEvUi137==='function') syncEvUi137(); }catch(_){} if($('wbCalibHint136')) $('wbCalibHint136').textContent=settings.wbCalibOffset?(' 当前校准偏移 '+settings.wbCalibOffset+'K。'):''; }catch(_){} if($('aboutVer')) $('aboutVer').value = verShort()+'（构建 '+BUILD+'）'; try{ refreshBoardPanel(); }catch(_){} try{ updLoadInfo(); }catch(_){}
+  $('photoSize').value=String(settings.maxSize); $('photoQuality').value=String(settings.quality); if($('antiShake')) $('antiShake').checked = (settings.antiShake!==false); if($('enhance')) $('enhance').checked = (!!settings.enhance); if($('autoFit')) $('autoFit').checked = (!!settings.autoFit); if($('fitRatio')) $('fitRatio').value=String(Math.round((Number(settings.fitRatio)||0.75)*100)); if($('capGuideChk')) $('capGuideChk').checked = (settings.capGuide!==false); try{ if(typeof ensureColorSettings136==='function') ensureColorSettings136(); if($('wbMode136')) $('wbMode136').value=settings.wbMode||'auto'; if($('wbTemp136')){ $('wbTemp136').value=settings.wbTemp||5500; $('wbTempVal136').textContent=settings.wbTemp||5500; } if($('aeLock136')) $('aeLock136').checked=!!settings.aeLock; if($('evComp136')){ var _ev=(settings.evComp==null?1:+settings.evComp); $('evComp136').value=_ev; $('evCompVal136').textContent=(_ev>0?'+':'')+_ev.toFixed(1); } if($('whiteNorm136')) $('whiteNorm136').checked=!!settings.whiteNorm; try{ if(typeof ensureSmart139==='function') ensureSmart139(); }catch(_){} if($('colorMode139')) $('colorMode139').value=settings.colorMode139||'smart'; if($('whiteNormSmart139')) $('whiteNormSmart139').checked=settings.whiteNormSmart139!==false; if($('whiteNormTarget139')){ $('whiteNormTarget139').value=settings.whiteNormTarget139||242; $('whiteNormTargetVal139').textContent=settings.whiteNormTarget139||242; } if($('antiShakeLock137')) $('antiShakeLock137').checked=!!settings.antiShakeLock137; if($('wideLock137')) $('wideLock137').checked=!!settings.wideLock137; try{ if(typeof syncEvUi137==='function') syncEvUi137(); }catch(_){} if($('wbCalibHint136')) $('wbCalibHint136').textContent=settings.wbCalibOffset?(' 当前校准偏移 '+settings.wbCalibOffset+'K。'):''; }catch(_){} if($('aboutVer')) $('aboutVer').value = verShort()+'（构建 '+BUILD+'）'; try{ refreshBoardPanel(); }catch(_){} try{ updLoadInfo(); }catch(_){}
 }
 async function saveSettings(){
   const ms=parseInt($('photoSize').value,10); settings.maxSize=isNaN(ms)?3840:ms; // 0=原始尺寸（不缩放），合法保留，不再误转 1280 导致选项变空格
@@ -2229,10 +2259,13 @@ async function saveSettings(){
   if($('evComp136')){ var _ev2=parseFloat($('evComp136').value); settings.evComp=isNaN(_ev2)?1:_ev2;
     try{ if(typeof clampEv137==='function') settings.evComp=clampEv137(settings.evComp); }catch(_){} }
   if($('whiteNorm136')) settings.whiteNorm=$('whiteNorm136').checked;
+  if($('colorMode139')) settings.colorMode139=['smart','manual','auto'].indexOf($('colorMode139').value)>=0?$('colorMode139').value:'smart';
+  if($('whiteNormSmart139')) settings.whiteNormSmart139=$('whiteNormSmart139').checked;
+  if($('whiteNormTarget139')) settings.whiteNormTarget139=Math.max(220,Math.min(250,parseInt($('whiteNormTarget139').value,10)||242));
   if($('antiShakeLock137')) settings.antiShakeLock137=$('antiShakeLock137').checked;
   if($('wideLock137')) settings.wideLock137=$('wideLock137').checked;
   await setMeta('settings',settings);
-  try{ if(typeof applyColorLock136==='function' && typeof capTrack!=='undefined' && capTrack) applyColorLock136(capTrack,{force:true}).then(function(r){ if(r&&r.msg) toast(r.msg); }); }catch(_){}
+  try{ if(typeof smart139Restart==='function' && settings.colorMode139==='smart') smart139Restart(); else if(typeof smart139Stop==='function') smart139Stop(); if(settings.colorMode139!=='smart' && typeof applyColorLock136==='function' && typeof capTrack!=='undefined' && capTrack) applyColorLock136(capTrack,{force:true}).then(function(r){ if(r&&r.msg) toast(r.msg); }); }catch(_){}
   try{ if(typeof syncEvUi137==='function') syncEvUi137(); if(typeof refreshLockPanel137==='function') refreshLockPanel137(); }catch(_){}
   toast(settings.maxSize===0 ? '设置已保存（原图直出，不缩放）' : ('设置已保存（最长边 '+settings.maxSize+'px · 质量 '+Math.round(settings.quality*100)+'%）'+(settings.antiShake?' · 防抖开':'')+(settings.enhance?' · 增强开':'原色原图')+(settings.autoFit?' · 自动居中开':'· 保持原位置')));
 }
@@ -3511,10 +3544,10 @@ async function shootAngle(kind, ownerId, ak){
 async function saveCaptured(blob, kind, id, angle){
   const s=getCurSet(); if(!s) return;
   let raw136=blob;
-  if(settings.whiteNorm && typeof normalizeWhite136==='function'){
+  if(((typeof effectiveWhiteNorm139==='function')?effectiveWhiteNorm139():settings.whiteNorm) && typeof normalizeWhite136==='function'){
     try{ raw136=(await normalizeWhite136(raw136)).blob||raw136; }catch(_){}
   }
-  const out = await compress(raw136, settings.maxSize, settings.quality, settings.whiteNorm?false:settings.enhance);
+  const out = await compress(raw136, settings.maxSize, settings.quality, ((typeof effectiveWhiteNorm139==='function')?effectiveWhiteNorm139():settings.whiteNorm)?false:settings.enhance); /* V139 归一化与照片增强二选一：归一化开时增强关，防双重校正 */
   const ak = angle || 'a1';
   const pid = anglePid(kind, id, ak);
  const rec={ id:pid, blob:out, ts:Date.now(), type:kind, setId:s.id};
@@ -3798,7 +3831,7 @@ async function openCapture(kind, id, angle){
 function initCapControls(){
   /* V137：EV 按设备 capabilities 范围、与设置页双向同步、锁定后滑杆禁用 */
   try{ if(typeof initEv137==='function') initEv137(); }catch(_){}
-  try{ if(typeof applyColorLock136==='function') applyColorLock136(capTrack,{force:true}).then(function(r){ if(r&&r.msg&&(settings.wbMode==='lock'||settings.aeLock)) toast(r.msg); }); }catch(_){}
+  try{ if(settings.colorMode139==='smart' && typeof smart139Start==='function') smart139Start(); else if(typeof applyColorLock136==='function') applyColorLock136(capTrack,{force:true}).then(function(r){ if(r&&r.msg&&(settings.wbMode==='lock'||settings.aeLock)) toast(r.msg); }); }catch(_){}
   try{ if(typeof refreshLockPanel137==='function') refreshLockPanel137(); }catch(_){}
   try{ if(typeof restoreWide137==='function') restoreWide137(); }catch(_){}
 }
@@ -9107,7 +9140,7 @@ if(_renderSetDetail130){
 </script>
 
 <script>
-var BOARD_PAGE_HTML132 = "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>产品拍 Studio · 副屏遥控台<\/title>\n<style>\n*{box-sizing:border-box}html,body{margin:0;padding:0}\nbody{background:#0b1220;color:#e8eef7;font-family:-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;font-size:15px}\n.wrap{max-width:1280px;margin:0 auto;padding:12px 12px 110px}\n.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}\n.logo{font-size:20px;font-weight:800;letter-spacing:.5px}\n.logo i{color:#22c55e;font-style:normal}\n.badge{flex:1;min-width:220px;background:#123524;border:1px solid #22c55e;color:#bbf7d0;\n border-radius:12px;padding:9px 14px;font-size:16px;font-weight:700}\n.badge.warn{background:#3a2c07;border-color:#f59e0b;color:#fde68a}\n.badge.bad{background:#3b0d0d;border-color:#ef4444;color:#fecaca}\n.conn{font-size:13px;color:#94a3b8}.conn.ok{color:#22c55e}.conn.bad{color:#ef4444}\n.grid{display:grid;grid-template-columns:1fr;gap:12px}\n.card{background:#131e33;border:1px solid #263650;border-radius:16px;padding:14px}\n.cur-as{font-size:34px;font-weight:800;word-break:break-all;line-height:1.15}\n.cur-name{color:#b6c4da;margin-top:3px;word-break:break-all}\n.cur-face{display:inline-block;background:#08954c;color:#fff;border-radius:999px;\n padding:5px 16px;margin-top:10px;font-weight:700;font-size:16px}\n.cur-face.none{background:#334155;color:#cbd5e1}\n.msg{margin-top:10px;border-radius:10px;padding:9px 12px;background:#0b1220;border:1px solid #263650;\n color:#b6c4da;font-size:14px;min-height:20px}\n.msg.err{border-color:#ef4444;color:#fecaca}\nh2{font-size:15px;color:#94a3b8;margin:14px 0 8px}\n.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}\n.face{background:#0b1220;border:2px solid #263650;border-radius:14px;padding:8px;cursor:pointer;text-align:left;color:#e8eef7;width:100%}\n.face.cur{border-color:#22c55e;background:#0e2a1c}\n.face img{width:100%;height:96px;object-fit:cover;border-radius:9px;display:block;background:#131e33}\n.face .noimg{height:96px;border-radius:9px;background:#131e33;color:#64748b;\n display:flex;align-items:center;justify-content:center;font-size:13px}\n.face .noimg.retry{cursor:pointer;color:#fca5a5;border:1px dashed #991b1b;\n text-align:center;padding:6px;line-height:1.4}\n#zoomRetry{display:none;padding:36px 16px;color:#fecaca;font-size:16px}\n#zoomRetry button{margin-top:12px;background:#263650}\n.face .fl{font-weight:700;margin-top:7px;word-break:break-all;font-size:14px}\n.face .fs{font-size:13px;color:#94a3b8}\n.face .st-done{color:#22c55e;font-weight:700}.face .st-todo{color:#f59e0b;font-weight:700}\n.face .st-cur{color:#4ade80;font-weight:800}\n.stats{display:flex;gap:10px}\n.stat{flex:1;background:#0b1220;border:1px solid #263650;border-radius:12px;padding:10px;text-align:center}\n.stat b{font-size:26px;color:#4ade80}.stat span{display:block;color:#94a3b8;font-size:12px;margin-top:2px}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}\ninput[type=text]{flex:1;min-width:160px;background:#0b1220;color:#e8eef7;border:1px solid #334155;\n border-radius:12px;padding:13px;font-size:17px}\nbutton{background:#263650;color:#e8eef7;border:0;border-radius:12px;padding:13px 18px;\n font-size:16px;cursor:pointer;font-family:inherit}\nbutton:active{opacity:.75}button:disabled{opacity:.35;cursor:not-allowed}\nbutton.primary{background:#08954c;color:#fff;font-weight:800}\nbutton.ghost{background:#0b1220;border:1px solid #334155}\n.shootbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(11,18,32,.96);\n border-top:1px solid #263650;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}\n.shootbar .inner{max-width:1280px;margin:0 auto;display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}\n#btnShoot{flex:1;background:#08954c;color:#fff;font-size:23px;font-weight:800;\n border-radius:16px;padding:17px 10px}\n#btnShoot:disabled{background:#334155;color:#94a3b8}\n.shoot-why{font-size:12px;color:#94a3b8;text-align:center;margin-top:6px;width:100%}\n.switches{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}\n.sw{background:#0b1220;border:1px solid #263650;border-radius:999px;padding:7px 14px;font-size:14px;color:#94a3b8}\n.sw b{color:#e8eef7}.sw.on{border-color:#22c55e;color:#bbf7d0}\n.scanface{display:flex;align-items:center;gap:10px;background:#0b1220;border:1px solid #263650;\n border-radius:10px;padding:10px;margin:6px 0}\n.scanface input{width:22px;height:22px}\n#zoom{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;z-index:99;\n flex-direction:column}\n#zoom .zbar{display:flex;justify-content:space-between;align-items:center;padding:12px;color:#e8eef7}\n#zoom .zbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center}\n#zoom img{max-width:100%;touch-action:pinch-zoom}\n#zoom img.big{max-width:none;width:200%}\n.muted{color:#94a3b8}\n@media (min-width:900px) and (orientation:landscape){\n .wrap{padding-bottom:24px}\n .grid{grid-template-columns:1.25fr 1fr;align-items:start}\n .shootbar{position:static;background:none;border:0;padding:0;margin-top:12px}\n .shootbar .inner{display:block}\n #btnShoot{width:100%;padding:26px 10px;font-size:27px}\n .cur-as{font-size:42px}\n}\n<\/style><\/head><body>\n<div class=\"wrap\">\n <div class=\"top\">\n  <div class=\"logo\">产品拍 <i>Studio<\/i> 遥控台<\/div>\n  <div id=\"badge\" class=\"badge warn\">主手机：连接中…<\/div>\n  <div id=\"conn\" class=\"conn\">连接中…<\/div>\n <\/div>\n <div class=\"grid\">\n  <div class=\"card\">\n   <div class=\"cur-as\" id=\"curAs\">—<\/div>\n   <div class=\"cur-name\" id=\"curName\">等待主手机状态…<\/div>\n   <span class=\"cur-face none\" id=\"curFace\">未选面<\/span>\n   <div class=\"switches\">\n    <span class=\"sw\" id=\"swBurst\">连拍 <b>—<\/b><\/span>\n    <span class=\"sw\" id=\"swAnti\">防抖 <b>—<\/b><\/span>\n    <span class=\"sw\" id=\"swCam\">相机 <b>—<\/b><\/span>\n    <span class=\"sw\" id=\"swWb\" style=\"display:none\"><\/span>\n    <span class=\"sw\" id=\"swAe\" style=\"display:none\"><\/span>\n    <span class=\"sw\" id=\"swLock137\" style=\"display:none\"><\/span>\n   <\/div>\n   <div class=\"msg\" id=\"msg\">副屏显示的是主手机真实状态，操作都有回执。<\/div>\n   <h2>本套各面（点任意一面，主手机打开相机）<\/h2>\n   <div class=\"faces\" id=\"faces\"><div class=\"muted\">暂无当前套装，先在右边选产品。<\/div><\/div>\n  <\/div>\n  <div>\n   <div class=\"card\">\n    <div class=\"stats\">\n     <div class=\"stat\"><b id=\"todayN\">0<\/b><span>今日已拍张<\/span><\/div>\n     <div class=\"stat\"><b id=\"setN\">0/0<\/b><span>本套已拍面<\/span><\/div>\n     <div class=\"stat\"><b id=\"todoN\">0<\/b><span>清单待完成套<\/span><\/div>\n    <\/div>\n    <h2>选产品<\/h2>\n    <div class=\"row\" style=\"margin-top:0\">\n     <input type=\"text\" id=\"asInput\" placeholder=\"输入 AS 号\" inputmode=\"numeric\">\n     <button class=\"primary\" id=\"btnSelect\">选产品<\/button>\n    <\/div>\n    <div class=\"row\">\n     <button id=\"btnScan\" style=\"flex:1\">🏷 拍标签识别<\/button>\n     <input id=\"scanFile\" type=\"file\" accept=\"image/*\" capture=\"environment\" style=\"display:none\">\n    <\/div>\n    <div id=\"scanBox\"><\/div>\n    <h2>操作<\/h2>\n    <div class=\"row\" style=\"margin-top:0\">\n     <button id=\"btnRetake\" style=\"flex:1\">重拍这一面<\/button>\n     <button id=\"btnNext\" style=\"flex:1\">下一套 ›<\/button>\n    <\/div>\n    <div class=\"row\">\n     <button id=\"btnPrev\" style=\"flex:1\">‹ 上一套<\/button>\n     <button id=\"btnBack\" style=\"flex:1\">返回主界面<\/button>\n    <\/div>\n    <div class=\"shootbar\"><div class=\"inner\">\n     <button id=\"btnShoot\" disabled>📷 拍照<\/button>\n     <div class=\"shoot-why\" id=\"shootWhy\">先选一面<\/div>\n    <\/div><\/div>\n   <\/div>\n  <\/div>\n <\/div>\n<\/div>\n<div id=\"zoom\">\n <div class=\"zbar\"><span id=\"zoomTitle\">大图确认清晰度（点图放大/还原，可双指缩放）<\/span>\n <button onclick=\"closeZoom()\">关闭<\/button><\/div>\n <div class=\"zbody\"><img id=\"zoomImg\" alt=\"\" onclick=\"this.classList.toggle('big')\">\n <div id=\"zoomRetry\">大图加载失败<br><button type=\"button\" onclick=\"retryBig()\">点此重试<\/button><\/div><\/div>\n<\/div>\n<script>\nvar S=null,seq=-1,lastOkAt=0,serverSkew=0,cmdSeq=0,pending={},scanSig='';\nvar failedThumbs={},zoomPid='',bustSeq=0; /* V136 缩略图失败占位（按 pid+ts 记，换新图自动恢复） */\nfunction $(id){return document.getElementById(id)}\nfunction esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/<\/g,'&lt;')\n .replace(/>/g,'&gt;').replace(/\"/g,'&quot;')}\nfunction setMsg(t,err){var m=$('msg');m.textContent=t;m.className='msg'+(err?' err':'')}\nfunction post(p,body){return fetch(p,{method:'POST',body:body||''})\n .then(function(r){return r.json()})}\n/* 指令带编号+回执：受理→完成/失败，超时明确提示 */\nfunction sendCmd(type,data,btn){\n var id='c'+(++cmdSeq)+'_'+Date.now();\n var payload={id:id,type:type};data=data||{};\n for(var k in data)payload[k]=data[k];\n var oldTxt=btn?btn.textContent:'';\n if(btn){btn.disabled=true;btn.textContent='执行中…'}\n var done=false;\n function finish(ok,msg){\n  if(done)return;done=true;delete pending[id];\n  if(btn){btn.disabled=false;btn.textContent=oldTxt}\n  if(msg)setMsg(msg,!ok);\n  render(S);\n }\n pending[id]=finish;\n post('/api/cmd',JSON.stringify(payload)).then(function(r){\n  if(!r||!r.ok){finish(false,'指令没送到主手机：'+((r&&r.error)||'连接异常'));return}\n  var t0=Date.now();\n  (function pollAck(){\n   if(done)return;\n   fetch('/api/ack?id='+encodeURIComponent(id)).then(function(r){return r.json()})\n   .then(function(a){\n    if(a&&a.status==='done'){finish(true,a.msg||'已完成');return}\n    if(a&&a.status==='fail'){finish(false,a.msg||'执行失败');return}\n    if(Date.now()-t0>15000){finish(false,'主手机没响应（15 秒无回执），检查是否锁屏/切后台');return}\n    setTimeout(pollAck,300);\n   }).catch(function(){\n    if(Date.now()-t0>15000){finish(false,'主手机没响应，检查连接');return}\n    setTimeout(pollAck,600);\n   });\n  })();\n }).catch(function(){finish(false,'指令没送到主手机，检查连接')});\n return id;\n}\nfunction faceLabel(f){return (f.label||f.as||'')+' · '+(f.side||'')}\nfunction render(s){\n if(!s)return;S=s;\n var conn=$('conn');conn.textContent='● 已连接';conn.className='conn ok';\n var badge=$('badge');\n var age=Date.now()-(s.ts||0)-serverSkew;\n var stale=age>15000?'bad':(age>5000?'warn':'');\n badge.className='badge'+(stale?' '+stale:'');\n badge.textContent='主手机：'+(s.stateLabel||s.view||'—')\n  +(stale==='bad'?'（状态已过期，主手机可能锁屏/切后台）'\n    :stale==='warn'?'（状态可能过期）':'');\n var set=s.set||null;\n $('curAs').textContent=set?set.as:'—';\n $('curName').textContent=set?((set.name||'')+(set.listName?' · '+set.listName:'')):'暂无当前套装，先选产品';\n var cf=$('curFace');\n if(s.face){cf.textContent='正在拍：'+faceLabel(s.face);cf.className='cur-face'}\n else{cf.textContent='未选面';cf.className='cur-face none'}\n $('swBurst').innerHTML='连拍 <b>'+(s.burst?'开':'关')+'<\/b>';\n $('swBurst').className='sw'+(s.burst?' on':'');\n $('swAnti').innerHTML='防抖 <b>'+(s.antiShake?'开':'关')+'<\/b>';\n $('swAnti').className='sw'+(s.antiShake?' on':'');\n $('swCam').innerHTML='相机 <b>'+(s.camera==='open'?'已打开':s.camera==='busy'?'忙碌/保存中':'未打开')+'<\/b>';\n $('swCam').className='sw'+(s.camera==='open'?' on':'');\n /* V136 白平衡/曝光锁定徽标：快照有值才显示，文案由主手机填 */\n var swWb=$('swWb'),swAe=$('swAe');\n swWb.style.display=s.wbLabel?'':'none';\n swWb.className='sw'+(s.wbLabel?' on':'');\n swWb.textContent=s.wbLabel||'';\n swAe.style.display=s.aeLabel?'':'none';\n swAe.className='sw'+(s.aeLabel?' on':'');\n swAe.textContent=s.aeLabel||'';\n /* V137 全锁定徽标 */\n var swLock=$('swLock137');\n if(swLock){ swLock.style.display=s.lockLabel137?'':'none';\n  swLock.className='sw'+(s.lockAll137?' on':'');\n  swLock.textContent=s.lockLabel137||''; }\n if(s.msg&&!Object.keys(pending).length)setMsg(s.msg,!!s.msgErr);\n var faces=(set&&set.faces)||[];\n var doneN=faces.filter(function(f){return f.done}).length;\n $('todayN').textContent=(s.progress&&s.progress.today)||0;\n $('setN').textContent=doneN+'/'+faces.length;\n $('todoN').textContent=(s.progress&&s.progress.todoSets)||0;\n var thumbTs=s.thumbTs||{};\n if(!faces.length){\n  $('faces').innerHTML='<div class=\"muted\">暂无当前套装，先在右边选产品。<\/div>';\n }else{\n  $('faces').innerHTML=faces.map(function(f){\n   var cur=s.face&&s.face.pid===f.pid;\n   /* V136 已拍面直接出图（原生按归档文件生成），不再等 thumbTs */\n   var t=f.ts||thumbTs[f.pid]||0,img;\n   if(f.done&&String(failedThumbs[f.pid])===String(t)){\n    img='<div class=\"noimg retry\" data-retry=\"'+esc(f.pid)+'\" data-tkey=\"'+esc(t)\n     +'\" onclick=\"retryThumb(event,this)\">预览加载失败，点此重试<\/div>';\n   }else if(f.done){\n    img='<img src=\"/api/thumb?id='+encodeURIComponent(f.pid)+'&t='+t\n     +'\" data-big=\"'+esc(f.pid)+'\" data-tkey=\"'+esc(t)+'\" onerror=\"thumbErr(this)\" alt=\"\">';\n   }else{\n    img='<div class=\"noimg\">待拍<\/div>';\n   }\n   return '<button type=\"button\" class=\"face'+(cur?' cur':'')+'\" data-face=\\''\n    +esc(JSON.stringify({kind:f.kind,ownerId:f.ownerId,angle:f.angle,setId:f.setId}))\n    +'\\'>'+img+'<div class=\"fl\">'+esc(f.label||f.as)+'<\/div>'\n    +'<div class=\"fs\">'+esc(f.as)+' · '+esc(f.side)+'<\/div>'\n    +'<div class=\"'+(cur?'st-cur':f.done?'st-done':'st-todo')+'\">'\n    +(cur?'● 拍摄中':f.done?'✔ 已拍（点图看大图）':'○ 待拍')+'<\/div><\/button>';\n  }).join('');\n  var btns=$('faces').querySelectorAll('[data-face]');\n  for(var i=0;i<btns.length;i++)(function(b){\n   b.onclick=function(ev){\n    if(ev.target&&ev.target.dataset&&ev.target.dataset.big){\n     openBig(ev.target.dataset.big);return;\n    }\n    var d=JSON.parse(b.dataset.face);\n    sendCmd('selectFace',d,b);\n   };\n  })(btns[i]);\n }\n var shoot=$('btnShoot'),why=$('shootWhy');\n var canShoot=s.camera==='open'&&!Object.keys(pending).length;\n shoot.disabled=!canShoot;\n why.textContent=s.camera==='open'?'主手机相机已打开，按下拍照'\n  :s.camera==='busy'?'主手机忙碌/保存中，稍等'\n  :'先点一面，主手机打开相机后才能拍';\n $('btnRetake').disabled=!s.face;\n renderScan(s);\n}\nfunction renderScan(s){\n var scan=s.scan||{},faces=scan.faces||[];\n var sig=(s.scanStatus||'')+'|'+JSON.stringify(scan);\n if(sig===scanSig)return;scanSig=sig;\n var box=$('scanBox');\n if(s.scanStatus==='scanning'){box.innerHTML='<div class=\"muted\" style=\"margin-top:8px\">🔍 识别中…<\/div>';return}\n if(!faces.length){\n  var m=scan.err||scan.message||scan.msg||'';\n  box.innerHTML=m?'<div class=\"msg err\" style=\"margin-top:8px\">'+esc(m)+'<\/div>':'';\n  return;\n }\n var html='<div style=\"margin-top:10px\">识别到：<b>'+esc(scan.as||'')+'<\/b> '+esc(scan.name||'')+'<\/div>';\n faces.forEach(function(f){\n  var val=JSON.stringify(f);\n  html+='<label class=\"scanface\"><input type=\"checkbox\" class=\"faceChk\" value=\\''\n   +esc(val)+'\\''+(f.done?'':' checked')+'><span>'+esc(faceLabel(f))\n   +(f.done?' <span class=\"muted\">(已拍)<\/span>':'')+'<\/span><\/label>';\n });\n html+='<button class=\"primary\" style=\"width:100%;margin-top:8px\" id=\"btnApplySel\">按勾选开始拍摄<\/button>';\n box.innerHTML=html;\n $('btnApplySel').onclick=function(){\n  var vals=[],chks=box.querySelectorAll('.faceChk');\n  for(var i=0;i<chks.length;i++)if(chks[i].checked)vals.push(JSON.parse(chks[i].value));\n  if(!vals.length){setMsg('请至少勾选一个面',true);return}\n  sendCmd('selectFaces',{faces:vals},this);\n };\n}\n/* V136 缩略图加载失败：换重试占位（记住 pid+ts，重渲染不闪回坏图） */\nfunction thumbErr(img){\n var pid=img.dataset.big,tkey=img.dataset.tkey||'';\n failedThumbs[pid]=tkey;\n if(!img.parentNode)return;\n var d=document.createElement('div');\n d.className='noimg retry';d.dataset.retry=pid;d.dataset.tkey=tkey;\n d.textContent='预览加载失败，点此重试';\n d.onclick=function(ev){retryThumb(ev,d)};\n img.parentNode.replaceChild(d,img);\n}\nfunction retryThumb(ev,el){\n if(ev){ev.stopPropagation();ev.preventDefault()}\n var pid=el.dataset.retry,tkey=el.dataset.tkey||'';\n delete failedThumbs[pid];\n var img=document.createElement('img');\n img.alt='';img.dataset.big=pid;img.dataset.tkey=tkey;\n img.onerror=function(){thumbErr(img)};\n img.src='/api/thumb?id='+encodeURIComponent(pid)+'&t='+Date.now()+'_'+(++bustSeq); /* cache-bust */\n if(el.parentNode)el.parentNode.replaceChild(img,el);\n}\nfunction openBig(pid){\n zoomPid=pid;\n $('zoom').style.display='flex';\n $('zoomRetry').style.display='none';\n var img=$('zoomImg');img.classList.remove('big');img.removeAttribute('src');\n img.style.display='';\n $('zoomTitle').textContent='大图加载中…（本地传输，不耗流量）';\n img.onload=function(){\n  $('zoomRetry').style.display='none';\n  $('zoomTitle').textContent='大图确认清晰度（点图放大/还原，可双指缩放）';\n };\n img.onerror=function(){\n  $('zoomTitle').textContent='大图加载失败';\n  img.style.display='none';\n  $('zoomRetry').style.display='block';\n };\n img.src='/api/big?id='+encodeURIComponent(pid)+'&t='+Date.now()+'_'+(++bustSeq);\n}\nfunction retryBig(){\n if(!zoomPid)return;\n $('zoomRetry').style.display='none';\n var img=$('zoomImg');img.style.display='';\n $('zoomTitle').textContent='大图加载中…（本地传输，不耗流量）';\n img.src='/api/big?id='+encodeURIComponent(zoomPid)+'&t='+Date.now()+'_'+(++bustSeq); /* cache-bust */\n}\nfunction closeZoom(){\n $('zoom').style.display='none';$('zoomImg').removeAttribute('src');\n $('zoomRetry').style.display='none';zoomPid='';\n}\n$('btnShoot').onclick=function(){sendCmd('shoot',{},this)};\n$('btnRetake').onclick=function(){sendCmd('retake',{},this)};\n$('btnNext').onclick=function(){sendCmd('nextSet',{},this)};\n$('btnPrev').onclick=function(){sendCmd('prevSet',{},this)};\n$('btnBack').onclick=function(){sendCmd('back',{},this)};\n$('btnSelect').onclick=function(){\n var v=$('asInput').value.trim();\n if(!v){setMsg('先输入 AS 号',true);return}\n sendCmd('selectSet',{as:v},this);\n};\n$('asInput').addEventListener('keydown',function(e){if(e.key==='Enter')$('btnSelect').click()});\n$('btnScan').onclick=function(){$('scanFile').click()};\n$('scanFile').onchange=function(){\n var file=this.files&&this.files[0];this.value='';if(!file)return;\n scanSig='';$('scanBox').innerHTML='<div class=\"muted\" style=\"margin-top:8px\">🔍 识别中…<\/div>';\n var url=URL.createObjectURL(file),img=new Image();\n img.onload=function(){\n  var scale=Math.min(1,1600/Math.max(img.width,img.height));\n  var cv=document.createElement('canvas');\n  cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);\n  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);\n  URL.revokeObjectURL(url);\n  post('/api/scan',cv.toDataURL('image/jpeg',0.8).split(',')[1])\n   .catch(function(){setMsg('标签图没送到主手机，检查连接',true)});\n };\n img.onerror=function(){URL.revokeObjectURL(url);setMsg('图片读取失败，请重试',true)};\n img.src=url;\n};\n/* 长轮询：有新状态立即返回，无变化挂起；断线自动重连全量对齐 */\nfunction poll(){\n var ctrl=('AbortController' in window)?new AbortController():null;\n var timer=ctrl?setTimeout(function(){ctrl.abort()},28000):null;\n fetch('/api/state?since='+seq,ctrl?{signal:ctrl.signal}:{})\n .then(function(r){return r.json()})\n .then(function(s){\n  if(timer)clearTimeout(timer);\n  lastOkAt=Date.now();\n  if(s&&typeof s.seq==='number')seq=s.seq;\n  if(s&&s.serverTime)serverSkew=Date.now()-s.serverTime;\n  render(s);\n  setTimeout(poll,60);\n }).catch(function(){\n  if(timer)clearTimeout(timer);\n  var conn=$('conn');conn.textContent='● 连接断开，重连中…';conn.className='conn bad';\n  var badge=$('badge');badge.className='badge bad';\n  badge.textContent='主手机：连接断开，重连中（已拍数据在主手机，不会丢）';\n  setTimeout(poll,1200);\n });\n}\nsetInterval(function(){if(S)render(S)},3000); /* 过期变色刷新 */\npoll();\n<\/script><\/body><\/html>\n";
+var BOARD_PAGE_HTML132 = "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>产品拍 Studio · 副屏遥控台<\/title>\n<style>\n*{box-sizing:border-box}html,body{margin:0;padding:0}\nbody{background:#0b1220;color:#e8eef7;font-family:-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;font-size:15px}\n.wrap{max-width:1280px;margin:0 auto;padding:12px 12px 110px}\n.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}\n.logo{font-size:20px;font-weight:800;letter-spacing:.5px}\n.logo i{color:#22c55e;font-style:normal}\n.badge{flex:1;min-width:220px;background:#123524;border:1px solid #22c55e;color:#bbf7d0;\n border-radius:12px;padding:9px 14px;font-size:16px;font-weight:700}\n.badge.warn{background:#3a2c07;border-color:#f59e0b;color:#fde68a}\n.badge.bad{background:#3b0d0d;border-color:#ef4444;color:#fecaca}\n.conn{font-size:13px;color:#94a3b8}.conn.ok{color:#22c55e}.conn.bad{color:#ef4444}\n.grid{display:grid;grid-template-columns:1fr;gap:12px}\n.card{background:#131e33;border:1px solid #263650;border-radius:16px;padding:14px}\n.cur-as{font-size:34px;font-weight:800;word-break:break-all;line-height:1.15}\n.cur-name{color:#b6c4da;margin-top:3px;word-break:break-all}\n.cur-face{display:inline-block;background:#08954c;color:#fff;border-radius:999px;\n padding:5px 16px;margin-top:10px;font-weight:700;font-size:16px}\n.cur-face.none{background:#334155;color:#cbd5e1}\n.msg{margin-top:10px;border-radius:10px;padding:9px 12px;background:#0b1220;border:1px solid #263650;\n color:#b6c4da;font-size:14px;min-height:20px}\n.msg.err{border-color:#ef4444;color:#fecaca}\nh2{font-size:15px;color:#94a3b8;margin:14px 0 8px}\n.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}\n.face{background:#0b1220;border:2px solid #263650;border-radius:14px;padding:8px;cursor:pointer;text-align:left;color:#e8eef7;width:100%}\n.face.cur{border-color:#22c55e;background:#0e2a1c}\n.face img{width:100%;height:96px;object-fit:cover;border-radius:9px;display:block;background:#131e33}\n.face .noimg{height:96px;border-radius:9px;background:#131e33;color:#64748b;\n display:flex;align-items:center;justify-content:center;font-size:13px}\n.face .noimg.retry{cursor:pointer;color:#fca5a5;border:1px dashed #991b1b;\n text-align:center;padding:6px;line-height:1.4}\n#zoomRetry{display:none;padding:36px 16px;color:#fecaca;font-size:16px}\n#zoomRetry button{margin-top:12px;background:#263650}\n.face .fl{font-weight:700;margin-top:7px;word-break:break-all;font-size:14px}\n.face .fs{font-size:13px;color:#94a3b8}\n.face .st-done{color:#22c55e;font-weight:700}.face .st-todo{color:#f59e0b;font-weight:700}\n.face .st-cur{color:#4ade80;font-weight:800}\n.stats{display:flex;gap:10px}\n.stat{flex:1;background:#0b1220;border:1px solid #263650;border-radius:12px;padding:10px;text-align:center}\n.stat b{font-size:26px;color:#4ade80}.stat span{display:block;color:#94a3b8;font-size:12px;margin-top:2px}\n.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}\ninput[type=text]{flex:1;min-width:160px;background:#0b1220;color:#e8eef7;border:1px solid #334155;\n border-radius:12px;padding:13px;font-size:17px}\nbutton{background:#263650;color:#e8eef7;border:0;border-radius:12px;padding:13px 18px;\n font-size:16px;cursor:pointer;font-family:inherit}\nbutton:active{opacity:.75}button:disabled{opacity:.35;cursor:not-allowed}\nbutton.primary{background:#08954c;color:#fff;font-weight:800}\nbutton.ghost{background:#0b1220;border:1px solid #334155}\n.shootbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(11,18,32,.96);\n border-top:1px solid #263650;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}\n.shootbar .inner{max-width:1280px;margin:0 auto;display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}\n#btnShoot{flex:1;background:#08954c;color:#fff;font-size:23px;font-weight:800;\n border-radius:16px;padding:17px 10px}\n#btnShoot:disabled{background:#334155;color:#94a3b8}\n.shoot-why{font-size:12px;color:#94a3b8;text-align:center;margin-top:6px;width:100%}\n.switches{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}\n.sw{background:#0b1220;border:1px solid #263650;border-radius:999px;padding:7px 14px;font-size:14px;color:#94a3b8}\n.sw b{color:#e8eef7}.sw.on{border-color:#22c55e;color:#bbf7d0}\n.scanface{display:flex;align-items:center;gap:10px;background:#0b1220;border:1px solid #263650;\n border-radius:10px;padding:10px;margin:6px 0}\n.scanface input{width:22px;height:22px}\n#zoom{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;z-index:99;\n flex-direction:column}\n#zoom .zbar{display:flex;justify-content:space-between;align-items:center;padding:12px;color:#e8eef7}\n#zoom .zbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center}\n#zoom img{max-width:100%;touch-action:pinch-zoom}\n#zoom img.big{max-width:none;width:200%}\n.muted{color:#94a3b8}\n@media (min-width:900px) and (orientation:landscape){\n .wrap{padding-bottom:24px}\n .grid{grid-template-columns:1.25fr 1fr;align-items:start}\n .shootbar{position:static;background:none;border:0;padding:0;margin-top:12px}\n .shootbar .inner{display:block}\n #btnShoot{width:100%;padding:26px 10px;font-size:27px}\n .cur-as{font-size:42px}\n}\n<\/style><\/head><body>\n<div class=\"wrap\">\n <div class=\"top\">\n  <div class=\"logo\">产品拍 <i>Studio<\/i> 遥控台<\/div>\n  <div id=\"badge\" class=\"badge warn\">主手机：连接中…<\/div>\n  <div id=\"conn\" class=\"conn\">连接中…<\/div>\n <\/div>\n <div class=\"grid\">\n  <div class=\"card\">\n   <div class=\"cur-as\" id=\"curAs\">—<\/div>\n   <div class=\"cur-name\" id=\"curName\">等待主手机状态…<\/div>\n   <span class=\"cur-face none\" id=\"curFace\">未选面<\/span>\n   <div class=\"switches\">\n    <span class=\"sw\" id=\"swBurst\">连拍 <b>—<\/b><\/span>\n    <span class=\"sw\" id=\"swAnti\">防抖 <b>—<\/b><\/span>\n    <span class=\"sw\" id=\"swCam\">相机 <b>—<\/b><\/span>\n    <span class=\"sw\" id=\"swWb\" style=\"display:none\"><\/span>\n    <span class=\"sw\" id=\"swAe\" style=\"display:none\"><\/span>\n    <span class=\"sw\" id=\"swLock137\" style=\"display:none\"><\/span>\n    <span class=\"sw\" id=\"swSmart139\" style=\"display:none\"><\/span>\n   <\/div>\n   <div class=\"msg\" id=\"msg\">副屏显示的是主手机真实状态，操作都有回执。<\/div>\n   <h2>本套各面（点任意一面，主手机打开相机）<\/h2>\n   <div class=\"faces\" id=\"faces\"><div class=\"muted\">暂无当前套装，先在右边选产品。<\/div><\/div>\n  <\/div>\n  <div>\n   <div class=\"card\">\n    <div class=\"stats\">\n     <div class=\"stat\"><b id=\"todayN\">0<\/b><span>今日已拍张<\/span><\/div>\n     <div class=\"stat\"><b id=\"setN\">0/0<\/b><span>本套已拍面<\/span><\/div>\n     <div class=\"stat\"><b id=\"todoN\">0<\/b><span>清单待完成套<\/span><\/div>\n    <\/div>\n    <h2>选产品<\/h2>\n    <div class=\"row\" style=\"margin-top:0\">\n     <input type=\"text\" id=\"asInput\" placeholder=\"输入 AS 号\" inputmode=\"numeric\">\n     <button class=\"primary\" id=\"btnSelect\">选产品<\/button>\n    <\/div>\n    <div class=\"row\">\n     <button id=\"btnScan\" style=\"flex:1\">🏷 拍标签识别<\/button>\n     <input id=\"scanFile\" type=\"file\" accept=\"image/*\" capture=\"environment\" style=\"display:none\">\n    <\/div>\n    <div id=\"scanBox\"><\/div>\n    <h2>操作<\/h2>\n    <div class=\"row\" style=\"margin-top:0\">\n     <button id=\"btnRetake\" style=\"flex:1\">重拍这一面<\/button>\n     <button id=\"btnNext\" style=\"flex:1\">下一套 ›<\/button>\n    <\/div>\n    <div class=\"row\">\n     <button id=\"btnPrev\" style=\"flex:1\">‹ 上一套<\/button>\n     <button id=\"btnBack\" style=\"flex:1\">返回主界面<\/button>\n    <\/div>\n    <div class=\"shootbar\"><div class=\"inner\">\n     <button id=\"btnShoot\" disabled>📷 拍照<\/button>\n     <div class=\"shoot-why\" id=\"shootWhy\">先选一面<\/div>\n    <\/div><\/div>\n   <\/div>\n  <\/div>\n <\/div>\n<\/div>\n<div id=\"zoom\">\n <div class=\"zbar\"><span id=\"zoomTitle\">大图确认清晰度（点图放大/还原，可双指缩放）<\/span>\n <button onclick=\"closeZoom()\">关闭<\/button><\/div>\n <div class=\"zbody\"><img id=\"zoomImg\" alt=\"\" onclick=\"this.classList.toggle('big')\">\n <div id=\"zoomRetry\">大图加载失败<br><button type=\"button\" onclick=\"retryBig()\">点此重试<\/button><\/div><\/div>\n<\/div>\n<script>\nvar S=null,seq=-1,lastOkAt=0,serverSkew=0,cmdSeq=0,pending={},scanSig='';\nvar failedThumbs={},zoomPid='',bustSeq=0; /* V136 缩略图失败占位（按 pid+ts 记，换新图自动恢复） */\nfunction $(id){return document.getElementById(id)}\nfunction esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/<\/g,'&lt;')\n .replace(/>/g,'&gt;').replace(/\"/g,'&quot;')}\nfunction setMsg(t,err){var m=$('msg');m.textContent=t;m.className='msg'+(err?' err':'')}\nfunction post(p,body){return fetch(p,{method:'POST',body:body||''})\n .then(function(r){return r.json()})}\n/* 指令带编号+回执：受理→完成/失败，超时明确提示 */\nfunction sendCmd(type,data,btn){\n var id='c'+(++cmdSeq)+'_'+Date.now();\n var payload={id:id,type:type};data=data||{};\n for(var k in data)payload[k]=data[k];\n var oldTxt=btn?btn.textContent:'';\n if(btn){btn.disabled=true;btn.textContent='执行中…'}\n var done=false;\n function finish(ok,msg){\n  if(done)return;done=true;delete pending[id];\n  if(btn){btn.disabled=false;btn.textContent=oldTxt}\n  if(msg)setMsg(msg,!ok);\n  render(S);\n }\n pending[id]=finish;\n post('/api/cmd',JSON.stringify(payload)).then(function(r){\n  if(!r||!r.ok){finish(false,'指令没送到主手机：'+((r&&r.error)||'连接异常'));return}\n  var t0=Date.now();\n  (function pollAck(){\n   if(done)return;\n   fetch('/api/ack?id='+encodeURIComponent(id)).then(function(r){return r.json()})\n   .then(function(a){\n    if(a&&a.status==='done'){finish(true,a.msg||'已完成');return}\n    if(a&&a.status==='fail'){finish(false,a.msg||'执行失败');return}\n    if(Date.now()-t0>15000){finish(false,'主手机没响应（15 秒无回执），检查是否锁屏/切后台');return}\n    setTimeout(pollAck,300);\n   }).catch(function(){\n    if(Date.now()-t0>15000){finish(false,'主手机没响应，检查连接');return}\n    setTimeout(pollAck,600);\n   });\n  })();\n }).catch(function(){finish(false,'指令没送到主手机，检查连接')});\n return id;\n}\nfunction faceLabel(f){return (f.label||f.as||'')+' · '+(f.side||'')}\nfunction render(s){\n if(!s)return;S=s;\n var conn=$('conn');conn.textContent='● 已连接';conn.className='conn ok';\n var badge=$('badge');\n var age=Date.now()-(s.ts||0)-serverSkew;\n var stale=age>15000?'bad':(age>5000?'warn':'');\n badge.className='badge'+(stale?' '+stale:'');\n badge.textContent='主手机：'+(s.stateLabel||s.view||'—')\n  +(stale==='bad'?'（状态已过期，主手机可能锁屏/切后台）'\n    :stale==='warn'?'（状态可能过期）':'');\n var set=s.set||null;\n $('curAs').textContent=set?set.as:'—';\n $('curName').textContent=set?((set.name||'')+(set.listName?' · '+set.listName:'')):'暂无当前套装，先选产品';\n var cf=$('curFace');\n if(s.face){cf.textContent='正在拍：'+faceLabel(s.face);cf.className='cur-face'}\n else{cf.textContent='未选面';cf.className='cur-face none'}\n $('swBurst').innerHTML='连拍 <b>'+(s.burst?'开':'关')+'<\/b>';\n $('swBurst').className='sw'+(s.burst?' on':'');\n $('swAnti').innerHTML='防抖 <b>'+(s.antiShake?'开':'关')+'<\/b>';\n $('swAnti').className='sw'+(s.antiShake?' on':'');\n $('swCam').innerHTML='相机 <b>'+(s.camera==='open'?'已打开':s.camera==='busy'?'忙碌/保存中':'未打开')+'<\/b>';\n $('swCam').className='sw'+(s.camera==='open'?' on':'');\n /* V136 白平衡/曝光锁定徽标：快照有值才显示，文案由主手机填 */\n var swWb=$('swWb'),swAe=$('swAe');\n swWb.style.display=s.wbLabel?'':'none';\n swWb.className='sw'+(s.wbLabel?' on':'');\n swWb.textContent=s.wbLabel||'';\n swAe.style.display=s.aeLabel?'':'none';\n swAe.className='sw'+(s.aeLabel?' on':'');\n swAe.textContent=s.aeLabel||'';\n /* V137 全锁定徽标 */\n var swLock=$('swLock137');\n if(swLock){ swLock.style.display=s.lockLabel137?'':'none';\n  swLock.className='sw'+(s.lockAll137?' on':'');\n  swLock.textContent=s.lockLabel137||''; }\n /* V139 智能锁定状态徽标 */\n var swSmart=$('swSmart139');\n if(swSmart){ swSmart.style.display=s.smartLabel139?'':'none';\n  swSmart.className='sw'+(s.smartState139==='locked'?' on':'');\n  swSmart.textContent=s.smartLabel139||''; }\n if(s.msg&&!Object.keys(pending).length)setMsg(s.msg,!!s.msgErr);\n var faces=(set&&set.faces)||[];\n var doneN=faces.filter(function(f){return f.done}).length;\n $('todayN').textContent=(s.progress&&s.progress.today)||0;\n $('setN').textContent=doneN+'/'+faces.length;\n $('todoN').textContent=(s.progress&&s.progress.todoSets)||0;\n var thumbTs=s.thumbTs||{};\n if(!faces.length){\n  $('faces').innerHTML='<div class=\"muted\">暂无当前套装，先在右边选产品。<\/div>';\n }else{\n  $('faces').innerHTML=faces.map(function(f){\n   var cur=s.face&&s.face.pid===f.pid;\n   /* V136 已拍面直接出图（原生按归档文件生成），不再等 thumbTs */\n   var t=f.ts||thumbTs[f.pid]||0,img;\n   if(f.done&&String(failedThumbs[f.pid])===String(t)){\n    img='<div class=\"noimg retry\" data-retry=\"'+esc(f.pid)+'\" data-tkey=\"'+esc(t)\n     +'\" onclick=\"retryThumb(event,this)\">预览加载失败，点此重试<\/div>';\n   }else if(f.done){\n    img='<img src=\"/api/thumb?id='+encodeURIComponent(f.pid)+'&t='+t\n     +'\" data-big=\"'+esc(f.pid)+'\" data-tkey=\"'+esc(t)+'\" onerror=\"thumbErr(this)\" alt=\"\">';\n   }else{\n    img='<div class=\"noimg\">待拍<\/div>';\n   }\n   return '<button type=\"button\" class=\"face'+(cur?' cur':'')+'\" data-face=\\''\n    +esc(JSON.stringify({kind:f.kind,ownerId:f.ownerId,angle:f.angle,setId:f.setId}))\n    +'\\'>'+img+'<div class=\"fl\">'+esc(f.label||f.as)+'<\/div>'\n    +'<div class=\"fs\">'+esc(f.as)+' · '+esc(f.side)+'<\/div>'\n    +'<div class=\"'+(cur?'st-cur':f.done?'st-done':'st-todo')+'\">'\n    +(cur?'● 拍摄中':f.done?'✔ 已拍（点图看大图）':'○ 待拍')+'<\/div><\/button>';\n  }).join('');\n  var btns=$('faces').querySelectorAll('[data-face]');\n  for(var i=0;i<btns.length;i++)(function(b){\n   b.onclick=function(ev){\n    if(ev.target&&ev.target.dataset&&ev.target.dataset.big){\n     openBig(ev.target.dataset.big);return;\n    }\n    var d=JSON.parse(b.dataset.face);\n    sendCmd('selectFace',d,b);\n   };\n  })(btns[i]);\n }\n var shoot=$('btnShoot'),why=$('shootWhy');\n var canShoot=s.camera==='open'&&!Object.keys(pending).length;\n shoot.disabled=!canShoot;\n why.textContent=s.camera==='open'?'主手机相机已打开，按下拍照'\n  :s.camera==='busy'?'主手机忙碌/保存中，稍等'\n  :'先点一面，主手机打开相机后才能拍';\n $('btnRetake').disabled=!s.face;\n renderScan(s);\n}\nfunction renderScan(s){\n var scan=s.scan||{},faces=scan.faces||[];\n var sig=(s.scanStatus||'')+'|'+JSON.stringify(scan);\n if(sig===scanSig)return;scanSig=sig;\n var box=$('scanBox');\n if(s.scanStatus==='scanning'){box.innerHTML='<div class=\"muted\" style=\"margin-top:8px\">🔍 识别中…<\/div>';return}\n if(!faces.length){\n  var m=scan.err||scan.message||scan.msg||'';\n  box.innerHTML=m?'<div class=\"msg err\" style=\"margin-top:8px\">'+esc(m)+'<\/div>':'';\n  return;\n }\n var html='<div style=\"margin-top:10px\">识别到：<b>'+esc(scan.as||'')+'<\/b> '+esc(scan.name||'')+'<\/div>';\n faces.forEach(function(f){\n  var val=JSON.stringify(f);\n  html+='<label class=\"scanface\"><input type=\"checkbox\" class=\"faceChk\" value=\\''\n   +esc(val)+'\\''+(f.done?'':' checked')+'><span>'+esc(faceLabel(f))\n   +(f.done?' <span class=\"muted\">(已拍)<\/span>':'')+'<\/span><\/label>';\n });\n html+='<button class=\"primary\" style=\"width:100%;margin-top:8px\" id=\"btnApplySel\">按勾选开始拍摄<\/button>';\n box.innerHTML=html;\n $('btnApplySel').onclick=function(){\n  var vals=[],chks=box.querySelectorAll('.faceChk');\n  for(var i=0;i<chks.length;i++)if(chks[i].checked)vals.push(JSON.parse(chks[i].value));\n  if(!vals.length){setMsg('请至少勾选一个面',true);return}\n  sendCmd('selectFaces',{faces:vals},this);\n };\n}\n/* V136 缩略图加载失败：换重试占位（记住 pid+ts，重渲染不闪回坏图） */\nfunction thumbErr(img){\n var pid=img.dataset.big,tkey=img.dataset.tkey||'';\n failedThumbs[pid]=tkey;\n if(!img.parentNode)return;\n var d=document.createElement('div');\n d.className='noimg retry';d.dataset.retry=pid;d.dataset.tkey=tkey;\n d.textContent='预览加载失败，点此重试';\n d.onclick=function(ev){retryThumb(ev,d)};\n img.parentNode.replaceChild(d,img);\n}\nfunction retryThumb(ev,el){\n if(ev){ev.stopPropagation();ev.preventDefault()}\n var pid=el.dataset.retry,tkey=el.dataset.tkey||'';\n delete failedThumbs[pid];\n var img=document.createElement('img');\n img.alt='';img.dataset.big=pid;img.dataset.tkey=tkey;\n img.onerror=function(){thumbErr(img)};\n img.src='/api/thumb?id='+encodeURIComponent(pid)+'&t='+Date.now()+'_'+(++bustSeq); /* cache-bust */\n if(el.parentNode)el.parentNode.replaceChild(img,el);\n}\nfunction openBig(pid){\n zoomPid=pid;\n $('zoom').style.display='flex';\n $('zoomRetry').style.display='none';\n var img=$('zoomImg');img.classList.remove('big');img.removeAttribute('src');\n img.style.display='';\n $('zoomTitle').textContent='大图加载中…（本地传输，不耗流量）';\n img.onload=function(){\n  $('zoomRetry').style.display='none';\n  $('zoomTitle').textContent='大图确认清晰度（点图放大/还原，可双指缩放）';\n };\n img.onerror=function(){\n  $('zoomTitle').textContent='大图加载失败';\n  img.style.display='none';\n  $('zoomRetry').style.display='block';\n };\n img.src='/api/big?id='+encodeURIComponent(pid)+'&t='+Date.now()+'_'+(++bustSeq);\n}\nfunction retryBig(){\n if(!zoomPid)return;\n $('zoomRetry').style.display='none';\n var img=$('zoomImg');img.style.display='';\n $('zoomTitle').textContent='大图加载中…（本地传输，不耗流量）';\n img.src='/api/big?id='+encodeURIComponent(zoomPid)+'&t='+Date.now()+'_'+(++bustSeq); /* cache-bust */\n}\nfunction closeZoom(){\n $('zoom').style.display='none';$('zoomImg').removeAttribute('src');\n $('zoomRetry').style.display='none';zoomPid='';\n}\n$('btnShoot').onclick=function(){sendCmd('shoot',{},this)};\n$('btnRetake').onclick=function(){sendCmd('retake',{},this)};\n$('btnNext').onclick=function(){sendCmd('nextSet',{},this)};\n$('btnPrev').onclick=function(){sendCmd('prevSet',{},this)};\n$('btnBack').onclick=function(){sendCmd('back',{},this)};\n$('btnSelect').onclick=function(){\n var v=$('asInput').value.trim();\n if(!v){setMsg('先输入 AS 号',true);return}\n sendCmd('selectSet',{as:v},this);\n};\n$('asInput').addEventListener('keydown',function(e){if(e.key==='Enter')$('btnSelect').click()});\n$('btnScan').onclick=function(){$('scanFile').click()};\n$('scanFile').onchange=function(){\n var file=this.files&&this.files[0];this.value='';if(!file)return;\n scanSig='';$('scanBox').innerHTML='<div class=\"muted\" style=\"margin-top:8px\">🔍 识别中…<\/div>';\n var url=URL.createObjectURL(file),img=new Image();\n img.onload=function(){\n  var scale=Math.min(1,1600/Math.max(img.width,img.height));\n  var cv=document.createElement('canvas');\n  cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);\n  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);\n  URL.revokeObjectURL(url);\n  post('/api/scan',cv.toDataURL('image/jpeg',0.8).split(',')[1])\n   .catch(function(){setMsg('标签图没送到主手机，检查连接',true)});\n };\n img.onerror=function(){URL.revokeObjectURL(url);setMsg('图片读取失败，请重试',true)};\n img.src=url;\n};\n/* 长轮询：有新状态立即返回，无变化挂起；断线自动重连全量对齐 */\nfunction poll(){\n var ctrl=('AbortController' in window)?new AbortController():null;\n var timer=ctrl?setTimeout(function(){ctrl.abort()},28000):null;\n fetch('/api/state?since='+seq,ctrl?{signal:ctrl.signal}:{})\n .then(function(r){return r.json()})\n .then(function(s){\n  if(timer)clearTimeout(timer);\n  lastOkAt=Date.now();\n  if(s&&typeof s.seq==='number')seq=s.seq;\n  if(s&&s.serverTime)serverSkew=Date.now()-s.serverTime;\n  render(s);\n  setTimeout(poll,60);\n }).catch(function(){\n  if(timer)clearTimeout(timer);\n  var conn=$('conn');conn.textContent='● 连接断开，重连中…';conn.className='conn bad';\n  var badge=$('badge');badge.className='badge bad';\n  badge.textContent='主手机：连接断开，重连中（已拍数据在主手机，不会丢）';\n  setTimeout(poll,1200);\n });\n}\nsetInterval(function(){if(S)render(S)},3000); /* 过期变色刷新 */\npoll();\n<\/script><\/body><\/html>\n";
 </script>
 <script>
 /* ================= V132 邮件收件人添加模式 + 副屏遥控台一期 =================
@@ -9297,6 +9330,8 @@ function buildSnapshot132(){
     wbLabel:(typeof colorStatusLabel136==='function'?String(colorStatusLabel136()).split(' · ')[0]:''),
     aeLabel:(typeof colorStatusLabel136==='function'?(String(colorStatusLabel136()).split(' · ')[1]||''):'') ,
     lockLabel137:(typeof lockStatus137==='function'?lockStatus137():''),
+    smartLabel139:(typeof smartLabel139==='function'?smartLabel139():''),
+    smartState139:(typeof smartState139==='function'?smartState139():''),
     lockAll137:(typeof lockState137==='function'?!!lockState137().all:false),
     ev137:(typeof settings!=='undefined'&&settings?+settings.evComp||0:0),
     antiShake:!!(typeof settings!=='undefined'&&settings.antiShake),
@@ -10283,15 +10318,16 @@ function _listRows136(lists,theme){
   return h+'</table>';
 }
 function _card136(label,value,sub,theme){
-  return '<td width="25%" valign="top" style="padding:4px;">'
+  /* V139 手机邮箱窄屏：2x2 布局 + 数字单位 nowrap，避免 1482套 换行 */
+  return '<td width="50%" valign="top" style="padding:4px;">'
     +'<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"'
     +' style="border-collapse:collapse;background:'+theme.card
     +';border:1px solid '+theme.border+';border-radius:10px;">'
-    +'<tr><td style="padding:12px 10px;text-align:center;">'
-    +'<div style="font-size:12px;color:'+theme.sub+';">'+_esc136(label)+'</div>'
-    +'<div style="font-size:28px;font-weight:bold;line-height:1.25;color:'
-    +theme.num+';">'+_esc136(value)+'</div>'
-    +'<div style="font-size:12px;color:'+theme.sub+';">'+_esc136(sub)+'</div>'
+    +'<tr><td style="padding:12px 8px;text-align:center;">'
+    +'<div style="font-size:12px;color:'+theme.sub+';white-space:nowrap;">'+_esc136(label)+'</div>'
+    +'<div style="font-size:26px;font-weight:bold;line-height:1.25;color:'
+    +theme.num+';white-space:nowrap;word-break:keep-all;">'+_esc136(value)+'</div>'
+    +'<div style="font-size:12px;color:'+theme.sub+';white-space:nowrap;">'+_esc136(sub)+'</div>'
     +'</td></tr></table></td>';
 }
 function _section136(title,inner,theme){
@@ -10312,14 +10348,15 @@ function buildWeeklyHtml136(style,st){
        text:'#1c2b22',sub:'#6b7a70',num:'#15803d',bar:'#16a34a',track:'#e6eee8'};
 
   var cards='<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"'
-    +' style="border-collapse:collapse;"><tr>'
-    +_card136('本周完成套装',st.weekSet+' 套',
+    +' style="border-collapse:collapse;table-layout:fixed;"><tr>'
+    +_card136('本周完成套装',st.weekSet+'套',
         '上周 '+st.lastWeekSet+' 套（'+_signed136(st.weekSetDelta)+'）',theme)
-    +_card136('本周新增照片',st.weekPhotos+' 张',
+    +_card136('本周新增照片',st.weekPhotos+'张',
         '上周 '+st.lastWeekPhotos+' 张（'+_signed136(st.weekPhotosDelta)+'）',theme)
+    +'</tr><tr>'
     +_card136('完成率',st.rate+'%',
         '较上周 '+_pp136(st.rateDelta)+' 个百分点',theme)
-    +_card136('未完成',st.undone+' 套',
+    +_card136('未完成',st.undone+'套',
         '已完成 '+st.progressDone+'/'+st.progressTotal+' 套',theme)
     +'</tr></table>';
 
@@ -10631,6 +10668,8 @@ opts.force=true 时即使与上次相同也重新下发（开流后用）。
 function applyColorLock136(track, opts){
 opts=opts||{};
 var s=ensureColorSettings136();
+/* V139 override：智能锁定临时覆盖 wbMode/aeLock 等，不改用户手动设置存档 */
+if(s && opts.override){ s=Object.assign({}, s, opts.override); }
 if(!s) return Promise.resolve({ wb:'unsupported', ae:'unsupported', msg:'settings 未就绪',
 appliedTemp:null, appliedEv:null, exposureMode:null, effTemp:null, sent:[], cached:false});
 track = track || capTrack136();
@@ -10909,7 +10948,8 @@ function normalizeWhite136(blob, opts){
 opts=opts||{};
 var s=ensureColorSettings136();
 if(!blob) return Promise.resolve({ blob:blob||null, applied:false, reason:'no-blob'});
-if((!s ||!s.whiteNorm) &&!opts.force)
+var _effNorm139=(typeof effectiveWhiteNorm139==='function')?effectiveWhiteNorm139():!!(s&&s.whiteNorm);
+if(!_effNorm139 &&!opts.force)
 return Promise.resolve({ blob:blob, applied:false, reason:'off'});
 var quality=(s && s.quality>0 && s.quality<=1)? s.quality: 0.95;
 
@@ -10951,7 +10991,7 @@ if(!w ||!h) return { blob:blob, applied:false, reason:'empty-image'};
 var ctx=canvas.getContext('2d');
 var imgData=ctx.getImageData(0,0,w,h);
 var bg=edgeMedian136(imgData.data, w, h);
-var dec=whiteNormDecision136(bg.r, bg.g, bg.b);
+var dec=(typeof whiteNormDecision139==='function')?whiteNormDecision139(bg.r,bg.g,bg.b):whiteNormDecision136(bg.r, bg.g, bg.b); /* V139 归一到目标白亮度 */
 if(!dec.apply) return { blob:blob, applied:false, reason:dec.reason, bg:bg, gains:dec.gains};
 applyGains136(imgData.data, dec.gains);
 ctx.putImageData(imgData, 0, 0);
@@ -11364,5 +11404,299 @@ if(typeof document!=='undefined'){
 })();
 </script>
 
+
+<script>
+/* ================= V139 智能锁定 + 目标白归一化 =================
+场景：手机常从摄影棚拿出（棚外暗、棚内亮）。锁死曝光回棚过白难调，
+纯自动每张颜色不一致。智能模式：进棚自动测光+白平衡，预览背景
+亮度/色比稳定约 1 秒后自动锁定 AE/WB；亮度剧变持续自动解锁重测；
+拍后背景归一到目标白亮度兜底。手动强制锁定/解锁可覆盖智能。 */
+(function(){
+'use strict';
+var root=(typeof window!=='undefined')?window:globalThis;
+function $(id){ try{ return document.getElementById(id); }catch(_){ return null; } }
+function S(){ try{ return (typeof settings!=='undefined'&&settings)?settings:null; }catch(_){ return null; } }
+function track(){ try{ return (typeof capTrack!=='undefined'&&capTrack)?capTrack:null; }catch(_){ return null; } }
+function toast139(m){ try{ if(typeof toast==='function') toast(m); }catch(_){} }
+function clamp139(v,lo,hi){ v=+v; if(!isFinite(v)) return lo; return v<lo?lo:(v>hi?hi:v); }
+
+/* ---- 设置字段：模式默认智能，智能归一化默认开，目标白默认 242 ---- */
+function ensureSmart139(){
+  var s=S(); if(!s) return null;
+  if(['smart','manual','auto'].indexOf(s.colorMode139)<0) s.colorMode139='smart';
+  if(s.whiteNormSmart139==null) s.whiteNormSmart139=true;
+  s.whiteNormSmart139=!!s.whiteNormSmart139;
+  s.whiteNormTarget139=Math.round(clamp139(
+    (s.whiteNormTarget139==null?242:s.whiteNormTarget139),220,250));
+  return s;
+}
+root.ensureSmart139=ensureSmart139;
+function smartActive139(){ var s=ensureSmart139(); return !!s&&s.colorMode139==='smart'; }
+root.smartActive139=smartActive139;
+/* 归一化生效口径：智能模式看智能开关（默认开），其余看 V136 开关 */
+function effectiveWhiteNorm139(){
+  var s=ensureSmart139(); if(!s) return false;
+  return s.colorMode139==='smart' ? s.whiteNormSmart139!==false : !!s.whiteNorm;
+}
+root.effectiveWhiteNorm139=effectiveWhiteNorm139;
+
+/* ---- 目标白归一化：增益与决策（纯函数） ----
+背景中位色逐通道归一到目标亮度；增益钳制 0.75–1.30 防噪/防产品色偏；
+背景太暗/已削顶/太饱和跳过（削顶色比已失真，归一化救不回）。 */
+function whiteNormGains139(r,g,b,target){
+  r=+r; g=+g; b=+b;
+  target=clamp139((target==null?242:target),220,250);
+  if(!(r>0)||!(g>0)||!(b>0)) return {r:1,g:1,b:1};
+  var cl=function(x){ return clamp139(x,0.75,1.30); };
+  return {r:cl(target/r),g:cl(target/g),b:cl(target/b)};
+}
+root.whiteNormGains139=whiteNormGains139;
+function whiteNormDecision139(r,g,b,target){
+  var s=ensureSmart139();
+  if(target==null) target=s?s.whiteNormTarget139:242;
+  var gains=whiteNormGains139(r,g,b,target);
+  var mx=Math.max(r,g,b), mn=Math.min(r,g,b), mean=(r+g+b)/3;
+  if(!(mean>0)) return {apply:false,reason:'bg-invalid',gains:gains,target:target};
+  if(mean<60) return {apply:false,reason:'bg-dark',gains:gains,target:target};
+  if(mx>=252) return {apply:false,reason:'bg-clipped',gains:gains,target:target};
+  if(mn>0&&mx/mn>1.8) return {apply:false,reason:'bg-colored',gains:gains,target:target};
+  if(Math.abs(gains.r-1)<0.015&&Math.abs(gains.g-1)<0.015&&Math.abs(gains.b-1)<0.015)
+    return {apply:false,reason:'already-target',gains:gains,target:target};
+  return {apply:true,reason:'ok',gains:gains,target:target};
+}
+root.whiteNormDecision139=whiteNormDecision139;
+
+/* ---- 智能状态机 ---- */
+var st139={state:'off',samples:[],last:null,lockedSample:null,drastic:0,
+  timer:null,lastStopAt:0,lockResult:null,unsupportedNote:'',dark:false};
+function stateLabel139(){
+  switch(st139.state){
+    case 'metering': return st139.dark?'智能测光中（环境偏暗，进棚后自动锁定）':'智能测光中…稳定后自动锁定';
+    case 'remetering': return '光线变化，智能重测中…';
+    case 'locked': return '已智能锁定'+(st139.unsupportedNote?'（'+st139.unsupportedNote+'，靠归一化兜底）':'，连拍颜色亮度不变');
+    case 'paused': return '智能已手动解锁（自动调节中）';
+    default: return '智能待机';
+  }
+}
+function smartLabel139(){
+  if(!smartActive139()) return '';
+  return '智能：'+stateLabel139();
+}
+root.smartLabel139=smartLabel139;
+root.smartState139=function(){ return smartActive139()?st139.state:''; };
+
+function updateUi139(){
+  var bar=$('smartBar139'); if(!bar) return;
+  var on=smartActive139();
+  bar.style.display=on?'flex':'none';
+  if(!on) return;
+  var tx=$('smartStatus139'); if(tx) tx.textContent=stateLabel139();
+  var btn=$('smartBtn139');
+  if(btn) btn.textContent=st139.state==='locked'?'手动解锁'
+    :st139.state==='paused'?'恢复智能':'立即锁定';
+  bar.classList.toggle('warn139',st139.state==='remetering'||st139.dark);
+  /* 智能锁定后 EV 滑杆禁用，解锁/重测才可调（与手动锁定一致） */
+  var dis=st139.state==='locked';
+  ['brightSlider','evMinus137','evPlus137'].forEach(function(id){
+    var el=$(id); if(el&&dis) el.disabled=true;
+  });
+  try{ if(typeof pushSnapshot132==='function') pushSnapshot132(); }catch(_){}
+}
+root.updateSmartUi139=updateUi139;
+
+function applyOverride139(locked){
+  var s=ensureSmart139(); var t=track();
+  if(!s||!t||typeof applyColorLock136!=='function') return Promise.resolve(null);
+  var temp=s.wbTemp||5500;
+  if(locked){
+    /* 优先锁相机当前自动白平衡色温（进棚已适应），读不到用设置色温 */
+    try{
+      var gs=(typeof t.getSettings==='function')?t.getSettings():null;
+      if(gs&&isFinite(gs.colorTemperature)&&gs.colorTemperature>=3000&&gs.colorTemperature<=7500)
+        temp=Math.round(gs.colorTemperature);
+    }catch(_){}
+  }
+  var ov=locked
+    ? {wbMode:'lock',wbTemp:temp,wbCalibOffset:0,aeLock:true,evComp:s.evComp}
+    : {wbMode:'auto',aeLock:false};
+  return applyColorLock136(t,{force:true,override:ov}).then(function(r){
+    if(locked&&r){
+      st139.lockResult=r;
+      var notes=[];
+      if(r.wb==='unsupported') notes.push('白平衡不支持锁定');
+      if(r.ae==='unsupported') notes.push('曝光不支持锁定');
+      st139.unsupportedNote=notes.join('、');
+      if(notes.length) toast139('智能锁定：'+notes.join('，')+'，颜色靠拍后归一化兜底');
+    }
+    updateUi139();
+    return r;
+  }).catch(function(){ return null; });
+}
+function lockNow139(reason){
+  st139.state='locked'; st139.drastic=0;
+  st139.lockedSample=st139.last?Object.assign({},st139.last):null;
+  st139.samples=[];
+  updateUi139();
+  return applyOverride139(true).then(function(r){
+    if(reason==='manual') toast139('已手动锁定曝光/白平衡'+(st139.unsupportedNote?'（'+st139.unsupportedNote+'）':''));
+    return r;
+  });
+}
+function unlockTo139(nextState,reason){
+  st139.state=nextState; st139.drastic=0; st139.samples=[];
+  st139.lockedSample=null; st139.unsupportedNote='';
+  updateUi139();
+  return applyOverride139(false).then(function(r){
+    if(reason==='drastic') toast139('光线变化，智能重测中，稳定后自动锁定');
+    if(reason==='manual') toast139('智能已手动解锁，恢复自动调节；点「恢复智能」重新智能锁定');
+    return r;
+  });
+}
+/* 采样喂入（预览采样与测试 mock 共用）：sample={mean,bg,r,g,b,rb} */
+function feedSample139(sample,now){
+  if(!sample||st139.state==='off'||st139.state==='paused') return st139.state;
+  now=(now==null)?Date.now():now;
+  sample.ts=now;
+  st139.last=sample;
+  if(st139.state==='metering'||st139.state==='remetering'){
+    st139.dark=sample.bg<55;
+    st139.samples.push(sample);
+    st139.samples=st139.samples.filter(function(x){ return now-x.ts<=1400; });
+    updateUi139();
+    if(st139.dark) return st139.state; /* 棚外暗处不锁，等进棚 */
+    var win=st139.samples.filter(function(x){ return now-x.ts<=1200; });
+    if(win.length>=4&&(now-win[0].ts)>=900){
+      var bgs=win.map(function(x){return x.bg;});
+      var rbs=win.map(function(x){return x.rb;});
+      var bgRange=Math.max.apply(null,bgs)-Math.min.apply(null,bgs);
+      var rbRange=Math.max.apply(null,rbs)-Math.min.apply(null,rbs);
+      if(bgRange<=Math.max(6,sample.bg*0.04)&&rbRange<=0.045){
+        lockNow139('auto');
+      }
+    }
+    return st139.state;
+  }
+  if(st139.state==='locked'){
+    if(!st139.lockedSample){ st139.lockedSample=Object.assign({},sample); return st139.state; }
+    var ref=st139.lockedSample;
+    var drastic=Math.abs(sample.bg-ref.bg)>Math.max(24,ref.bg*0.16)
+      ||Math.abs(sample.rb-ref.rb)>0.12;
+    if(drastic){
+      st139.drastic++;
+      if(st139.drastic>=2){ /* 持续约 0.5 秒剧变才解锁，防手遮一下误触发 */
+        unlockTo139('remetering','drastic');
+        st139.samples=[sample];
+      }
+    }else st139.drastic=0;
+    return st139.state;
+  }
+  return st139.state;
+}
+root.feedSample139=feedSample139;
+
+/* 预览采样：96x72 缩略，背景取四边中位，整体均值辅助 */
+var _cv139=null;
+function samplePreview139(){
+  var v=$('captureVideo');
+  if(!v||!v.videoWidth||!v.videoHeight) return null;
+  try{
+    if(!_cv139){ _cv139=document.createElement('canvas'); _cv139.width=96; _cv139.height=72; }
+    var ctx=_cv139.getContext('2d');
+    ctx.drawImage(v,0,0,96,72);
+    var d=ctx.getImageData(0,0,96,72).data;
+    var hR=new Uint32Array(256),hG=new Uint32Array(256),hB=new Uint32Array(256);
+    var n=0,sum=0;
+    for(var y=0;y<72;y++)for(var x=0;x<96;x++){
+      var i=(y*96+x)*4;
+      sum+=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+      if(x<5||x>=91||y<4||y>=68){ hR[d[i]]++; hG[d[i+1]]++; hB[d[i+2]]++; n++; }
+    }
+    function med(h){ var need=(n+1)/2,c=0; for(var v2=0;v2<256;v2++){ c+=h[v2]; if(c>=need) return v2; } return 255; }
+    var r=med(hR),g=med(hG),b=med(hB);
+    return {mean:sum/(96*72),bg:(r+g+b)/3,r:r,g:g,b:b,rb:b>0?r/b:1};
+  }catch(_){ return null; }
+}
+function tick139(){
+  var ov=$('captureOverlay');
+  if(!smartActive139()||!ov||ov.classList.contains('hidden')||!track()){
+    smart139Stop(); return;
+  }
+  var sample=samplePreview139();
+  if(sample) feedSample139(sample,Date.now());
+  else updateUi139();
+}
+function startTimer139(){
+  if(st139.timer) return;
+  st139.timer=setInterval(tick139,250);
+}
+function smart139Start(){
+  ensureSmart139(); updateUi139();
+  if(!smartActive139()) return;
+  /* 连拍跳下一面短暂关开相机：60 秒内保留已锁定，不重新测光漂移 */
+  if(st139.state==='locked'&&Date.now()-st139.lastStopAt<60000){
+    applyOverride139(true); startTimer139(); updateUi139(); return;
+  }
+  st139.state='metering'; st139.samples=[]; st139.drastic=0;
+  st139.lockedSample=null; st139.unsupportedNote='';
+  applyOverride139(false); /* 先释放到自动测光 */
+  startTimer139(); updateUi139();
+}
+root.smart139Start=smart139Start;
+function smart139Stop(){
+  if(st139.timer){ clearInterval(st139.timer); st139.timer=null; }
+  st139.lastStopAt=Date.now();
+  if(st139.state==='metering'||st139.state==='remetering') st139.state='off';
+  updateUi139();
+}
+root.smart139Stop=smart139Stop;
+root.smart139Restart=function(){
+  if(!smartActive139()){ smart139Stop(); updateUi139(); return; }
+  st139.state='off'; st139.lockedSample=null; st139.lastStopAt=0;
+  var ov=$('captureOverlay');
+  if(ov&&!ov.classList.contains('hidden')&&track()) smart139Start();
+  else updateUi139();
+};
+root.toggleSmart139=function(){
+  if(!smartActive139()) return;
+  if(st139.state==='locked') unlockTo139('paused','manual');
+  else if(st139.state==='paused'){
+    st139.state='metering'; st139.samples=[]; startTimer139(); updateUi139();
+    toast139('智能已恢复，测光稳定后自动锁定');
+  }
+  else lockNow139('manual');
+};
+
+/* 手动锁定类操作覆盖智能：先暂停智能，再走原手动逻辑 */
+['toggleEvLock137','toggleWbLock137','toggleAllLock137','presetBright137'].forEach(function(name){
+  var orig=root[name];
+  if(typeof orig!=='function') return;
+  root[name]=function(){
+    if(smartActive139()&&st139.state!=='paused'&&st139.state!=='off'){
+      st139.state='paused'; st139.samples=[];
+      applyOverride139(false);
+      toast139('手动操作已覆盖智能锁定（智能暂停，拍摄页点「恢复智能」恢复）');
+      updateUi139();
+    }
+    return orig.apply(this,arguments);
+  };
+});
+/* 关相机停采样（保留锁定供连拍下一面恢复） */
+var _close139=root.closeCapture;
+if(typeof _close139==='function'){
+  root.closeCapture=function(){ smart139Stop(); return _close139.apply(this,arguments); };
+}
+root.__smart139={state:function(){return st139.state;},
+  feed:feedSample139,label:smartLabel139,
+  gains:whiteNormGains139,decision:whiteNormDecision139,
+  _st:st139,
+  _reset:function(){ st139.state='off'; st139.samples=[]; st139.last=null;
+    st139.lockedSample=null; st139.drastic=0; st139.unsupportedNote=''; st139.dark=false; }};
+if(typeof document!=='undefined'){
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',function(){ ensureSmart139(); updateUi139(); });
+  else { ensureSmart139(); updateUi139(); }
+}
+})();
+</script>
 </body>
 </html>
