@@ -2,10 +2,10 @@
   "versionCode": 33,
   "versionName": "3.12-pro",
   "minVersionCode": 33,
-  "webBuild": "20261218-137",
+  "webBuild": "20261218-138",
   "minNativeVersionCode": 33,
-  "webTag": "v137",
-  "releaseTag": "v137",
+  "webTag": "v138",
+  "releaseTag": "v138",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v137/shootflow-pro-v137.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v137/shootflow-pro-v137.apk",
   "apkUrls": [
@@ -20,13 +20,13 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v137.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v137/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v137/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v137/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v137/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v137/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v137/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v138/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v138/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v138/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v138/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v138/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v138/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V137 曝光与全锁定：EV 范围扩到设备上限（目标 ±3，设备不足明说实际范围），拍摄页可直接拉 EV 调亮度、抠图亮度预设 EV+1.0 一键锁定；全锁定面板一键锁镜头/广角、防抖、白平衡、曝光，锁定后不再变化，副屏同步状态。含副屏预览、周报改版、颜色统一与金山分享试行。这版动原生要装一次，数据保留。"
+  "notes": "V138 拍摄页布局：控件全部移到上下黑色区域，白色拍摄区只留辅助线；「正在拍」加中文套装名/清单名显示在下方黑区；全部锁定开关移到防抖按钮边上，锁定后徽标面板自动消失不干扰拍摄，点「已锁定」解锁。纯界面更新，打开自动刷新不用安装，数据保留。"
 }
