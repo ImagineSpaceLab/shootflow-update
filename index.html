@@ -1479,21 +1479,30 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
     </div>
     <div class="panel" id="kdocsPanel135">
       <h3>③ 打包到下载文件夹 → 传金山文档</h3>
-      <div class="hint" style="line-height:1.7;">按拍摄日期勾选，打包成 ZIP 存到手机<b>下载/产品拍Studio</b> 文件夹；再打开金山文档，进你们的共享文件夹点「添加文件」，选这个压缩包上传。<b>仅 WiFi 建议</b>：没连 WiFi 会先提醒。打包后这里记「已分享待确认」，你在金山里传好后回来点「已存入金山」确认；App 本身不知道金山那边传没传成功。</div>
+      <div class="hint" style="line-height:1.7;">按拍摄日期勾选，打包成 ZIP 存到手机<b>下载/产品拍Studio</b> 文件夹；文件大时<b>自动分包</b>（按套装分组、不拆散同一套装），默认每包不超过 1.8GB（金山单文件上限 2GB 的 90%）；大包上传慢，建议连 WiFi 传。再打开金山文档，进共享文件夹点「添加文件」，逐个选压缩包上传，全部传完回来点「已存入金山」。<b>仅 WiFi 建议</b>：没连 WiFi 会先提醒。打包后这里记「已分享待确认」，你在金山里传好后回来点「已存入金山」确认；App 本身不知道金山那边传没传成功。</div>
       <div class="row" style="margin-top:10px;">
         <button class="btn sm" type="button" onclick="kdocsToggleAll135('all')">全选</button>
         <button class="btn sm" type="button" onclick="kdocsToggleAll135('unshared')">只选未分享</button>
         <button class="btn sm" type="button" onclick="kdocsToggleAll135('none')">全不选</button>
+      </div>
+      <div class="row" style="margin-top:10px;align-items:center;gap:8px;">
+        <span class="hint">每包上限</span>
+        <select id="kdocsPackMB141" onchange="kdocsPackMBChange141()" style="padding:6px 8px;border-radius:8px;">
+          <option value="500">500MB（包多、单包传得快）</option>
+          <option value="1000">1GB</option>
+          <option value="1843" selected>1.8GB（金山上限2GB的90%，推荐）</option>
+        </select>
       </div>
       <div id="kdocsList135" style="margin-top:10px;"></div>
       <div class="hint" id="kdocsSummary135" style="margin-top:8px;"></div>
       <div class="hint" id="kdocsProg135" style="margin-top:6px;font-weight:600;min-height:18px;"></div>
       <button class="btn primary block" type="button" id="kdocsShareBtn135" onclick="kdocsShare135()">☁️ 打包到下载文件夹</button>
       <div id="kdocsResult140" class="hidden" style="margin-top:10px;padding:12px;border:1px solid var(--t-line,#e5e5e5);border-radius:12px;line-height:1.7;">
-        <div>✅ 压缩包已打包好：</div>
+        <div id="kdocsResultTitle141">✅ 压缩包已打包好：</div>
         <div style="font-weight:700;word-break:break-all;" id="kdocsResultName140"></div>
         <div class="hint">位置：<span id="kdocsResultPath140" style="word-break:break-all;"></span></div>
-        <div class="hint">下一步：打开金山文档 → 进共享文件夹 → 添加文件 → 在「下载/产品拍Studio」里选这个压缩包。传好后回来点列表里的「已存入金山」。</div>
+        <div id="kdocsResultList141"></div>
+        <div class="hint">下一步：打开金山文档 → 进共享文件夹 → 添加文件 → 在「下载/产品拍Studio」里逐个选上面的压缩包上传。全部传完回来点列表里的「已存入金山」。</div>
         <button class="btn primary block" type="button" style="margin-top:8px;" onclick="kdocsOpenApp140()">打开金山文档</button>
         <button class="btn block" type="button" style="margin-top:8px;" onclick="kdocsShareZip140()">分享压缩包…</button>
       </div>
@@ -2054,7 +2063,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261221-140'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261221-141'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -5725,7 +5734,7 @@ function renderWeekBar(){
 setTimeout(function(){ if(window.renderWeekBar)renderWeekBar(); },900);
 </script>
 <script>/* ===== V108：OCR 攻坚 / 每日清单 / 分享战报 / 应用内 APK 更新 ===== */
-var APP_VERSION_CODE=34, APP_VERSION_NAME='3.13-pro';
+var APP_VERSION_CODE=35, APP_VERSION_NAME='3.14-pro';
 var VERSION_JSON_URL='https://raw.githubusercontent.com/Janzhang0621/shootflow-update/main/version.json';
 
 /* ---------- 日期工具 ---------- */
@@ -9866,7 +9875,7 @@ function buildGroups(){
     if(!rel) return;
     var ts=tsOf(p), key=ts?dayKey(ts):'unknown';
     var g=map[key]||(map[key]={date:key,entries:[],sets:{},bytes:0});
-    g.entries.push({pid:pid,rel:rel,size:p.blob.size||0,ts:ts,blob:p.blob});
+    g.entries.push({pid:pid,rel:rel,size:p.blob.size||0,ts:ts,blob:p.blob,setId:setId});
     g.sets[setId]=1;
     g.bytes+=p.blob.size||0;
   }
@@ -9920,15 +9929,69 @@ function selectedGroups(){
   boxes.forEach(function(b){ dates[b.value]=1; });
   return groupsCache.filter(function(g){ return dates[g.date]; });
 }
+var PACK_MB_KEY141='sp_kdocsPackMB141b';
+function packLimit141(){
+  var mb=1843;
+  try{ mb=+localStorage.getItem(PACK_MB_KEY141)||1843; }catch(_){}
+  if([500,1000,1843].indexOf(mb)<0) mb=1843;
+  return mb*1024*1024;
+}
+window.kdocsPackMBChange141=function(){
+  var el=document.getElementById('kdocsPackMB141');
+  if(el){ try{ localStorage.setItem(PACK_MB_KEY141,el.value); }catch(_){} }
+  updateSummary();
+};
+/* V141 分包：以「日期+套装」为单位贪心装包，不拆散同一套装；
+   单个套装本身超上限时单独成包并标 oversized。 */
+function splitPacks141(sel,limit){
+  var units=[], umap={};
+  sel.forEach(function(g){
+    g.entries.forEach(function(e){
+      var k=g.date+'|'+(e.setId||e.pid);
+      var u=umap[k];
+      if(!u){ u=umap[k]={date:g.date,setId:e.setId||'',items:[],bytes:0}; units.push(u); }
+      u.items.push({g:g,e:e}); u.bytes+=e.size||0;
+    });
+  });
+  var packs=[], cur=null;
+  units.forEach(function(u){
+    if(u.bytes>limit){
+      if(cur){ packs.push(cur); cur=null; }
+      packs.push({items:u.items,bytes:u.bytes,oversized:true});
+      return;
+    }
+    if(!cur) cur={items:[],bytes:0,oversized:false};
+    if(cur.bytes+u.bytes>limit && cur.items.length){ packs.push(cur); cur={items:[],bytes:0,oversized:false}; }
+    cur.items=cur.items.concat(u.items); cur.bytes+=u.bytes;
+  });
+  if(cur&&cur.items.length) packs.push(cur);
+  return packs;
+}
+function packName141(dates,i,n){
+  var base='产品拍Studio-'
+    +(dates.length===1?dates[0]:dates[dates.length-1]+'_至_'+dates[0]);
+  return n>1 ? base+'-第'+i+'包共'+n+'包.zip' : base+'.zip';
+}
 function updateSummary(){
   var sel=selectedGroups();
   var n=sel.reduce(function(a,g){return a+g.entries.length;},0);
   var bytes=sel.reduce(function(a,g){return a+g.bytes;},0);
   var el=document.getElementById('kdocsSummary135');
-  if(el) el.textContent=sel.length
-    ? ('已勾选 '+sel.length+' 天 · '+n+' 张照片 · 约 '+fmtSize(bytes)
-       +(bytes>BIG_BYTES?'（超过 200MB，建议分天分享）':''))
-    : '未勾选任何日期';
+  var mbEl=document.getElementById('kdocsPackMB141');
+  if(mbEl) mbEl.value=String(Math.round(packLimit141()/1024/1024));
+  if(el){
+    if(!sel.length){ el.textContent='未勾选任何日期'; }
+    else{
+      var packs=splitPacks141(sel,packLimit141());
+      var over=packs.filter(function(x){return x.oversized;}).length;
+      el.textContent='已勾选 '+sel.length+' 天 · '+n+' 张照片 · 约 '+fmtSize(bytes)
+        +' · 预计分 '+packs.length+' 包（每包≤'
+        +(packLimit141()>=1024*1024*1024
+          ? (packLimit141()/1024/1024/1024).toFixed(1)+'GB'
+          : Math.round(packLimit141()/1024/1024)+'MB')+'）'
+        +(over?'，其中 '+over+' 包是单个套装本身超上限、单独成包':'');
+    }
+  }
 }
 window.renderKdocs135=function(){
   var box=document.getElementById('kdocsList135');
@@ -9952,13 +10015,16 @@ window.renderKdocs135=function(){
       +' <button class="btn sm" type="button" onclick="kdocsUndo135(\''+g.date+'\')">撤销标记</button>';
     else if(st==='done') act=' <button class="btn sm" type="button" onclick="kdocsUndo135(\''+g.date+'\')">撤销标记</button>';
     if(st==='pending'&&led[g.date]&&led[g.date].path&&!lastZip140)
-      showResult140(led[g.date].zip||'',led[g.date].path,'产品拍照片 '+g.date);
-    return '<label style="display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--t-line,#e5e5e5);">'
+      showResult141(led[g.date].packs&&led[g.date].packs.length
+        ? led[g.date].packs
+        : [{name:led[g.date].zip||'',path:led[g.date].path,size:0}],
+        '产品拍照片 '+g.date);
+    return '<div style="display:flex;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--t-line,#e5e5e5);font-size:13px;">'
       +'<input type="checkbox" class="kdocsChk135" value="'+g.date+'"'
-      +(g.date===defDate?' checked':'')+' onchange="kdocsSummary135()" style="width:22px;height:22px;">'
-      +'<span style="flex:1;"><b>'+escHtml(dateLabel(g.date))+'</b>'
-      +'<br><small>'+g.setCount+' 个套装 · '+g.entries.length+' 张 · '+fmtSize(g.bytes)+'</small></span>'
-      +'<span><small>'+STATUS_TXT[st]+'</small>'+act+'</span></label>';
+      +(g.date===defDate?' checked':'')+' onchange="kdocsSummary135()" style="width:20px;height:20px;flex:none;">'
+      +'<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'
+      +'<b>'+escHtml(dateLabel(g.date))+'</b> · '+g.setCount+'套装 · '+g.entries.length+'张 · '+fmtSize(g.bytes)+'</span>'
+      +'<span style="flex:none;white-space:nowrap;font-size:12px;"><small>'+STATUS_TXT[st]+'</small>'+act+'</span></div>';
   }).join('');
   updateSummary();
 };
@@ -9979,7 +10045,9 @@ window.kdocsConfirm135=function(date){
   var g=groupsCache.find(function(x){return x.date===date;});
   if(!g) return;
   var led=ledger();
-  led[date]={hash:g.hash,status:'done',at:Date.now()};
+  var old=led[date]||{};
+  led[date]={hash:g.hash,status:'done',at:Date.now(),
+    zip:old.zip,path:old.path,packs:old.packs};
   saveLedger(led);
   renderKdocs135();
   toast('已标记 '+dateLabel(date)+' 为已上传');
@@ -9991,16 +10059,41 @@ window.kdocsUndo135=function(date){
   renderKdocs135();
 };
 window.kdocsCancel135=function(){ cancelFlag=true; };
-function showResult140(name,path,title){
-  lastZip140={name:name,path:path,title:title||name};
+var lastPacks141=[];
+function showResult141(packs,title){
+  lastPacks141=packs||[];
+  lastZip140=lastPacks141.length
+    ? {name:lastPacks141[0].name,path:lastPacks141[0].path,title:title||lastPacks141[0].name}
+    : null;
   var box=document.getElementById('kdocsResult140');
   if(!box) return;
+  var t=document.getElementById('kdocsResultTitle141');
+  if(t) t.textContent='✅ 已打包 '+lastPacks141.length+' 个压缩包：';
   var n=document.getElementById('kdocsResultName140');
   var p=document.getElementById('kdocsResultPath140');
-  if(n) n.textContent=name;
-  if(p) p.textContent=path;
+  if(n) n.textContent=lastPacks141.map(function(x){return x.name;}).join('、');
+  if(p) p.textContent='下载/产品拍Studio/';
+  var list=document.getElementById('kdocsResultList141');
+  if(list) list.innerHTML=lastPacks141.map(function(x,i){
+    return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--t-line,#eee);">'
+      +'<span style="flex:1;word-break:break-all;"><b>'+escHtml(x.name)+'</b>'
+      +(x.size?' <small>'+fmtSize(x.size)+'</small>':'')
+      +(x.oversized?' <small style="color:#c0392b;">单个套装超上限</small>':'')
+      +'<br><small>'+escHtml(x.path||'')+'</small></span>'
+      +'<button class="btn sm" type="button" onclick="kdocsSharePack141('+i+')">分享</button></div>';
+  }).join('');
   box.classList.remove('hidden');
 }
+window.kdocsSharePack141=function(i){
+  var x=lastPacks141[i];
+  if(!x){ toast('先打包，压缩包在下载/产品拍Studio'); return; }
+  if(!(window.Android&&typeof window.Android.shareZipFile==='function')){
+    toast('分享功能仅安卓 App 可用'); return;
+  }
+  var r=window.Android.shareZipFile(x.name,x.name,'');
+  if(String(r).indexOf('ok')!==0)
+    toast('分享打开失败：'+String(r).replace(/^fail:/,''));
+};
 window.kdocsOpenApp140=function(){
   if(!(window.Android&&typeof window.Android.openApp140==='function')){
     toast('请先把 App 更新到 V140（装一次）'); return;
@@ -10040,35 +10133,31 @@ window.kdocsShare135=async function(){
   if(!sel.length){ toast('先勾选要分享的日期'); return; }
   if(!(window.Android&&typeof window.Android.shareZipStart140==='function')
       ||window.__spStubStore){
-    toast('打包到下载文件夹需 V140 原生版，请先检查更新装一次'); return;
+    toast('打包到下载文件夹需 V140 以上原生版，请先检查更新装一次'); return;
   }
   var totalBytes=sel.reduce(function(a,g){return a+g.bytes;},0);
   var totalN=sel.reduce(function(a,g){return a+g.entries.length;},0);
-  if(totalBytes>BIG_BYTES
-      &&!confirm('这次打包约 '+fmtSize(totalBytes)+'，超过 200MB，'
-        +'金山那边可能传不下或很慢。建议分天打包。仍要继续吗？')) return;
   if(!wifiOk()
       &&!confirm('当前没连 WiFi（'+netType()+'），之后在金山里上传会走流量，'
         +'约 '+fmtSize(totalBytes)+'。继续打包吗？')) return;
   var dates=sel.map(function(g){return g.date;});
-  var zipName='产品拍Studio-'
-    +(dates.length===1?dates[0]:dates[dates.length-1]+'_至_'+dates[0])
-    +'.zip';
+  var packs=splitPacks141(sel,packLimit141());
   packing=true; cancelFlag=false;
   var btn=document.getElementById('kdocsShareBtn135');
   var cancelBtn=document.getElementById('kdocsCancel135');
   if(btn) btn.disabled=true;
   if(cancelBtn) cancelBtn.classList.remove('hidden');
-  var doneBytes=0;
+  var doneBytes=0, donePacks=[];
   try{
-    var startR=window.Android.shareZipStart140(zipName);
-    if(String(startR).indexOf('ok:')!==0)
-      throw new Error(String(startR).replace(/^fail:/,''));
-    for(var gi=0;gi<sel.length;gi++){
-      var g=sel[gi];
-      for(var ei=0;ei<g.entries.length;ei++){
+    for(var pi=0;pi<packs.length;pi++){
+      var pack=packs[pi];
+      var zipName=packName141(dates,pi+1,packs.length);
+      var startR=window.Android.shareZipStart140(zipName);
+      if(String(startR).indexOf('ok:')!==0)
+        throw new Error(String(startR).replace(/^fail:/,''));
+      for(var ii=0;ii<pack.items.length;ii++){
         if(cancelFlag) throw new Error('__cancel__');
-        var e=g.entries[ei];
+        var it=pack.items[ii], g=it.g, e=it.e;
         var rel=(g.date==='unknown'?'日期未知':g.date)+'/'+e.rel;
         if(!window.Android.shareZipEntryStart(rel))
           throw new Error('打包失败：'+rel);
@@ -10080,35 +10169,43 @@ window.kdocsShare135=async function(){
           if(!window.Android.shareZipAppend(base64FromArrayBuffer(buf)))
             throw new Error('写入失败：'+rel);
           doneBytes+=buf.byteLength;
-          prog('打包中 '+Math.min(100,Math.round(doneBytes/totalBytes*100))
+          prog('打包中 第 '+(pi+1)+' 包 / 共 '+packs.length+' 包 · 总体 '
+            +Math.min(100,Math.round(doneBytes/totalBytes*100))
             +'%（'+fmtSize(doneBytes)+' / '+fmtSize(totalBytes)+'）');
           if((off/CH)%4===3) await new Promise(function(r){setTimeout(r,0);});
         }
         if(!window.Android.shareZipEntryFinish())
           throw new Error('打包失败：'+rel);
       }
+      var finR=window.Android.shareZipFinish140();
+      if(String(finR).indexOf('ok:')!==0)
+        throw new Error(String(finR).replace(/^fail:/,''));
+      var parts=String(finR).substring(3).split('|');
+      donePacks.push({name:parts[2]||zipName,
+        path:parts[1]||('下载/产品拍Studio/'+zipName),
+        size:+parts[0]||pack.bytes, oversized:!!pack.oversized});
     }
-    var finR=window.Android.shareZipFinish140();
-    if(String(finR).indexOf('ok:')!==0)
-      throw new Error(String(finR).replace(/^fail:/,''));
-    var parts=String(finR).substring(3).split('|');
-    var size=+parts[0], dispPath=parts[1]||('下载/产品拍Studio/'+zipName);
-    var realName=parts[2]||zipName;
     var title='产品拍照片 '+dates.join('、')+'（'+totalN+' 张）';
     var led=ledger();
     sel.forEach(function(g){
       led[g.date]={hash:g.hash,status:'pending',at:Date.now(),
-        zip:realName,path:dispPath};
+        zip:donePacks[0].name,path:donePacks[0].path,packs:donePacks};
     });
     saveLedger(led);
-    showResult140(realName,dispPath,title);
-    prog('打包完成 '+fmtSize(size)+'，已存到 '+dispPath
-      +'。打开金山文档进共享文件夹添加这个文件，传好后回来点「已存入金山」。');
-    toast('已打包到下载/产品拍Studio，传好后回来确认');
+    showResult141(donePacks,title);
+    prog('打包完成，共 '+donePacks.length+' 包，已存到下载/产品拍Studio/。'
+      +'打开金山文档进共享文件夹逐个添加这些文件，全部传完回来点「已存入金山」。');
+    toast('已打包 '+donePacks.length+' 包到下载/产品拍Studio，全部传完回来确认');
   }catch(err){
     try{ window.Android.shareZipCancel(); }catch(_){}
-    if(err&&err.message==='__cancel__'){ prog('已取消打包，半成品已清理。'); }
-    else prog('打包失败：'+((err&&err.message)||err));
+    if(err&&err.message==='__cancel__'){
+      prog('已取消打包：未完成的那包已清理'
+        +(donePacks.length?('，已完成的 '+donePacks.length+' 包保留在下载/产品拍Studio/（未打包完、不标记，重新打包会覆盖同名包）'):'')
+        +'。');
+      if(donePacks.length) showResult141(donePacks,'产品拍照片（未打包完）');
+    }
+    else prog('打包失败：'+((err&&err.message)||err)
+      +(donePacks.length?('（已完成的 '+donePacks.length+' 包保留在下载/产品拍Studio/）'):''));
   }finally{
     packing=false;
     if(btn) btn.disabled=false;
@@ -10124,7 +10221,7 @@ if(typeof _renderExport==='function'){
     try{ renderKdocs135(); }catch(_){}
   };
 }
-window.__kdocs135={buildGroups:buildGroups,statusOf:statusOf,hashOf:hashOf,
+window.__kdocs135={buildGroups:buildGroups,statusOf:statusOf,hashOf:hashOf,splitPacks141:splitPacks141,packName141:packName141,packLimit141:packLimit141,
   ledger:ledger,wifiOk:wifiOk,netType:netType,BIG_BYTES:BIG_BYTES,
   groups:function(){return groupsCache;}};
 })();
