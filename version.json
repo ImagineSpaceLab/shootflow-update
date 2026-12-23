@@ -2,10 +2,10 @@
   "versionCode": 36,
   "versionName": "3.15-pro",
   "minVersionCode": 36,
-  "webBuild": "20261223-153",
+  "webBuild": "20261223-154",
   "minNativeVersionCode": 36,
-  "webTag": "v153",
-  "releaseTag": "v153",
+  "webTag": "v154",
+  "releaseTag": "v154",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v142/shootflow-pro-v142.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v142/shootflow-pro-v142.apk",
   "apkUrls": [
@@ -20,14 +20,14 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v142.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v153/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v153/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v153/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v153/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v153/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v153/index.html",
-    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v153/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v154/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v154/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v154/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v154/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v154/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v154/index.html",
+    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v154/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V153 纯界面版：双份归档——每张照片同时存总清单文件夹（套装拍Pro归档/总清单名/套装号，包含今天拍的）和拍摄日期文件夹（套装拍Pro归档/日期/套装号，今天的单独一份用于上传），与选总清单/今日清单无关；启动/一键同步自动对账两处、缺哪份补哪份（旧文件不删、逐个校验落盘、重复同步不重复复制），状态显示总清单任务数与今天日期文件夹任务数；删照片两份同步删。打开自动刷新，不用安装（需已装V142原生版）。"
+  "notes": "V154 纯界面版：今日清单改视图不建新清单——拍表/Excel 导入每日任务后只从总清单匹配，给套装打今日任务日期标记，不再单独生成今日清单，配置清单不再越积越多；任务页今日任务视图与筛选（只看今日任务）与状态/拍摄日期筛选组合，首页今日进度按标记算，拍摄与完成状态直接记在总清单套装上，汇总在总清单；未匹配的在确认页可改号、忽略或确认后新增到总清单；已有历史今日清单保留不删（可手动删），其任务自动迁移为日期标记；双份归档不变。打开自动刷新，不用安装（需已装V142原生版）。"
 }
