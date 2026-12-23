@@ -1728,11 +1728,7 @@ try{var _t=localStorage.getItem('sp_theme');if(_t)document.documentElement.datas
       <div class="hint" id="lockStateHint137" style="margin:0 0 12px;">全锁定开关在拍摄页防抖按钮边上：镜头/广角、防抖、白平衡、曝光一起锁，锁定后徽标隐藏不挡拍摄区。</div>
       <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
         <input type="checkbox" id="whiteNorm136" style="width:18px;height:18px;accent-color:#0a8f3c;">
-        拍后背景白点归一化（手动/自动模式用，默认关；与照片增强二选一）
-      </label></div>
-      <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="whiteNormSmart139" checked style="width:18px;height:18px;accent-color:#0a8f3c;">
-        智能模式拍后归一化（默认开：背景统一到目标白亮度，方便抠图；开时照片增强自动关，二选一）
+        拍后背景白点归一化（所有模式默认开：粉/绿/灰底统一到目标白；关掉则底色随相机漂移；与照片增强二选一）
       </label></div>
       <div class="field"><label>归一化目标白亮度 <span id="whiteNormTargetVal139">242</span>（220–250，越高背景越亮白，太高易溢出）</label>
         <input type="range" id="whiteNormTarget139" min="220" max="250" step="1" value="242"
@@ -2063,7 +2059,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261223-148'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261223-149'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -2259,7 +2255,7 @@ async function loadSettings(){ const s=await getMeta('settings'); if(s&&s.v) set
   try{
     if(!localStorage.getItem('sp_origMigrated91')){ settings.autoFit=false; settings.enhance=false; await setMeta('settings',settings); localStorage.setItem('sp_origMigrated91','1'); }
   }catch(_){}
-  $('photoSize').value=String(settings.maxSize); $('photoQuality').value=String(settings.quality); if($('antiShake')) $('antiShake').checked = (settings.antiShake!==false); if($('enhance')) $('enhance').checked = (!!settings.enhance); if($('autoFit')) $('autoFit').checked = (!!settings.autoFit); if($('fitRatio')) $('fitRatio').value=String(Math.round((Number(settings.fitRatio)||0.75)*100)); if($('capGuideChk')) $('capGuideChk').checked = (settings.capGuide!==false); try{ if(typeof ensureColorSettings136==='function') ensureColorSettings136(); if($('wbMode136')) $('wbMode136').value=settings.wbMode||'auto'; if($('wbTemp136')){ $('wbTemp136').value=settings.wbTemp||5500; $('wbTempVal136').textContent=settings.wbTemp||5500; } if($('aeLock136')) $('aeLock136').checked=!!settings.aeLock; if($('evComp136')){ var _ev=(settings.evComp==null?1:+settings.evComp); $('evComp136').value=_ev; $('evCompVal136').textContent=(_ev>0?'+':'')+_ev.toFixed(1); } if($('whiteNorm136')) $('whiteNorm136').checked=!!settings.whiteNorm; try{ if(typeof ensureSmart139==='function') ensureSmart139(); }catch(_){} if($('colorMode139')) $('colorMode139').value=settings.colorMode139||'smart'; if($('whiteNormSmart139')) $('whiteNormSmart139').checked=settings.whiteNormSmart139!==false; if($('whiteNormTarget139')){ $('whiteNormTarget139').value=settings.whiteNormTarget139||242; $('whiteNormTargetVal139').textContent=settings.whiteNormTarget139||242; } if($('antiShakeLock137')) $('antiShakeLock137').checked=!!settings.antiShakeLock137; if($('wideLock137')) $('wideLock137').checked=!!settings.wideLock137; try{ if(typeof syncEvUi137==='function') syncEvUi137(); }catch(_){} if($('wbCalibHint136')) $('wbCalibHint136').textContent=settings.wbCalibOffset?(' 当前校准偏移 '+settings.wbCalibOffset+'K。'):''; }catch(_){} if($('aboutVer')) $('aboutVer').value = verShort()+'（构建 '+BUILD+'）'; try{ refreshBoardPanel(); }catch(_){} try{ updLoadInfo(); }catch(_){}
+  $('photoSize').value=String(settings.maxSize); $('photoQuality').value=String(settings.quality); if($('antiShake')) $('antiShake').checked = (settings.antiShake!==false); if($('enhance')) $('enhance').checked = (!!settings.enhance); if($('autoFit')) $('autoFit').checked = (!!settings.autoFit); if($('fitRatio')) $('fitRatio').value=String(Math.round((Number(settings.fitRatio)||0.75)*100)); if($('capGuideChk')) $('capGuideChk').checked = (settings.capGuide!==false); try{ if(typeof ensureColorSettings136==='function') ensureColorSettings136(); if($('wbMode136')) $('wbMode136').value=settings.wbMode||'auto'; if($('wbTemp136')){ $('wbTemp136').value=settings.wbTemp||5500; $('wbTempVal136').textContent=settings.wbTemp||5500; } if($('aeLock136')) $('aeLock136').checked=!!settings.aeLock; if($('evComp136')){ var _ev=(settings.evComp==null?1:+settings.evComp); $('evComp136').value=_ev; $('evCompVal136').textContent=(_ev>0?'+':'')+_ev.toFixed(1); } if($('whiteNorm136')) $('whiteNorm136').checked=settings.whiteNorm149!==false; /* V149 默认开 */ try{ if(typeof ensureSmart139==='function') ensureSmart139(); }catch(_){} if($('colorMode139')) $('colorMode139').value=settings.colorMode139||'smart'; if($('whiteNormSmart139')) $('whiteNormSmart139').checked=settings.whiteNormSmart139!==false; if($('whiteNormTarget139')){ $('whiteNormTarget139').value=settings.whiteNormTarget139||242; $('whiteNormTargetVal139').textContent=settings.whiteNormTarget139||242; } if($('antiShakeLock137')) $('antiShakeLock137').checked=!!settings.antiShakeLock137; if($('wideLock137')) $('wideLock137').checked=!!settings.wideLock137; try{ if(typeof syncEvUi137==='function') syncEvUi137(); }catch(_){} if($('wbCalibHint136')) $('wbCalibHint136').textContent=settings.wbCalibOffset?(' 当前校准偏移 '+settings.wbCalibOffset+'K。'):''; }catch(_){} if($('aboutVer')) $('aboutVer').value = verShort()+'（构建 '+BUILD+'）'; try{ refreshBoardPanel(); }catch(_){} try{ updLoadInfo(); }catch(_){}
 }
 async function saveSettings(){
   const ms=parseInt($('photoSize').value,10); settings.maxSize=isNaN(ms)?3840:ms; // 0=原始尺寸（不缩放），合法保留，不再误转 1280 导致选项变空格
@@ -2274,9 +2270,9 @@ async function saveSettings(){
   if($('aeLock136')) settings.aeLock=$('aeLock136').checked;
   if($('evComp136')){ var _ev2=parseFloat($('evComp136').value); settings.evComp=isNaN(_ev2)?1:_ev2;
     try{ if(typeof clampEv137==='function') settings.evComp=clampEv137(settings.evComp); }catch(_){} }
-  if($('whiteNorm136')) settings.whiteNorm=$('whiteNorm136').checked;
+  if($('whiteNorm136')){ settings.whiteNorm149=$('whiteNorm136').checked; settings.whiteNorm=settings.whiteNorm149; } /* V149 */
   if($('colorMode139')) settings.colorMode139=['smart','manual','auto'].indexOf($('colorMode139').value)>=0?$('colorMode139').value:'smart';
-  if($('whiteNormSmart139')) settings.whiteNormSmart139=$('whiteNormSmart139').checked;
+  settings.whiteNormSmart139=settings.whiteNorm149!==false; /* V149 旧字段同步 */
   if($('whiteNormTarget139')) settings.whiteNormTarget139=Math.max(220,Math.min(250,parseInt($('whiteNormTarget139').value,10)||242));
   if($('antiShakeLock137')) settings.antiShakeLock137=$('antiShakeLock137').checked;
   if($('wideLock137')) settings.wideLock137=$('wideLock137').checked;
@@ -11122,6 +11118,56 @@ opts.force=true 可绕过 whiteNorm 开关（预览试算用）。
 本函数已用「增益钳制 + 中性即跳过 + 默认关」把风险压低；
 若要给 Jan 反悔机会，只在内存里留最近一张原图供「撤销」，
 或加默认关的 whiteNormKeepOrig 开关并在同步成功后删除 origBlob。 */
+
+/* V149 背景采样: 边缘7%带内只取亮像素(lum>=100 且通道差<=95, 剔除深色/饱和产品
+   与阴影), 逐通道 p65 分位(避开角落暗角与阴影拉低中位数); 亮像素太少回退四边中位。
+   大小产品都适用: 小产品背景占满边缘, 大产品四角仍是背景。 */
+function bgSample149(data, w, h){
+var band=Math.max(3, Math.round(Math.min(w,h)*0.07));
+var approx=2*band*w + 2*band*h;
+var stride=Math.max(1, Math.ceil(Math.sqrt(approx/250000)));
+var hR=new Uint32Array(256), hG=new Uint32Array(256), hB=new Uint32Array(256);
+var n=0, kept=0;
+for(var y=0;y<h;y+=stride){
+var yEdge=(y<band || y>=h-band);
+for(var x=0;x<w;x+=stride){
+if(!yEdge && x>=band && x<w-band) continue;
+n++;
+var i=(y*w+x)*4, r=data[i], g=data[i+1], b=data[i+2];
+var mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+if(0.299*r+0.587*g+0.114*b<100 || mx-mn>95) continue;
+hR[r]++; hG[g]++; hB[b]++; kept++;
+}
+}
+if(kept<300 || (n>0 && kept/n<0.03)){
+var fb=edgeMedian136(data,w,h); fb.src='edge-median'; fb.keptFrac=n?kept/n:0; return fb;
+}
+function pct(hist){
+var need=kept*0.65, c=0;
+for(var v=0;v<256;v++){ c+=hist[v]; if(c>=need) return v; }
+return 255;
+}
+return { r:pct(hR), g:pct(hG), b:pct(hB), n:kept, keptFrac:n?kept/n:0, src:'bright-p65'};
+}
+root.bgSample149=bgSample149;
+/* V149 增益应用带高光软肩: 背景值精确映射到增益目标, 高于背景的高光渐近255
+   不硬削顶丢细节; 低于背景线性(产品颜色按白平衡校正)。 */
+function applyGains149(data, gains, bg){
+function lut(k, bgc){
+var t=new Uint8ClampedArray(256);
+var y0=Math.min(255, bgc*k);
+for(var v=0;v<256;v++){
+if(v<=bgc || y0>=254.5) t[v]=Math.min(255, v*k);
+else t[v]=y0+(255-y0)*(1-Math.exp(-(v-bgc)*k/(255-y0)));
+}
+return t;
+}
+var lr=lut(gains.r,bg.r), lg=lut(gains.g,bg.g), lb=lut(gains.b,bg.b);
+for(var i=0;i<data.length;i+=4){ data[i]=lr[data[i]]; data[i+1]=lg[data[i+1]]; data[i+2]=lb[data[i+2]]; }
+return data;
+}
+root.applyGains149=applyGains149;
+
 function normalizeWhite136(blob, opts){
 opts=opts||{};
 var s=ensureColorSettings136();
@@ -11168,10 +11214,10 @@ var w=canvas.width, h=canvas.height;
 if(!w ||!h) return { blob:blob, applied:false, reason:'empty-image'};
 var ctx=canvas.getContext('2d');
 var imgData=ctx.getImageData(0,0,w,h);
-var bg=edgeMedian136(imgData.data, w, h);
+var bg=(typeof bgSample149==='function')?bgSample149(imgData.data,w,h):edgeMedian136(imgData.data, w, h); /* V149 */
 var dec=(typeof whiteNormDecision139==='function')?whiteNormDecision139(bg.r,bg.g,bg.b):whiteNormDecision136(bg.r, bg.g, bg.b); /* V139 归一到目标白亮度 */
 if(!dec.apply) return { blob:blob, applied:false, reason:dec.reason, bg:bg, gains:dec.gains};
-applyGains136(imgData.data, dec.gains);
+if(typeof applyGains149==='function') applyGains149(imgData.data, dec.gains, bg); else applyGains136(imgData.data, dec.gains); /* V149 软肩 */
 ctx.putImageData(imgData, 0, 0);
 return new Promise(function(res){
 canvas.toBlob(function(out){
@@ -11602,6 +11648,7 @@ function clamp139(v,lo,hi){ v=+v; if(!isFinite(v)) return lo; return v<lo?lo:(v>
 function ensureSmart139(){
   var s=S(); if(!s) return null;
   if(['smart','manual','auto'].indexOf(s.colorMode139)<0) s.colorMode139='smart';
+  if(s.whiteNorm149==null) s.whiteNorm149=true; /* V149 所有模式默认开, 旧存档自动开 */
   if(s.whiteNormSmart139==null) s.whiteNormSmart139=true;
   s.whiteNormSmart139=!!s.whiteNormSmart139;
   s.whiteNormTarget139=Math.round(clamp139(
@@ -11611,10 +11658,11 @@ function ensureSmart139(){
 root.ensureSmart139=ensureSmart139;
 function smartActive139(){ var s=ensureSmart139(); return !!s&&s.colorMode139==='smart'; }
 root.smartActive139=smartActive139;
-/* 归一化生效口径：智能模式看智能开关（默认开），其余看 V136 开关 */
+/* V149 归一化生效口径：所有模式默认开（手动锁定色温修不了绿-品红轴，
+   且 Jan 真机粉/绿底正是手动模式默认关+削顶跳过所致），设置可关 */
 function effectiveWhiteNorm139(){
-  var s=ensureSmart139(); if(!s) return false;
-  return s.colorMode139==='smart' ? s.whiteNormSmart139!==false : !!s.whiteNorm;
+  var s=ensureSmart139(); if(!s) return true;
+  return s.whiteNorm149!==false;
 }
 root.effectiveWhiteNorm139=effectiveWhiteNorm139;
 
@@ -11625,7 +11673,7 @@ function whiteNormGains139(r,g,b,target){
   r=+r; g=+g; b=+b;
   target=clamp139((target==null?242:target),220,250);
   if(!(r>0)||!(g>0)||!(b>0)) return {r:1,g:1,b:1};
-  var cl=function(x){ return clamp139(x,0.75,1.30); };
+  var cl=function(x){ return clamp139(x,0.55,2.20); }; /* V149 放宽: 暗底/强偏色也能拉到目标 */
   return {r:cl(target/r),g:cl(target/g),b:cl(target/b)};
 }
 root.whiteNormGains139=whiteNormGains139;
@@ -11635,10 +11683,11 @@ function whiteNormDecision139(r,g,b,target){
   var gains=whiteNormGains139(r,g,b,target);
   var mx=Math.max(r,g,b), mn=Math.min(r,g,b), mean=(r+g+b)/3;
   if(!(mean>0)) return {apply:false,reason:'bg-invalid',gains:gains,target:target};
-  if(mean<60) return {apply:false,reason:'bg-dark',gains:gains,target:target};
-  if(mx>=252) return {apply:false,reason:'bg-clipped',gains:gains,target:target};
-  if(mn>0&&mx/mn>1.8) return {apply:false,reason:'bg-colored',gains:gains,target:target};
-  if(Math.abs(gains.r-1)<0.015&&Math.abs(gains.g-1)<0.015&&Math.abs(gains.b-1)<0.015)
+  /* V149 不再因削顶/偏色跳过: 粉底R先到255、绿底G先到255, 跳过=最需要校正的没校;
+     把削顶中位数映射到目标白, 背景照样中性, 高光由软肩保护 */
+  if(mean<45) return {apply:false,reason:'bg-dark',gains:gains,target:target};
+  if(mn>0&&mx/mn>2.2) return {apply:false,reason:'bg-colored',gains:gains,target:target};
+  if(Math.abs(gains.r-1)<0.01&&Math.abs(gains.g-1)<0.01&&Math.abs(gains.b-1)<0.01)
     return {apply:false,reason:'already-target',gains:gains,target:target};
   return {apply:true,reason:'ok',gains:gains,target:target};
 }
@@ -12287,12 +12336,12 @@ function pill(){
 async function quickSkipNorm148(blob){
   /* 512小图决策: 不值得归一化时零全图成本跳过 */
   try{
-    if(typeof createImageBitmap!=='function'||typeof edgeMedian136!=='function') return false;
+    if(typeof createImageBitmap!=='function'||typeof bgSample149!=='function') return false; /* V149 */
     var bmp=await createImageBitmap(blob,{resizeWidth:512,resizeQuality:'low'});
     var c=document.createElement('canvas'); c.width=bmp.width; c.height=bmp.height;
     var ctx=c.getContext('2d'); ctx.drawImage(bmp,0,0); if(bmp.close)bmp.close();
     var d=ctx.getImageData(0,0,c.width,c.height);
-    var bg=edgeMedian136(d.data,c.width,c.height);
+    var bg=bgSample149(d.data,c.width,c.height); /* V149 */
     var dec=(typeof whiteNormDecision139==='function')?whiteNormDecision139(bg.r,bg.g,bg.b):whiteNormDecision136(bg.r,bg.g,bg.b);
     return !dec.apply;
   }catch(e){ return false; }
