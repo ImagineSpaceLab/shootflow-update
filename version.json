@@ -2,10 +2,10 @@
   "versionCode": 36,
   "versionName": "3.15-pro",
   "minVersionCode": 36,
-  "webBuild": "20261223-154",
+  "webBuild": "20261223-155",
   "minNativeVersionCode": 36,
-  "webTag": "v154",
-  "releaseTag": "v154",
+  "webTag": "v155",
+  "releaseTag": "v155",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v142/shootflow-pro-v142.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v142/shootflow-pro-v142.apk",
   "apkUrls": [
@@ -20,14 +20,14 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v142.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v154/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v154/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v154/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v154/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v154/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v154/index.html",
-    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v154/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v155/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v155/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v155/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v155/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v155/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v155/index.html",
+    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v155/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V154 纯界面版：今日清单改视图不建新清单——拍表/Excel 导入每日任务后只从总清单匹配，给套装打今日任务日期标记，不再单独生成今日清单，配置清单不再越积越多；任务页今日任务视图与筛选（只看今日任务）与状态/拍摄日期筛选组合，首页今日进度按标记算，拍摄与完成状态直接记在总清单套装上，汇总在总清单；未匹配的在确认页可改号、忽略或确认后新增到总清单；已有历史今日清单保留不删（可手动删），其任务自动迁移为日期标记；双份归档不变。打开自动刷新，不用安装（需已装V142原生版）。"
+  "notes": "V155 纯界面版稳定性专项：防缓冲黑屏与长时拍摄闪退——拍摄预览新增看门狗，画面冻结/纯黑/摄像头轨道结束自动恢复相机（限次防刷屏）；列表小图黑帧校验与缓存上限、淘汰不撤正在显示的图；副屏无连接时不构建快照、计数缓存；OCR引擎空闲3分钟回收；自动同步20秒节流合并（手动同步立即）；堆守卫定期清缓存；保存链路去重复解码、canvas主动释放。打开自动刷新，不用安装（需已装V142原生版）。"
 }
