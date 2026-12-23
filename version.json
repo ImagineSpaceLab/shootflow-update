@@ -2,10 +2,10 @@
   "versionCode": 36,
   "versionName": "3.15-pro",
   "minVersionCode": 36,
-  "webBuild": "20261223-144",
+  "webBuild": "20261223-145",
   "minNativeVersionCode": 36,
-  "webTag": "v144",
-  "releaseTag": "v144",
+  "webTag": "v145",
+  "releaseTag": "v145",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v142/shootflow-pro-v142.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v142/shootflow-pro-v142.apk",
   "apkUrls": [
@@ -20,14 +20,14 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v142.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v144/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v144/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v144/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v144/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v144/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v144/index.html",
-    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v144/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v145/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v145/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v145/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v145/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v145/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v145/index.html",
+    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v145/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V144 纯界面版：修拍表OCR识别料号——10位料号不限5开头（62开头可识别）、裁剪增加最左料号列、SAP号不混入。打开自动刷新，不用安装（需已装V142原生版）。"
+  "notes": "V145 纯界面版：拍表OCR料号不限任何首位（3/4/5/6/7/8/9开头都识别），SAP号不混入。打开自动刷新，不用安装（需已装V142原生版）。"
 }
