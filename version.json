@@ -2,10 +2,10 @@
   "versionCode": 36,
   "versionName": "3.15-pro",
   "minVersionCode": 36,
-  "webBuild": "20261223-150",
+  "webBuild": "20261223-152",
   "minNativeVersionCode": 36,
-  "webTag": "v150",
-  "releaseTag": "v150",
+  "webTag": "v152",
+  "releaseTag": "v152",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v142/shootflow-pro-v142.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v142/shootflow-pro-v142.apk",
   "apkUrls": [
@@ -20,14 +20,14 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v142.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v150/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v150/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v150/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v150/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v150/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v150/index.html",
-    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v150/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v152/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v152/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v152/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v152/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v152/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v152/index.html",
+    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v152/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V150 纯界面版：扫一扫识别卡死自动恢复（不用关程序）；预览黑图自动自愈（原图不动）；内存削峰防拍摄闪退（重活串行、条带归一化、缓存回收、队列背压）。打开自动刷新，不用安装（需已装V142原生版）。"
+  "notes": "V152 纯界面版（含V151对账补齐，取代V151）：归档统一每日日期文件夹——照片按拍摄日期进 套装拍Pro归档/日期/套装号/料号-1.jpg，与选总清单/今日清单无关，每天一个日期文件夹方便每天导出；启动/一键同步自动对账，把分散在旧清单文件夹的今天照片补齐到今天日期文件夹（旧文件不删、逐个校验落盘、重复同步不重复复制），状态显示今天任务数与今天日期文件夹任务数。打开自动刷新，不用安装（需已装V142原生版）。"
 }
