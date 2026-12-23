@@ -2,10 +2,10 @@
   "versionCode": 36,
   "versionName": "3.15-pro",
   "minVersionCode": 36,
-  "webBuild": "20261221-143",
+  "webBuild": "20261223-144",
   "minNativeVersionCode": 36,
-  "webTag": "v143",
-  "releaseTag": "v143",
+  "webTag": "v144",
+  "releaseTag": "v144",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v142/shootflow-pro-v142.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v142/shootflow-pro-v142.apk",
   "apkUrls": [
@@ -20,14 +20,14 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v142.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v143/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v143/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v143/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v143/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v143/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v143/index.html",
-    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v143/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v144/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v144/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v144/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v144/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v144/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v144/index.html",
+    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v144/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V143 纯界面版：打包传金山日期行改云图标标记（已上传☁✓绿/待确认☁?黄/未传☁✗灰，点一下切换、再点取消），日期完整显示不省略。打开自动刷新，不用安装（需已装V142原生版）。"
+  "notes": "V144 纯界面版：修拍表OCR识别料号——10位料号不限5开头（62开头可识别）、裁剪增加最左料号列、SAP号不混入。打开自动刷新，不用安装（需已装V142原生版）。"
 }
