@@ -2,10 +2,10 @@
   "versionCode": 36,
   "versionName": "3.15-pro",
   "minVersionCode": 36,
-  "webBuild": "20261223-145",
+  "webBuild": "20261223-146",
   "minNativeVersionCode": 36,
-  "webTag": "v145",
-  "releaseTag": "v145",
+  "webTag": "v146",
+  "releaseTag": "v146",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v142/shootflow-pro-v142.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v142/shootflow-pro-v142.apk",
   "apkUrls": [
@@ -20,14 +20,14 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v142.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v145/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v145/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v145/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v145/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v145/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v145/index.html",
-    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v145/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v146/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v146/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v146/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v146/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v146/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v146/index.html",
+    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v146/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V145 纯界面版：拍表OCR料号不限任何首位（3/4/5/6/7/8/9开头都识别），SAP号不混入。打开自动刷新，不用安装（需已装V142原生版）。"
+  "notes": "V146 纯界面版：修拍表拍照无反应——识别全程全局进度提示（第几遍/已匹配数/已用秒数）、引擎与单遍超时明确报错可重试、图片降尺寸防卡死。打开自动刷新，不用安装（需已装V142原生版）。"
 }
