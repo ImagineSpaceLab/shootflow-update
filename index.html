@@ -2059,7 +2059,7 @@ async function getMeta(k){ return await reqAsPromise(tx('meta').get(k)); }
 async function setMeta(k,v){ await reqAsPromise(tx('meta','readwrite').put({k,v})); }
 
 /* ================= 全局状态 ================= */
-const BUILD = '20261223-149'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
+const BUILD = '20261223-150'; // V105「套装拍 Pro」(com.jan.shootflow)：系统返回键逐级返回（浮层→上一页→工作台→退出）；在线热更新，更新源专属仓库 Janzhang0621/shootflow-update；端口 8180/8181 // V100：扫一扫按钮移到看板与进度之间（原 V99：进度改总任务口径+工具栏精简+凸起扫码按钮）
 
 /* V104 线性图标（JS 生成内容用，与静态 SVG 同一套路径/线宽） */
 const ICON_PATHS = {"scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M3.5 12h17\"/>", "home": "<path d=\"m3 10.5 9-7.5 9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/><path d=\"M9.5 21v-6h5v6\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8\"/><path d=\"M12 16v4\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6\"/><path d=\"M12 20V6\"/><path d=\"M17 20v-9\"/>", "sliders": "<path d=\"M4 7h9\"/><path d=\"M17 7h3\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><path d=\"M4 17h3\"/><path d=\"M11 17h9\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/>", "image": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m4 18 5.5-5.5 3 3L17 11l3 3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13\"/><path d=\"M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.34-5.66\"/><path d=\"M20 4v4h-4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/>", "camera": "<path d=\"M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>", "x": "<path d=\"M5 5l14 14\"/><path d=\"M19 5 5 19\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>", "shield": "<path d=\"M12 3l7 2.5v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10v-5L12 3z\"/><path d=\"m9 11.5 2.2 2.2L15.5 9.5\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19\"/>", "expand": "<path d=\"M9 4H5a1 1 0 0 0-1 1v4\"/><path d=\"M15 4h4a1 1 0 0 1 1 1v4\"/><path d=\"M9 20H5a1 1 0 0 1-1-1v-4\"/><path d=\"M15 20h4a1 1 0 0 0 1-1v-4\"/>", "download": "<path d=\"M12 4v11\"/><path d=\"m6.5 10.5 5.5 5.5 5.5-5.5\"/><path d=\"M4 20h16\"/>", "upload": "<path d=\"M12 15V4\"/><path d=\"m6.5 9.5 5.5-5.5 5.5 5.5\"/><path d=\"M4 20h16\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z\"/>", "trash": "<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6.5 7l1 13h9l1-13\"/><path d=\"M10 11v6M14 11v6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.8-4.8\"/>", "check": "<path d=\"m4.5 12.5 5 5L19.5 7\"/>", "ghost": "<path d=\"M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21z\"/><path d=\"M9.5 11h.01M14.5 11h.01\"/>", "sparkle": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z\"/><path d=\"M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z\"/>", "send": "<path d=\"m21 3-9.5 9.5\"/><path d=\"M21 3 14 21l-2.5-8.5L3 10 21 3z\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9\"/><path d=\"M10 13h4\"/>", "file": "<path d=\"M6 2.5h8L19 7.5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z\"/><path d=\"M14 2.5v5h5\"/>"};
@@ -3533,7 +3533,7 @@ async function renderShoot(){
 function angleSlotHtml(kind, ownerId, a, p){
   const has=!!p;
   const pid=anglePid(kind, ownerId, a.k);
-  const thumb = has ? `<img src="${urlOf(p.thumb||p.blob)}" onerror="this.onerror=null;this.src='${urlOf(p.blob)}'" />` : `<span class="big">＋</span><span class="aslot-add">拍 ${a.sfx}</span>`; // V92：优先轻量缩略图，失败回退原图，避免黑屏
+  const thumb = has ? `<img src="${urlOf(p.thumb||p.blob)}" onerror="__slotErr150(this,'${pid}')" />` : `<span class="big">＋</span><span class="aslot-add">拍 ${a.sfx}</span>`; // V92：优先轻量缩略图，失败回退原图，避免黑屏
   const wrapOnclick = has ? `openLightbox('${pid}')` : `shootAngle('${kind}','${ownerId}','${a.k}')`;
   const actions = has
     ? `<button class="btn sm" onclick="openLightbox('${pid}')">查看</button><button class="btn sm warn" onclick="deleteAngle('${kind}','${ownerId}','${a.k}')">删除</button><button class="btn sm" onclick="shootAngle('${kind}','${ownerId}','${a.k}')">重拍</button>`
@@ -12394,11 +12394,14 @@ window.enqueueSave148=function(blob,kind,id,angle){
   Q.push({rec:rec,tries:0}); pill(); pump();
 };
 /* 启动续处理: 上次归一化中途退出留下的 pending 原图自动入队 */
-setTimeout(function(){
+var resumeTries150=0;
+(function resumePending150(){
+  var found=0;
   try{ Object.keys(photos).forEach(function(pid){ var r=photos[pid];
-    if(r&&r.pending&&r.blob&&!Q.some(function(j){return j.rec.id===pid;})) Q.push({rec:r,tries:0}); });
+    if(r&&r.pending&&r.blob&&!Q.some(function(j){return j.rec.id===pid;})){ Q.push({rec:r,tries:0}); found++; } });
     if(Q.length){ pill(); pump(); } }catch(e){}
-},2500);
+  if(!found && ++resumeTries150<12 && !Object.keys(photos).length) setTimeout(resumePending150,2500);
+})();
 window.__save148={queue:function(){return Q.length;},failed:function(){return failed.length;},pump:pump};
 })();
 </script>
@@ -12540,6 +12543,1423 @@ weekOnImage=async function(input){
   }
 };
 window.__ocr148={mk:mk148,probe:PROBE148};
+})();
+</script>
+<script>/* ===== V150: 扫一扫看门狗（引擎挂死自动恢复，错误不静默） =====
+   替代 V122 第7节旧兜底：旧版超时 terminate 后 liveTick 因 !tessWorker
+   静默 return、引擎永不重建，且 ensureTess146 成功后不清空 promise，
+   外部杀 worker 后返回死 worker——即“突然识别不了、重开程序才好”。
+   本版：统一 ensureTess150 + 每遍超时 + 心跳看门狗 + 自动恢复 + 明示状态。
+   与原代码共用全局 let 状态：tessWorker/liveStream/liveTimer/liveBusy/
+   liveTrack/liveLast/liveStable/camOpening。 */
+(function(){
+'use strict';
+var CFG150={
+  rec1Ms:6000,        /* 第一遍 recognize 超时 */
+  tickBudgetMs:10000, /* 单帧两遍总预算 */
+  rec2MinMs:3000,     /* 第二遍至少给的时间 */
+  loopMs:900,         /* 识别循环间隔（与原版一致） */
+  watchMs:1000,       /* 看门狗检查间隔 */
+  loopStaleMs:3500,   /* 循环停跳判定 */
+  tickStuckMs:12000,  /* 单帧忙碌强制恢复判定（recognize 超时应先触发） */
+  healthMs:2000,      /* 常开健康监测间隔 */
+  jobHangMs:30000,    /* 任意 recognize job 无进度心跳判定挂死 */
+  camFrozenMs:4000,   /* 画面冻结判定 */
+  maxRecoverFail:3    /* 连续恢复失败上限，之后停循环等手动重试 */
+};
+var scanGen150=0, tickSeq150=0, tickOwner150=0, tickStart150=0;
+var scanOpen150=false, suspended150=false, openedAt150=0;
+var loopBeat150=0, lastTickAt150=0, lastOk150=0, errCount150=0;
+var recovering150=null, recoverFail150=0, ensuringSince150=0;
+var tessPromise150=null, tessGen150=0, lastProgress150=0;
+var watchdog150=null, camRestart150=0, camRestartAt150=0;
+var lastVideoTime150=-1, lastVideoAdvance150=0;
+var hangNext150=false; /* 测试钩子：下一遍 recognize 模拟挂死 */
+var logBuf150=[];
+var DEFAULT_PARAMS150={tessedit_char_whitelist:'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-',tessedit_pageseg_mode:7};
+
+function log150(msg,extra){
+  var line=new Date().toISOString().slice(11,19)+' '+msg+(extra?(' '+extra):'');
+  logBuf150.push(line); if(logBuf150.length>50)logBuf150.shift();
+  try{ console.warn('[scan150]',msg,extra||''); }catch(_){}
+}
+function sleep150(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function err150(code,msg){ var e=new Error(msg); e.code150=code; return e; }
+function scanStatus150(txt){
+  var e=document.getElementById('liveStatus');
+  if(e && e.textContent!==txt) e.textContent=txt;
+}
+function raceTimeout150(promise,ms,label,onTimeout){
+  return new Promise(function(res,rej){
+    var done=false;
+    var t=setTimeout(function(){
+      if(done)return; done=true;
+      if(onTimeout)try{onTimeout();}catch(_){}
+      rej(err150('TESS_TIMEOUT',label+'超时（'+Math.round(ms/1000)+'秒无响应）'));
+    },ms);
+    Promise.resolve(promise).then(function(v){
+      if(done)return; done=true; clearTimeout(t); res(v);
+    },function(e){
+      if(done)return; done=true; clearTimeout(t); rej(e);
+    });
+  });
+}
+
+/* ---------- 引擎生命周期 ---------- */
+function killTess150(reason){
+  tessGen150++; /* 让进行中的创建作废，迟到 worker 自行 terminate */
+  var w=null;
+  try{ w=tessWorker; }catch(_){}
+  try{ tessWorker=null; }catch(_){}
+  tessPromise150=null; ensuringSince150=0;
+  if(w){
+    w.__dead150=true; w.__inFlight150=0; w.__jobStart150=0;
+    try{ var p=w.terminate(); if(p&&p.catch)p.catch(function(){}); }catch(_){}
+    log150('killTess',reason||'');
+  }
+}
+function wrapWorker150(w){
+  if(!w||w.__v150wrapped)return w;
+  w.__v150wrapped=true; w.__dead150=false; w.__inFlight150=0; w.__jobStart150=0;
+  w.__params150=JSON.stringify(DEFAULT_PARAMS150);
+  var rec=w.recognize.bind(w), setp=w.setParameters.bind(w);
+  w.recognize=function(){
+    if(w.__dead150)return Promise.reject(err150('TESS_DEAD','识别引擎已重启，请重试'));
+    w.__inFlight150=(w.__inFlight150||0)+1;
+    if(!w.__jobStart150)w.__jobStart150=Date.now();
+    lastProgress150=Math.max(lastProgress150,Date.now());
+    var p;
+    try{ p=rec.apply(null,arguments); }
+    catch(e){ w.__inFlight150=Math.max(0,w.__inFlight150-1); if(!w.__inFlight150)w.__jobStart150=0; throw e; }
+    return Promise.resolve(p).then(function(r){
+      w.__inFlight150=Math.max(0,(w.__inFlight150||1)-1);
+      if(!w.__inFlight150)w.__jobStart150=0;
+      return r;
+    },function(e){
+      w.__inFlight150=Math.max(0,(w.__inFlight150||1)-1);
+      if(!w.__inFlight150)w.__jobStart150=0;
+      throw e;
+    });
+  };
+  w.setParameters=function(params){
+    if(w.__dead150)return Promise.reject(err150('TESS_DEAD','识别引擎已重启，请重试'));
+    return Promise.resolve(setp.apply(null,arguments)).then(function(r){
+      try{ w.__params150=JSON.stringify(params||{}); }catch(_){}
+      return r;
+    });
+  };
+  return w;
+}
+function ensureTess150(){
+  var cur=null;
+  try{ cur=tessWorker; }catch(_){}
+  if(cur && !cur.__dead150)return Promise.resolve(cur);
+  if(cur && cur.__dead150){ try{tessWorker=null;}catch(_){} }
+  if(tessPromise150)return tessPromise150;
+  var gen=++tessGen150;
+  ensuringSince150=Date.now();
+  var holder={w:null};
+  var lastLoggerUi150=0;
+  var p=(async function(){
+    var opts={logger:function(m){
+      if(holder.w && tessWorker===holder.w)lastProgress150=Date.now();
+      var now=Date.now();
+      if(now-lastLoggerUi150<500)return;
+      lastLoggerUi150=now;
+      /* 拍表遮罩开着时保留原有进度文案；扫码只在准备引擎阶段显示 */
+      var ov=document.getElementById('ocrOverlay146');
+      if(ov&&ov.style.display==='flex'&&window.__ocr146&&window.__ocr146.status){
+        if(m.status==='recognizing text')window.__ocr146.status('正在识别文字 '+Math.round((m.progress||0)*100)+'%…');
+        else if(m.status)window.__ocr146.status('准备识别引擎：'+m.status+'…',8);
+      }else if(scanOpen150&&ensuringSince150&&m.status&&m.status!=='recognizing text'){
+        scanStatus150('正在准备识别引擎（'+m.status+'）…');
+      }
+    }};
+    if(typeof LOCAL_APP!=='undefined'&&LOCAL_APP){
+      await raceTimeout150(loadScriptOnce(['/lib/tesseract.min.js']),20000,'识别组件加载');
+      opts.workerPath='/lib/worker.min.js'; opts.corePath='/lib/core/'; opts.langPath='/lib/lang/';
+    }else{
+      await raceTimeout150(loadScriptOnce([CDN_TESS,'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js']),20000,'识别组件加载');
+      opts.workerPath=CDN_TESS_WORKER; opts.corePath=CDN_TESS_CORE; opts.langPath=CDN_TESS_LANG;
+    }
+    var timedOut=false;
+    var createP=Tesseract.createWorker('eng',1,opts);
+    /* 超时后迟到的 worker 必须 terminate，不能泄漏 WASM 内存 */
+    Promise.resolve(createP).then(function(late){
+      if(timedOut||gen!==tessGen150){ try{late.terminate();}catch(_){} }
+    },function(){});
+    var w=await raceTimeout150(createP,45000,'识别引擎启动',function(){ timedOut=true; });
+    holder.w=w;
+    if(gen!==tessGen150){ try{w.terminate();}catch(_){} throw err150('TESS_DEAD','识别引擎已被重启'); }
+    try{
+      await raceTimeout150(w.setParameters(DEFAULT_PARAMS150),10000,'识别引擎初始化');
+    }catch(e){
+      try{w.terminate();}catch(_){}
+      throw e;
+    }
+    if(gen!==tessGen150){ try{w.terminate();}catch(_){} throw err150('TESS_DEAD','识别引擎已被重启'); }
+    wrapWorker150(w);
+    tessWorker=w;
+    lastProgress150=Date.now();
+    log150('ensureTess ok');
+    return w;
+  })();
+  tessPromise150=p;
+  /* 成功/失败都清 promise：修 V146 成功后不清空、外部杀 worker 后返回死 worker */
+  p.then(function(){ if(tessPromise150===p)tessPromise150=null; ensuringSince150=0; },
+         function(e){ if(tessPromise150===p)tessPromise150=null; ensuringSince150=0;
+                      if(gen===tessGen150){ try{tessWorker=null;}catch(_){} }
+                      log150('ensureTess fail',(e&&e.message)||String(e)); });
+  return p;
+}
+/* 带超时的 recognize：超时即判定 worker 无响应并终止，调用方走 recover150 重建 */
+async function recognize150(w,cv,ms,label){
+  var p;
+  if(hangNext150){ hangNext150=false; log150('simulateHang: 本遍 recognize 永不返回'); p=new Promise(function(){}); }
+  else p=w.recognize(cv);
+  try{
+    return await raceTimeout150(p,ms,label||'识别');
+  }catch(e){
+    if(e&&e.code150==='TESS_TIMEOUT'&&tessWorker===w)killTess150('recognize 超时');
+    throw e;
+  }
+}
+async function setParams150(w,params,ms){
+  try{
+    return await raceTimeout150(w.setParameters(params),ms||5000,'识别参数设置');
+  }catch(e){
+    if(e&&e.code150==='TESS_TIMEOUT'&&tessWorker===w)killTess150('setParameters 超时');
+    throw e;
+  }
+}
+
+/* ---------- 自动恢复 ---------- */
+function showRetry150(show){
+  var b=document.getElementById('v150RetryBtn');
+  if(b)b.style.display=show?'':'none';
+}
+function recover150(reason,manual){
+  if(recovering150)return recovering150;
+  if(manual)recoverFail150=0;
+  var gen=scanGen150;
+  recovering150=(async function(){
+    recoverFail150++;
+    log150('recover start #'+recoverFail150,reason||'');
+    if(scanOpen150)scanStatus150('识别引擎无响应，正在自动恢复…（第'+recoverFail150+'次）');
+    killTess150(reason);
+    liveBusy=false; tickOwner150=0; tickStart150=0; liveLast=''; liveStable=0;
+    if(recoverFail150>1)await sleep150(Math.min(5000,1000*(recoverFail150-1)));
+    try{
+      await ensureTess150();
+      log150('recover ok #'+recoverFail150);
+      if(scanOpen150&&gen===scanGen150&&!suspended150){
+        showRetry150(false);
+        scanStatus150('识别引擎已恢复，继续识别，请将 AS 号对准框内…');
+        startLiveLoop150();
+      }
+    }catch(e){
+      var msg=(e&&e.message)||String(e);
+      log150('recover fail #'+recoverFail150,msg);
+      if(scanOpen150&&gen===scanGen150){
+        scanStatus150('识别引擎恢复失败：'+msg+'。可点「重试识别」，或手动输入 AS 号');
+        showRetry150(true);
+        try{ toast('识别引擎恢复失败，可重试或手动输入 AS 号',5000); }catch(_){}
+        if(recoverFail150>=CFG150.maxRecoverFail){
+          if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+          log150('recover give up, 等手动重试');
+        }else{
+          setTimeout(function(){ if(scanOpen150&&gen===scanGen150)recover150('恢复重试'); },3000);
+        }
+      }
+    }finally{
+      recovering150=null;
+    }
+  })();
+  return recovering150;
+}
+
+/* ---------- 识别循环 ---------- */
+var cvCache150={};
+function frameCanvas150(v,sx,sy,fw,fh,tw){
+  var th=Math.max(1,Math.round(fh*tw/fw));
+  var cv=cvCache150[tw];
+  if(!cv){ cv=document.createElement('canvas'); cvCache150[tw]=cv; }
+  if(cv.width!==tw||cv.height!==th){ cv.width=tw; cv.height=th; }
+  var ctx=cv.getContext('2d');
+  ctx.drawImage(v,sx,sy,fw,fh,0,0,tw,th);
+  grayTo(ctx,cv); binarize(ctx,cv);
+  return cv;
+}
+async function liveTick150(force){
+  lastTickAt150=Date.now();
+  if(!scanOpen150||suspended150)return;
+  if(liveBusy){ if(force)scanStatus150('正在识别中，请稍候…'); return; }
+  if(recovering150)return;
+  var v=document.getElementById('liveVideo');
+  if(!v||!v.videoWidth)return; /* 相机未就绪/已死由看门狗处理并明示 */
+  var gen=scanGen150, myId=++tickSeq150, t0=Date.now();
+  liveBusy=true; tickOwner150=myId; tickStart150=t0;
+  try{
+    if(!tessWorker||tessWorker.__dead150){
+      scanStatus150('正在准备识别引擎…');
+      await ensureTess150();
+      if(gen!==scanGen150)return;
+    }
+    var w=tessWorker;
+    if(w&&(w.__inFlight150||0)>0){
+      /* 引擎忙于拍表/副屏等其他识别：不排队提交，避免排队超时误杀健康 worker */
+      scanStatus150('识别引擎忙（其他识别进行中），稍等…');
+      return;
+    }
+    if(w.__params150!==JSON.stringify(DEFAULT_PARAMS150)){
+      await setParams150(w,DEFAULT_PARAMS150,5000); /* 参数被拍表改过，先恢复 */
+      if(gen!==scanGen150)return;
+    }
+    var r=liveCropRect(v);
+    var out=await recognize150(w,frameCanvas150(v,r.sx,r.sy,r.fw,r.fh,1200),CFG150.rec1Ms,'识别');
+    if(gen!==scanGen150)return;
+    var cands=[...new Set(((out&&out.data&&out.data.text)||'').match(/\d{6,}/g)||[])];
+    if(!cands.length){
+      var remain=CFG150.tickBudgetMs-(Date.now()-t0);
+      out=await recognize150(w,frameCanvas150(v,r.sx,r.sy,r.fw,r.fh,1600),
+                             Math.max(CFG150.rec2MinMs,remain),'放大识别');
+      if(gen!==scanGen150)return;
+      cands=[...new Set(((out&&out.data&&out.data.text)||'').match(/\d{6,}/g)||[])];
+    }
+    /* recognize 正常返回 = 引擎健康（哪怕没数字），清失败计数 */
+    errCount150=0; recoverFail150=0; lastOk150=Date.now(); showRetry150(false);
+    if(cands.length){
+      var pick=pickFromCands(cands);
+      if(pick){ scanStatus150('已识别：'+pick); stopLiveScan150(); applyScan(pick); return; }
+      var top=cands[0];
+      if(top===liveLast)liveStable++; else { liveLast=top; liveStable=1; }
+      scanStatus150(liveStable>=2
+        ? ('识别到：'+top+'（即将采用）')
+        : ('检测到 '+top+'（不在清单），请将 AS 号对准框内…'));
+      if(liveStable>=3){ stopLiveScan150(); applyScan(top); }
+      return;
+    }
+    liveLast=''; liveStable=0;
+    scanStatus150(Date.now()-openedAt150>20000
+      ? '未识别到数字，请将 AS 号对准框内；识别不到可点下方手动输入'
+      : '未识别到数字，请将 AS 号对准框内…');
+  }catch(e){
+    if(gen!==scanGen150)return;
+    var msg=(e&&e.message)||String(e);
+    log150('tick error',msg);
+    if(e&&(e.code150==='TESS_TIMEOUT'||e.code150==='TESS_DEAD')){
+      await recover150(msg);
+    }else{
+      errCount150++;
+      scanStatus150('识别出错：'+msg+'，正在重试…');
+      if(errCount150>=3){ errCount150=0; await recover150('连续识别出错：'+msg); }
+    }
+  }finally{
+    if(tickOwner150===myId){ liveBusy=false; tickStart150=0; }
+  }
+}
+function startLiveLoop150(){
+  if(liveTimer)clearInterval(liveTimer);
+  liveLast=''; liveStable=0; loopBeat150=Date.now();
+  liveTimer=setInterval(function(){ loopBeat150=Date.now(); liveTick150(false); },CFG150.loopMs);
+  liveTick150(false);
+}
+function liveSnap150(){
+  if(!scanOpen150)return;
+  scanStatus150('识别中…');
+  liveTick150(true); /* 修原 liveSnap 先置 liveBusy 导致永远不识别 */
+}
+
+/* ---------- 摄像头启停 ---------- */
+function ensureScanBtns150(){
+  var live=document.getElementById('scanLive'); if(!live)return;
+  var old=document.getElementById('v122ManualScan');
+  if(old&&old.parentNode)old.parentNode.removeChild(old);
+  if(!document.getElementById('v150ManualScan')){
+    var btn=document.createElement('button');
+    btn.id='v150ManualScan'; btn.type='button'; btn.className='btn';
+    btn.textContent='识别不到？手动输入 AS 号';
+    btn.style.cssText='position:absolute;left:50%;transform:translateX(-50%);'
+      +'bottom:calc(96px + env(safe-area-inset-bottom));z-index:5;padding:12px 20px;'
+      +'border-radius:99px;font-size:15px;font-weight:700;';
+    btn.onclick=function(){
+      var code=prompt('输入套装 AS 号（料号）：','');
+      if(code&&code.trim()){ stopLiveScan150(); applyScan(code.trim()); }
+    };
+    live.appendChild(btn);
+  }
+  if(!document.getElementById('v150RetryBtn')){
+    var rb=document.createElement('button');
+    rb.id='v150RetryBtn'; rb.type='button'; rb.className='btn primary';
+    rb.textContent='重试识别';
+    rb.style.cssText='position:absolute;left:50%;transform:translateX(-50%);'
+      +'bottom:calc(152px + env(safe-area-inset-bottom));z-index:5;padding:12px 20px;'
+      +'border-radius:99px;font-size:15px;font-weight:700;display:none;';
+    rb.onclick=function(){ showRetry150(false); recover150('手动重试',true); };
+    live.appendChild(rb);
+  }
+}
+async function startLiveScan150(){
+  if(typeof sets!=='undefined'&&!sets.length){ toast('请先导入数据'); go('import'); return; }
+  var isStandalone=('standalone' in navigator&&navigator.standalone)||
+                   (window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||isStandalone){
+    showScanFallback(isStandalone); return;
+  }
+  if(camOpening){ log150('startLiveScan: 摄像头打开中，忽略重复打开'); return; }
+  var gen=++scanGen150;
+  scanOpen150=true; suspended150=false; openedAt150=Date.now();
+  errCount150=0; recoverFail150=0; camRestart150=0;
+  lastVideoTime150=-1; lastVideoAdvance150=Date.now();
+  releaseAllCameras(); /* 停旧流/旧循环；注意原版先 release 再查 camOpening 会误杀，顺序已调换 */
+  camOpening=true;
+  try{
+    document.getElementById('scanLive').classList.remove('hidden');
+    scanStatus150('正在打开摄像头…');
+    ensureScanBtns150(); showRetry150(false);
+    ensureWatchdog150();
+    var stream=null,lastErr=null;
+    for(var i=0;i<4;i++){
+      try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false}); break; }
+      catch(e){ lastErr=e; await sleep150(700); }
+      if(gen!==scanGen150){ if(stream)stream.getTracks().forEach(function(t){t.stop();}); return; }
+    }
+    if(gen!==scanGen150){ if(stream)stream.getTracks().forEach(function(t){t.stop();}); return; }
+    if(!stream){ stopLiveScan150(); showScanFallback(false,(lastErr&&(lastErr.name||lastErr.message))||'摄像头打开失败'); return; }
+    try{
+      var r=await pickWideBackCamera(stream);
+      if(r&&r.getVideoTracks&&r.getVideoTracks().length)stream=r;
+    }catch(_){}
+    if(gen!==scanGen150){ if(stream)stream.getTracks().forEach(function(t){t.stop();}); return; }
+    if(!stream||!stream.getVideoTracks().length){ stopLiveScan150(); showScanFallback(false,'摄像头切换失败'); return; }
+    liveStream=stream; liveTrack=stream.getVideoTracks()[0];
+    if(liveTrack){
+      liveTrack.onended=function(){
+        if(gen===scanGen150&&scanOpen150&&!suspended150){
+          log150('camera track ended');
+          restartCamera150('摄像头被系统回收');
+        }
+      };
+    }
+    setupZoom(liveStream);
+    var v=document.getElementById('liveVideo'); v.srcObject=stream;
+    await new Promise(function(res){
+      if(v.readyState>=1)res();
+      else{ v.onloadedmetadata=function(){res();}; setTimeout(res,2000); }
+    });
+    if(gen!==scanGen150)return;
+    try{ await v.play(); }catch(e){ log150('video play fail',(e&&e.message)||String(e)); }
+    lastVideoAdvance150=Date.now(); lastVideoTime150=v.currentTime;
+    scanStatus150(tessWorker?'正在识别，请将 AS 号对准框内…':'正在准备识别引擎…');
+    /* 循环立即启动，引擎未就绪由 tick 主动 ensure 并明示；
+       不再用 ensureTess().then(startLoop)，避免关掉后旧回调启动幽灵循环 */
+    startLiveLoop150();
+  }catch(e){
+    var msg=(e&&e.message)||String(e);
+    log150('startLiveScan error',msg);
+    if(gen===scanGen150){
+      scanStatus150('摄像头打开失败：'+msg+'。可关闭后重试，或手动输入 AS 号');
+      ensureScanBtns150();
+      try{ toast('摄像头打开失败：'+msg,5000); }catch(_){}
+    }
+  }finally{
+    camOpening=false;
+  }
+}
+function stopLiveScan150(){
+  scanGen150++;
+  scanOpen150=false; suspended150=false;
+  if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+  if(watchdog150){clearInterval(watchdog150);watchdog150=null;}
+  liveBusy=false; tickOwner150=0; tickStart150=0;
+  if(liveStream){ try{liveStream.getTracks().forEach(function(t){t.stop();});}catch(_){} liveStream=null; }
+  liveTrack=null; liveLast=''; liveStable=0;
+  var v=document.getElementById('liveVideo'); if(v)v.srcObject=null;
+  var live=document.getElementById('scanLive'); if(live)live.classList.add('hidden');
+  showRetry150(false);
+}
+function restartCamera150(reason){
+  var now=Date.now();
+  if(now-camRestartAt150<3000)return;
+  camRestartAt150=now;
+  camRestart150++;
+  log150('restartCamera #'+camRestart150,reason||'');
+  if(camRestart150>2){
+    scanStatus150('摄像头反复停住（'+(reason||'画面冻结')+'）。请关闭扫码重开，或手动输入 AS 号');
+    try{ toast('摄像头反复停住，请关闭扫码重开',5000); }catch(_){}
+    if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+    return;
+  }
+  scanStatus150('摄像头画面停住了，正在重新打开…');
+  startLiveScan150();
+}
+
+/* ---------- 看门狗 ---------- */
+function ensureWatchdog150(){
+  if(watchdog150)clearInterval(watchdog150);
+  watchdog150=setInterval(watchdogTick150,CFG150.watchMs);
+}
+function watchdogTick150(){
+  if(!scanOpen150||suspended150||document.hidden)return;
+  var now=Date.now();
+  /* 1) 单帧忙碌过久：recognize 超时本应先触发，这里兜底强制恢复 */
+  if(liveBusy&&tickStart150&&now-tickStart150>CFG150.tickStuckMs&&!recovering150){
+    log150('watchdog: 单帧忙碌 '+(now-tickStart150)+'ms，强制恢复');
+    recover150('单帧识别长时间无响应');
+    return;
+  }
+  /* 2) 引擎被外部杀掉/置空且不在恢复中：自动恢复（旧版在此静默挂死） */
+  if(liveStream&&!recovering150&&(!tessWorker||tessWorker.__dead150)&&!ensuringSince150){
+    log150('watchdog: 引擎不存在，自动恢复');
+    recover150('识别引擎已停止');
+    return;
+  }
+  /* 3) 引擎创建长时间不返回 */
+  if(ensuringSince150&&now-ensuringSince150>55000&&!recovering150){
+    log150('watchdog: 引擎创建超时，强制恢复');
+    recover150('识别引擎启动超时');
+    return;
+  }
+  /* 4) 识别循环停跳（定时器被清/异常） */
+  if(liveStream&&!recovering150&&loopBeat150&&now-loopBeat150>CFG150.loopStaleMs){
+    log150('watchdog: 识别循环停跳 '+(now-loopBeat150)+'ms，重启循环');
+    scanStatus150('识别循环停住了，正在恢复…');
+    startLiveLoop150();
+    return;
+  }
+  /* 5) 相机轨死亡/画面冻结 */
+  if(liveStream){
+    if(liveTrack&&liveTrack.readyState==='ended'){ restartCamera150('摄像头轨道已结束'); return; }
+    var v=document.getElementById('liveVideo');
+    if(v&&v.videoWidth>0&&!v.paused){
+      if(v.currentTime!==lastVideoTime150){
+        lastVideoTime150=v.currentTime; lastVideoAdvance150=now; camRestart150=0;
+      }else if(lastVideoAdvance150&&now-lastVideoAdvance150>CFG150.camFrozenMs){
+        restartCamera150('画面冻结');
+      }
+    }
+  }
+}
+/* 常开健康监测：拍表/副屏等任何调用方的 recognize job 长时间无进度心跳，
+   判定挂死并终止；之后对死 worker 的调用立即 reject，不再排队等超时。 */
+setInterval(function(){
+  var w=null;
+  try{ w=tessWorker; }catch(_){}
+  if(!w||w.__dead150||!(w.__inFlight150>0)||!w.__jobStart150)return;
+  var now=Date.now();
+  if(now-w.__jobStart150>CFG150.jobHangMs&&now-lastProgress150>CFG150.jobHangMs){
+    log150('health: recognize job '+(now-w.__jobStart150)+'ms 无进度，终止引擎');
+    killTess150('识别任务长时间无响应');
+    if(scanOpen150&&!suspended150)recover150('识别任务长时间无响应');
+    else try{ toast('识别引擎无响应已重启，请重试刚才的识别',5000); }catch(_){}
+  }
+},CFG150.healthMs);
+
+/* ---------- 切后台挂起 / 切回自动恢复 ---------- */
+function suspendScan150(){
+  if(!scanOpen150||suspended150)return;
+  suspended150=true; scanGen150++;
+  if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+  liveBusy=false; tickOwner150=0; tickStart150=0;
+  if(liveStream){ try{liveStream.getTracks().forEach(function(t){t.stop();});}catch(_){} liveStream=null; }
+  liveTrack=null;
+  var v=document.getElementById('liveVideo'); if(v)v.srcObject=null;
+  scanStatus150('已切到后台，回来会自动恢复识别…');
+  log150('suspend (后台)');
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){ suspendScan150(); }
+  else if(scanOpen150&&suspended150){
+    log150('resume (回前台)');
+    scanStatus150('正在恢复摄像头与识别…');
+    startLiveScan150();
+  }
+});
+window.addEventListener('pagehide',function(){ suspendScan150(); });
+window.addEventListener('pageshow',function(){
+  if(scanOpen150&&suspended150&&!document.hidden)startLiveScan150();
+});
+window.addEventListener('error',function(e){
+  if(scanOpen150)log150('window error',(e&&e.message)||'');
+});
+
+/* ---------- 挂载：覆盖旧入口（内部调用与 onclick 均解析到新版） ---------- */
+window.ensureTess=ensureTess150;
+if(window.__ocr146)window.__ocr146.ensureTess=ensureTess150; /* 拍表 V147/V148 走 ui.ensureTess */
+window.liveTick=liveTick150;
+window.startLiveLoop=startLiveLoop150;
+window.startLiveScan=startLiveScan150;
+window.stopLiveScan=stopLiveScan150;
+window.liveSnap=liveSnap150;
+
+/* 诊断/测试钩子 */
+window.__scan150={
+  config:CFG150,
+  log:logBuf150,
+  ensureTess:ensureTess150,
+  recover:recover150,
+  state:function(){
+    return {scanOpen:scanOpen150,suspended:suspended150,liveBusy:liveBusy,
+      hasWorker:!!tessWorker,workerDead:!!(tessWorker&&tessWorker.__dead150),
+      inFlight:(tessWorker&&tessWorker.__inFlight150)||0,
+      recovering:!!recovering150,recoverFail:recoverFail150,
+      lastOkAgoMs:lastOk150?Date.now()-lastOk150:null,
+      status:(document.getElementById('liveStatus')||{}).textContent||''};
+  },
+  /* 模拟下一遍 recognize 挂死（永不返回）：应在 rec1Ms 后自动恢复 */
+  simulateHang:function(){ hangNext150=true; log150('simulateHang armed'); return '已武装：下一帧识别将挂死，看门狗应在约 '+(CFG150.rec1Ms/1000)+' 秒后自动恢复'; },
+  /* 模拟引擎被外部杀掉并置空（旧版静默挂死的复现）：看门狗应在 1 秒内恢复 */
+  simulateKillNull:function(){ try{if(tessWorker)tessWorker.terminate();}catch(_){} try{tessWorker=null;}catch(_){} log150('simulateKillNull'); return '已杀引擎并置空，看门狗应在约 1 秒内自动恢复'; },
+  /* 模拟引擎崩溃成僵尸（terminate 但引用还在）：下一帧应超时并恢复 */
+  simulateZombie:function(){ try{if(tessWorker)tessWorker.terminate();}catch(_){} log150('simulateZombie'); return '已 terminate 引擎但保留引用，下一帧应超时自动恢复'; },
+  /* 模拟识别循环被清：看门狗应在 loopStaleMs 后重启循环 */
+  simulateLoopStop:function(){ if(liveTimer){clearInterval(liveTimer);liveTimer=null;} log150('simulateLoopStop'); return '已清识别循环定时器，看门狗应自动重启循环'; }
+};
+log150('V150 scan watchdog installed');
+})();
+</script>
+<script>/* ===== V150: 预览黑图自愈（黑缩略图检测/重生成 + 保存完成刷新 + 缓存失效 + revoke 误杀防护） =====
+   原图 blob 永不删除/修改；只替换 thumb。ts+=1 仅作缓存失效键，不改拍摄日期口径。 */
+(function(){
+'use strict';
+var checked150=new Set();      /* pid|ts|thumbSize|blobSize 已检测，避免重复解码 */
+var regenBusy150=new Map();    /* pid -> Promise，防并发重生成 */
+var tracked150=new Map();      /* pid -> rec，后台保存完成跟踪 */
+var poll150=null, galWatch150=0;
+
+function sleep150(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+
+/* 解码采样：缩到 64px 统计亮度。black=均值<10 且亮像素(>40)占比<0.1%；
+   白底产品图均值远高于此，全黑产品占满画面才会误判——那种情况原图也黑，
+   regen 会放弃并保留原样，不会循环。解码失败/超时返回 {fail:true}。 */
+function stats150(blob){
+  return new Promise(function(res){
+    if(!blob||!blob.size){ res({fail:true,black:true,mean:0}); return; }
+    var url=null,done=false;
+    var fin=function(v){ if(done)return; done=true; if(url)try{URL.revokeObjectURL(url);}catch(_){} res(v); };
+    setTimeout(function(){ fin({fail:true,black:true,mean:0,timeout:true}); },8000);
+    try{
+      url=URL.createObjectURL(blob);
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+          if(!w||!h){ fin({fail:true,black:true,mean:0}); return; }
+          var k=Math.min(1,64/Math.max(w,h));
+          var c=document.createElement('canvas');
+          c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k));
+          var ctx=c.getContext('2d'); ctx.drawImage(img,0,0,c.width,c.height);
+          var d=ctx.getImageData(0,0,c.width,c.height).data;
+          var sum=0,bright=0,n=0;
+          for(var i=0;i<d.length;i+=4){
+            var lum=(d[i]+d[i+1]+d[i+2])/3; sum+=lum; if(lum>40)bright++; n++;
+          }
+          var mean=n?sum/n:0, brightRatio=n?bright/n:0;
+          fin({fail:false,black:(mean<10&&brightRatio<0.001),mean:Math.round(mean*10)/10,
+               brightRatio:brightRatio,w:w,h:h});
+        }catch(e){ fin({fail:true,black:true,mean:0}); }
+      };
+      img.onerror=function(){ fin({fail:true,black:true,mean:0}); };
+      img.src=url;
+    }catch(e){ fin({fail:true,black:true,mean:0}); }
+  });
+}
+
+/* Image 解码路径生成 480 缩略图（避开 createImageBitmap resize+close 的黑帧路径） */
+function thumbViaImage150(blob){
+  return new Promise(function(res){
+    var url=null,done=false;
+    var fin=function(v){ if(done)return; done=true; if(url)try{URL.revokeObjectURL(url);}catch(_){} res(v); };
+    setTimeout(function(){ fin(null); },10000);
+    try{
+      url=URL.createObjectURL(blob);
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+          if(!w||!h){ fin(null); return; }
+          var k=Math.min(1,480/Math.max(w,h));
+          var c=document.createElement('canvas');
+          c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k));
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          c.toBlob(function(b){ fin(b||null); },'image/jpeg',0.72);
+        }catch(e){ fin(null); }
+      };
+      img.onerror=function(){ fin(null); };
+      img.src=url;
+    }catch(e){ fin(null); }
+  });
+}
+
+/* 从原图重新生成缩略图。只写 p.thumb；原图黑/坏、或已被重拍覆盖时放弃，绝不动 blob。 */
+function regen150(pid){
+  if(regenBusy150.has(pid)) return regenBusy150.get(pid);
+  var job=(async function(){
+    var p=(typeof photos!=='undefined')?photos[pid]:null;
+    if(!p||!p.blob||p.pending) return null;
+    var origBlob=p.blob;
+    var srcStats=await stats150(origBlob);
+    if(srcStats.fail||srcStats.black) return null;      /* 原图本身黑/坏：保留原样，不循环 */
+    var t=await thumbViaImage150(origBlob);
+    if(!t) return null;
+    var tStats=await stats150(t);
+    if(tStats.fail||tStats.black) return null;          /* 重生成的还是黑：不落盘，预览回退原图 */
+    if(photos[pid]!==p||p.blob!==origBlob) return null; /* 重拍竞态：已被新图覆盖 */
+    p.thumb=t;
+    p.ts=(p.ts||Date.now())+1;                          /* 缓存失效：列表 pid|ts / 副屏 ts 判变 */
+    try{ await putPhoto(p); }catch(e){}
+    return t;
+  })();
+  regenBusy150.set(pid,job);
+  job.then(function(){ regenBusy150.delete(pid); },function(){ regenBusy150.delete(pid); });
+  return job;
+}
+
+/* 检测一张照片的缩略图：黑/失败/缺失 → 重生成。返回是否已自愈（thumb 已换新）。 */
+async function check150(pid){
+  var p=(typeof photos!=='undefined')?photos[pid]:null;
+  if(!p||!p.blob||p.pending) return false;
+  var key=pid+'|'+(p.ts||0)+'|'+(p.thumb?p.thumb.size:0)+'|'+(p.blob?p.blob.size:0);
+  if(checked150.has(key)) return false;
+  checked150.add(key);
+  if(!p.thumb){ return !!(await regen150(pid)); }
+  var st=await stats150(p.thumb);
+  if(st.fail||st.black){ return !!(await regen150(pid)); }
+  return false;
+}
+
+/* 显示中的 <img> 本身是否黑帧（blob URL 同源，canvas 不污染） */
+function imgBlack150(img){
+  try{
+    if(!img.naturalWidth) return false;
+    var c=document.createElement('canvas'); c.width=32; c.height=32;
+    var ctx=c.getContext('2d'); ctx.drawImage(img,0,0,32,32);
+    var d=ctx.getImageData(0,0,32,32).data,sum=0,bright=0,n=0;
+    for(var i=0;i<d.length;i+=4){ var lum=(d[i]+d[i+1]+d[i+2])/3; sum+=lum; if(lum>40)bright++; n++; }
+    return n>0&&(sum/n)<10&&(bright/n)<0.001;
+  }catch(e){ return false; }
+}
+
+/* 给预览 <img> 挂自愈：加载失败回退原图；加载后检测黑缩略图并换新图。
+   换图用新 objectURL 并在加载后回收旧的（不进 liveUrls 池，避免被 revokeLive 误杀）。 */
+function armImg150(img,pid){
+  if(!img||!pid||img.dataset.arm150) return;
+  img.dataset.arm150='1'; img.dataset.pid150=pid;
+  img.addEventListener('error',async function(){
+    var p=photos[pid]; if(!p||!p.blob) return;
+    if(!img.dataset.fb150){ img.dataset.fb150='1'; img.src=URL.createObjectURL(p.blob); }
+    var t=await regen150(pid);
+    if(t&&img.isConnected) swapSrc150(img,t);
+  });
+  img.addEventListener('load',async function(){
+    if(img.dataset.fb150) return;
+    /* 显示图本身黑（如列表192小图黑但p.thumb正常）：直接换原缩略图/原图并重生成 */
+    if(imgBlack150(img)){
+      var p0=photos[pid];
+      if(p0&&(p0.thumb||p0.blob)){
+        var st0=await stats150(p0.thumb||p0.blob);
+        if(!st0.black&&!st0.fail){
+          if(img.isConnected) swapSrc150(img,p0.thumb||p0.blob);
+          regen150(pid); return;
+        }
+      }
+    }
+    var healed=await check150(pid);
+    var p=photos[pid];
+    if(healed&&p&&p.thumb&&img.isConnected) swapSrc150(img,p.thumb);
+  });
+  /* 图可能在挂监听前已加载完（缓存命中）：主动检测一次 */
+  if(img.complete&&img.naturalWidth>0){
+    check150(pid).then(function(healed){
+      var p=photos[pid];
+      if(healed&&p&&p.thumb&&img.isConnected) swapSrc150(img,p.thumb);
+    });
+  }
+}
+function swapSrc150(img,blob){
+  var old=img.src, nu=URL.createObjectURL(blob);
+  img.onload=function(){ img.onload=null; if(old&&old.indexOf('blob:')===0){ try{URL.revokeObjectURL(old);}catch(_){} } };
+  img.src=nu;
+}
+
+/* ---- 画廊：background 格子换成 <img> + 自愈；pending 照片保存完成后自动刷新 ---- */
+function galleryPids150(){
+  var s=(typeof getCurSet==='function')?getCurSet():null, out=[];
+  if(!s) return out;
+  ANGLES.forEach(function(a){ var id=s.id+'#ov_'+a.k; if(photos[id]) out.push(id); });
+  (s.items||[]).forEach(function(it){ ANGLES.forEach(function(a){
+    var id=it.id+'#'+a.k; if(photos[id]) out.push(id); }); });
+  return out;
+}
+function postGallery150(){
+  var pids=galleryPids150();
+  var cells=document.querySelectorAll('#galGrid .gal-cell');
+  cells.forEach(function(cell,i){
+    var pid=pids[i]; if(!pid) return;
+    var p=photos[pid]; if(!p) return;
+    var div=cell.querySelector('.gal-img');
+    if(div&&div.tagName!=='IMG'){
+      var img=document.createElement('img');
+      img.className='gal-img gal-img150'; img.alt='';
+      img.style.cssText='display:block;object-fit:cover;background:#e5e7eb;';
+      img.src=(typeof urlOf==='function')?urlOf(p.thumb||p.blob):URL.createObjectURL(p.thumb||p.blob);
+      div.replaceWith(img);
+      armImg150(img,pid);
+    }else if(div){ armImg150(div,pid); }
+  });
+  /* 画廊里还有后台保存中的照片：等队列排空后自动重渲染换成图（上限约60秒） */
+  var anyPending=pids.some(function(pid){ return photos[pid]&&photos[pid].pending; });
+  if(anyPending&&galWatch150<40){
+    galWatch150++;
+    setTimeout(function(){
+      if(typeof cur!=='undefined'&&cur.view==='gallery') renderGallery();
+    },1500);
+  }else galWatch150=0;
+}
+
+/* ---- 拍摄页槽位图自愈（顺序：整体 a1/a2 → 各单品 a1/a2，只数已拍槽位） ---- */
+function postShoot150(){
+  var s=(typeof getCurSet==='function')?getCurSet():null; if(!s) return;
+  var pids=[];
+  ANGLES.forEach(function(a){ var id=s.id+'#ov_'+a.k; if(photos[id]) pids.push(id); });
+  (s.items||[]).forEach(function(it){ ANGLES.forEach(function(a){
+    var id=it.id+'#'+a.k; if(photos[id]) pids.push(id); }); });
+  var imgs=document.querySelectorAll('.aslot-ph img');
+  imgs.forEach(function(img,i){ if(pids[i]) armImg150(img,pids[i]); });
+}
+
+/* ---- 渲染守卫 + 后处理：不在该页不渲染，防 afterIdle 的 renderShoot
+        revokeLive() 误杀画廊/灯箱正在用的 objectURL ---- */
+if(typeof renderShoot==='function'){
+  var _renderShoot150=renderShoot;
+  renderShoot=function(){
+    if(typeof cur!=='undefined'&&cur.view&&cur.view!=='shoot') return;
+    var r=_renderShoot150.apply(this,arguments);
+    try{ postShoot150(); }catch(e){}
+    return r;
+  };
+}
+if(typeof renderGallery==='function'){
+  var _renderGallery150=renderGallery;
+  renderGallery=async function(){
+    if(typeof cur!=='undefined'&&cur.view&&cur.view!=='gallery') return;
+    var r=await _renderGallery150.apply(this,arguments);
+    try{ postGallery150(); }catch(e){}
+    return r;
+  };
+}
+
+/* ---- 列表懒加载图自愈（V127 缓存里的黑小图同样能换掉） ---- */
+if(typeof window.observeListThumbs127==='function'){
+  var _observe150=window.observeListThumbs127;
+  window.observeListThumbs127=function(box){
+    var r=_observe150.apply(this,arguments);
+    try{
+      box.querySelectorAll('img.lazy-thumb').forEach(function(img){
+        var pid=img.getAttribute('data-pid'); if(!pid) return;
+        armImg150(img,pid);
+        img.addEventListener('error',function(){
+          /* V127 的 onerror 会 remove 掉 img；稍后若已被移除，用重生成图补回 */
+          var parent=img.parentNode;
+          setTimeout(async function(){
+            if(img.isConnected||!parent||!parent.isConnected) return;
+            var p=photos[pid]; if(!p) return;
+            var t=(await regen150(pid))||p.thumb||p.blob;
+            if(!t) return;
+            var ni=document.createElement('img');
+            ni.className='lazy-thumb'; ni.alt=''; ni.setAttribute('data-pid',pid);
+            ni.src=URL.createObjectURL(t);
+            parent.appendChild(ni); armImg150(ni,pid);
+          },50);
+        });
+      });
+    }catch(e){}
+    return r;
+  };
+}
+
+/* ---- makeThumb 黑帧校验：黑缩略图不落盘 ---- */
+if(typeof makeThumb==='function'){
+  var _makeThumb150=makeThumb;
+  makeThumb=async function(blob){
+    var t=null;
+    try{ t=await _makeThumb150(blob); }catch(e){}
+    if(t){
+      var st=await stats150(t);
+      if(!st.fail&&!st.black) return t;
+    }
+    /* 原路径黑/失败：Image 路径重生成 */
+    var t2=await thumbViaImage150(blob);
+    if(t2){
+      var st2=await stats150(t2);
+      if(!st2.fail&&!st2.black) return t2;
+    }
+    /* 仍黑：原图不黑就返回 null（预览回退原图），原图本身黑才保留黑缩略图 */
+    var src=await stats150(blob);
+    if(src.black&&!src.fail) return t2||t||null;
+    return null;
+  };
+}
+
+/* ---- 后台保存完成：缓存失效 + 刷新当前预览 ---- */
+function pollSave150(){
+  if(poll150) return;
+  poll150=setInterval(async function(){
+    var q=(window.__save148&&window.__save148.queue)?window.__save148.queue():0;
+    if(q>0) return;
+    clearInterval(poll150); poll150=null;
+    var changed=false;
+    for(var entry of Array.from(tracked150.entries())){
+      var pid=entry[0], rec=entry[1];
+      tracked150.delete(pid);
+      if(photos[pid]===rec&&!rec.pending){
+        rec.ts=(rec.ts||Date.now())+1;      /* 成图覆盖后失效 pid|ts 缓存 */
+        try{ await putPhoto(rec); }catch(e){}
+        changed=true;
+      }
+    }
+    if(changed&&typeof cur!=='undefined'&&
+       ['gallery','shoot','home','sets'].indexOf(cur.view)>=0&&
+       typeof refreshCur==='function'){
+      try{ refreshCur(); }catch(e){}
+    }
+  },600);
+}
+if(typeof window.enqueueSave148==='function'){
+  var _enqueue150=window.enqueueSave148;
+  window.enqueueSave148=function(blob,kind,id,angle){
+    var r=_enqueue150.apply(this,arguments);
+    try{
+      var pid=anglePid(kind,id,angle||'a1');
+      if(photos[pid]){ tracked150.set(pid,photos[pid]); pollSave150(); }
+    }catch(e){}
+    return r;
+  };
+}
+
+/* ---- 测试/调试钩子 ---- */
+window.__thumb150={
+  stats:stats150, regen:regen150, check:check150,
+  /* 模拟黑缩略图：临时把 thumb 换成纯黑 JPEG，重渲染画廊后等自愈。
+     blob 全程不动；自愈失败自动恢复备份 thumb。 */
+  testBlack:async function(pid){
+    pid=pid||galleryPids150()[0];
+    var p=pid?photos[pid]:null;
+    if(!p||!p.blob) return {ok:false,error:'no photo: '+pid};
+    var origBlob=p.blob, backupThumb=p.thumb||null;
+    var c=document.createElement('canvas'); c.width=480; c.height=360;
+    var x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,480,360);
+    var black=await new Promise(function(r){ c.toBlob(r,'image/jpeg',0.72); });
+    p.thumb=black; p.ts=(p.ts||Date.now())+1;
+    checked150.clear();
+    if(typeof cur!=='undefined'&&cur.view==='gallery') await renderGallery();
+    else await check150(pid);
+    for(var i=0;i<20;i++){ await sleep150(300);
+      if(p.thumb&&p.thumb!==black) break; }
+    var healed=!!(p.thumb&&p.thumb!==black);
+    var st=p.thumb?await stats150(p.thumb):null;
+    if(!healed) p.thumb=backupThumb;        /* 恢复备份，测试不留坏数据 */
+    try{ await putPhoto(p); }catch(e){}
+    return {ok:true,pid:pid,healed:healed,blobUntouched:(p.blob===origBlob),
+            thumbSizeAfter:p.thumb?p.thumb.size:0,statsAfter:st};
+  }
+};
+})();
+</script>
+<script>/* ===== V150: 内存削峰（重活串行闸 + 条带归一化 + objectURL 回收 + 队列背压 + 普查/模拟） =====
+   不删不改任何照片数据；归一化失败一律返回原 blob。排在 V150 缩略图补丁之后插入。 */
+(function(){
+'use strict';
+function sleep150(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function queueLen150(){ try{ return (window.__save148&&window.__save148.queue)?window.__save148.queue():0; }catch(e){ return 0; } }
+
+/* ---------- A. 重活串行闸：任意时刻最多一份全图处理 ---------- */
+var heavyChain150=Promise.resolve(), heavyBusy150=0, heavyMax150=0;
+function heavy150(fn){
+  var run=heavyChain150.then(function(){
+    heavyBusy150++; if(heavyBusy150>heavyMax150)heavyMax150=heavyBusy150;
+    return Promise.resolve().then(fn).then(
+      function(v){ heavyBusy150--; return v; },
+      function(e){ heavyBusy150--; throw e; });
+  });
+  heavyChain150=run.then(function(){},function(){});
+  return run;
+}
+
+/* ---------- B. 条带归一化：ImageData 50MB -> 约3MB，canvas 复用+主动释放 ---------- */
+var normCanvas150=null;
+function releaseCanvas150(c){ try{ c.width=0; c.height=0; }catch(e){} }
+async function decodeSmall150(blob){
+  var bmp=await createImageBitmap(blob,{resizeWidth:512,resizeQuality:'low'});
+  var c=document.createElement('canvas'); c.width=bmp.width; c.height=bmp.height;
+  var ctx=c.getContext('2d'); ctx.drawImage(bmp,0,0); if(bmp.close)bmp.close();
+  var d=ctx.getImageData(0,0,c.width,c.height);
+  releaseCanvas150(c);
+  return d;
+}
+async function normalizeStrip150(blob,opts){
+  opts=opts||{};
+  if(!blob) return {blob:blob||null,applied:false,reason:'no-blob'};
+  var eff=(typeof effectiveWhiteNorm139==='function')?effectiveWhiteNorm139()
+        :!!(typeof settings!=='undefined'&&settings&&settings.whiteNorm);
+  if(!eff&&!opts.force) return {blob:blob,applied:false,reason:'off'};
+  if(typeof bgSample149!=='function'||typeof applyGains149!=='function')
+    return {blob:blob,applied:false,reason:'no-helpers'};
+  /* 1) 512 小图决策：不值得校正零全图成本（与 quickSkipNorm148 同口径） */
+  var bg,dec;
+  try{
+    var sd=await decodeSmall150(blob);
+    bg=bgSample149(sd.data,sd.width,sd.height);
+    dec=(typeof whiteNormDecision139==='function')
+      ? whiteNormDecision139(bg.r,bg.g,bg.b)
+      : whiteNormDecision136(bg.r,bg.g,bg.b);
+  }catch(e){ return {blob:blob,applied:false,reason:'sample-fail'}; }
+  if(!dec.apply) return {blob:blob,applied:false,reason:dec.reason,bg:bg,gains:dec.gains};
+  /* 2) 全图解码 -> 复用 canvas，强制栅格化后立刻 close bitmap */
+  var quality=(typeof settings!=='undefined'&&settings&&settings.quality>0&&settings.quality<=1)
+    ? settings.quality : 0.95;
+  var canvas=normCanvas150||(normCanvas150=document.createElement('canvas'));
+  try{
+    var bmp=null,img=null,url=null,w=0,h=0;
+    if(typeof createImageBitmap==='function'){
+      try{ bmp=await createImageBitmap(blob,{imageOrientation:'from-image'}); }
+      catch(e1){ try{ bmp=await createImageBitmap(blob); }catch(e2){ bmp=null; } }
+    }
+    if(bmp){ w=bmp.width; h=bmp.height; }
+    else{
+      img=new Image(); url=URL.createObjectURL(blob);
+      await new Promise(function(res,rej){
+        img.onload=res; img.onerror=function(){ rej(new Error('decode')); };
+        img.src=url;
+      });
+      w=img.naturalWidth||img.width; h=img.naturalHeight||img.height;
+    }
+    if(!w||!h) throw new Error('empty');
+    canvas.width=w; canvas.height=h;
+    var ctx=canvas.getContext('2d');
+    ctx.drawImage(bmp||img,0,0,w,h);
+    try{ ctx.getImageData(0,0,Math.min(w,8),1); }catch(e){} /* 强制栅格化再释放源，防黑帧 */
+    if(bmp&&bmp.close)bmp.close();
+    if(img){ try{ img.removeAttribute('src'); }catch(e){} }
+    if(url)URL.revokeObjectURL(url);
+    /* 3) 条带增益：192 行一片，数学与整图 applyGains149 完全一致 */
+    var STRIP=192;
+    for(var y=0;y<h;y+=STRIP){
+      var hh=Math.min(STRIP,h-y);
+      var id=ctx.getImageData(0,y,w,hh);
+      applyGains149(id.data,dec.gains,bg);
+      ctx.putImageData(id,0,y);
+      id=null;
+    }
+    var out=await new Promise(function(res){ canvas.toBlob(res,'image/jpeg',quality); });
+    releaseCanvas150(canvas);
+    if(!out) return {blob:blob,applied:false,reason:'encode-fail',bg:bg,gains:dec.gains};
+    return {blob:out,applied:true,reason:'ok',bg:bg,gains:dec.gains};
+  }catch(e){
+    releaseCanvas150(canvas);
+    return {blob:blob,applied:false,reason:'error:'+((e&&e.message)||e)};
+  }
+}
+if(typeof normalizeWhite136==='function'){
+  normalizeWhite136=function(blob,opts){
+    return heavy150(function(){ return normalizeStrip150(blob,opts); });
+  };
+  try{ window.normalizeWhite136=normalizeWhite136; }catch(e){}
+}
+/* compress / makeThumb 过闸（compress 原样直出时闸内零成本；makeThumb 包住 B 的校验版） */
+if(typeof compress==='function'){
+  var _compress150=compress;
+  compress=function(){ var a=arguments,self=this;
+    return heavy150(function(){ return _compress150.apply(self,a); }); };
+}
+if(typeof makeThumb==='function'){
+  var _makeThumb150=makeThumb;
+  makeThumb=function(){ var a=arguments,self=this;
+    return heavy150(function(){ return _makeThumb150.apply(self,a); }); };
+}
+
+/* ---------- C. 防抖评分：绝不回退全图解码 ---------- */
+if(typeof sharpnessScore==='function'){
+  sharpnessScore=async function(blob){
+    try{
+      if(typeof createImageBitmap!=='function') return 0;
+      var W=128,bmp=null;
+      try{ bmp=await createImageBitmap(blob,{resizeWidth:W,resizeQuality:'low'}); }
+      catch(e){ return 0; } /* 原版此处回退全图解码 50MB，评分不值得冒这个险 */
+      var H=Math.max(1,Math.round(W*bmp.height/bmp.width));
+      var c=document.createElement('canvas'); c.width=W; c.height=H;
+      var cx=c.getContext('2d'); cx.drawImage(bmp,0,0,W,H); if(bmp.close)bmp.close();
+      var img=cx.getImageData(0,0,W,H),d=img.data;
+      releaseCanvas150(c);
+      for(var i=0;i<d.length;i+=4){
+        var g=(d[i]*299+d[i+1]*587+d[i+2]*114+500)/1000;
+        d[i]=d[i+1]=d[i+2]=g;
+      }
+      var sum=0,cnt=0,arr=new Float32Array((W-2)*(H-2)),k=0;
+      for(var y=1;y<H-1;y+=2)for(var x=1;x<W-1;x+=2){
+        var idx=(y*W+x)*4,p=d[idx];
+        var l=Math.abs(4*p-d[((y-1)*W+x)*4]-d[((y+1)*W+x)*4]-d[(y*W+x-1)*4]-d[(y*W+x+1)*4]);
+        arr[k++]=l; sum+=l; cnt++;
+      }
+      var mean=sum/cnt,v=0;
+      for(var j=0;j<cnt;j++){ var dd=arr[j]-mean; v+=dd*dd; }
+      return v/cnt;
+    }catch(e){ return 0; }
+  };
+}
+
+/* ---------- D. objectURL 回收：只回收 DOM 已无引用的，绝不误杀当前页 ---------- */
+var trimTimer150=null;
+function trimLiveUrls150(){
+  try{
+    if(typeof liveUrls==='undefined'||!liveUrls||liveUrls.length<=90) return 0;
+    var inUse={};
+    document.querySelectorAll('img').forEach(function(im){
+      if(im.src&&im.src.indexOf('blob:')===0) inUse[im.src]=1;
+    });
+    document.querySelectorAll('[style*="blob:"]').forEach(function(el){
+      var m=(el.getAttribute('style')||'').match(/blob:[^)"']+/g);
+      if(m)m.forEach(function(u){ inUse[u]=1; });
+    });
+    var kept=[],revoked=0;
+    liveUrls.forEach(function(u){
+      if(inUse[u]) kept.push(u);
+      else{ try{ URL.revokeObjectURL(u); }catch(e){} revoked++; }
+    });
+    liveUrls=kept;
+    return revoked;
+  }catch(e){ return 0; }
+}
+if(typeof urlOf==='function'){
+  var _urlOf150=urlOf;
+  urlOf=function(blob){
+    var u=_urlOf150(blob);
+    if(typeof liveUrls!=='undefined'&&liveUrls&&liveUrls.length>90&&!trimTimer150){
+      trimTimer150=setTimeout(function(){ trimTimer150=null; trimLiveUrls150(); },400);
+    }
+    return u;
+  };
+}
+function releaseImg150(img){
+  if(!img) return;
+  var src=img.src||'';
+  try{ img.removeAttribute('src'); }catch(e){}
+  if(src&&src.indexOf('blob:')===0){
+    try{ URL.revokeObjectURL(src); }catch(e){}
+    try{
+      if(typeof liveUrls!=='undefined'&&liveUrls){
+        var i=liveUrls.indexOf(src); if(i>=0)liveUrls.splice(i,1);
+      }
+    }catch(e){}
+  }
+}
+if(typeof closeLightbox==='function'){
+  var _closeLb150=closeLightbox;
+  closeLightbox=function(){
+    var r=_closeLb150.apply(this,arguments);
+    releaseImg150(document.getElementById('lightboxImg')); /* 原图 50MB 解码立即放 */
+    return r;
+  };
+}
+if(typeof openLightbox==='function'){
+  var _openLb150=openLightbox;
+  openLightbox=function(){
+    releaseImg150(document.getElementById('lightboxImg'));
+    return _openLb150.apply(this,arguments);
+  };
+}
+/* 槽位缩略图 onerror 按需取原图（配合可选原地小改①去掉预创建 URL） */
+window.__slotErr150=function(img,pid){
+  try{
+    img.onerror=null;
+    var p=(typeof photos!=='undefined')?photos[pid]:null;
+    if(p&&p.blob) img.src=urlOf(p.blob);
+  }catch(e){}
+};
+
+/* ---------- E. 并发削峰：副屏延后、同步防重入、开相机背压、对齐图回收 ---------- */
+var boardRetry150=null,boardRetries150=0;
+if(typeof pushBoardThumbs==='function'){
+  var _pushBoard150=pushBoardThumbs;
+  pushBoardThumbs=function(){
+    if((queueLen150()>0||heavyBusy150>0)&&boardRetries150<20){
+      if(!boardRetry150){
+        boardRetry150=setTimeout(function(){
+          boardRetry150=null; boardRetries150++;
+          pushBoardThumbs();
+        },1500);
+      }
+      return; /* 保存忙时不抢全图解码，排空后自动补推，不漏图 */
+    }
+    boardRetries150=0;
+    try{ /* boardThumbEvicted 截尾 200，防长会话单调增长 */
+      if(typeof boardThumbEvicted!=='undefined'&&boardThumbEvicted.size>200){
+        var excess=boardThumbEvicted.size-200;
+        for(var k of boardThumbEvicted.keys()){
+          if(excess--<=0)break;
+          boardThumbEvicted.delete(k);
+        }
+      }
+    }catch(e){}
+    return _pushBoard150.apply(this,arguments);
+  };
+}
+function pruneSyncMap150(){
+  try{
+    if(typeof photos==='undefined'||!Object.keys(photos).length) return 0;
+    var raw=localStorage.getItem('sp_syncMap'); if(!raw) return 0;
+    var map=JSON.parse(raw),removed=0;
+    Object.keys(map).forEach(function(id){
+      if(!photos[id]){ delete map[id]; removed++; }
+    });
+    if(removed) localStorage.setItem('sp_syncMap',JSON.stringify(map));
+    return removed;
+  }catch(e){ return 0; }
+}
+var syncRun150=null;
+if(typeof syncToFolder==='function'){
+  var _sync150=syncToFolder;
+  syncToFolder=function(){
+    if(syncRun150) return syncRun150; /* 并发同步合并为一份，base64 不成倍 */
+    var a=arguments,self=this;
+    syncRun150=(async function(){
+      var waited=0;
+      while((queueLen150()>0||heavyBusy150>0)&&waited<30000){
+        await sleep150(500); waited+=500; /* 等归一化排空再同步，不叠峰 */
+      }
+      try{ return await _sync150.apply(self,a); }
+      finally{ syncRun150=null; pruneSyncMap150(); }
+    })();
+    return syncRun150;
+  };
+}
+var lastGhostUrl150='';
+function trackGhost150(){
+  try{
+    var g=document.getElementById('v103Ghost'); if(!g) return;
+    var src=g.src||'';
+    if(lastGhostUrl150&&lastGhostUrl150!==src){
+      try{ URL.revokeObjectURL(lastGhostUrl150); }catch(e){}
+    }
+    lastGhostUrl150=(src&&src.indexOf('blob:')===0)?src:'';
+  }catch(e){}
+}
+if(typeof openCapture==='function'){
+  var _openCap150=openCapture;
+  openCapture=async function(){
+    if(queueLen150()>=6){
+      try{ toast('后台保存积压 '+queueLen150()+' 张，稍等一下更稳…'); }catch(e){}
+      var waited=0;
+      while(queueLen150()>=3&&waited<8000){ await sleep150(300); waited+=300; }
+    }
+    var r=_openCap150.apply(this,arguments);
+    trackGhost150(); /* V103 包装同步建好对齐图，此处回收上一个面 */
+    return r;
+  };
+}
+if(typeof closeCapture==='function'){
+  var _closeCap150=closeCapture;
+  closeCapture=function(){
+    var r=_closeCap150.apply(this,arguments);
+    var g=document.getElementById('v103Ghost');
+    if(g){ releaseImg150(g); g.dataset.pid=''; lastGhostUrl150=''; }
+    return r;
+  };
+}
+/* 重拍抽屉关闭后清原图（取消/确认都清，下次打开重建） */
+document.addEventListener('click',function(e){
+  var id=e.target&&e.target.id;
+  if(id==='v103SheetCancel'||id==='v103SheetGo'){
+    setTimeout(function(){
+      releaseImg150(document.getElementById('v103SheetImg'));
+    },0);
+  }
+},true);
+
+/* ---------- F. 列表小图防毒：thumb 缺失先补 480，绝不让原图进 160 缓存 ---------- */
+if(typeof window.observeListThumbs127==='function'){
+  var _observe150=window.observeListThumbs127;
+  window.observeListThumbs127=function(box){
+    var self=this;
+    try{
+      var missing=[];
+      if(box&&typeof photos!=='undefined'){
+        box.querySelectorAll('img.lazy-thumb').forEach(function(img){
+          var pid=img.getAttribute('data-pid');
+          var p=pid?photos[pid]:null;
+          if(p&&!p.thumb&&p.blob&&missing.length<6) missing.push(pid);
+        });
+      }
+      if(!missing.length) return _observe150.call(self,box);
+      (async function(){
+        for(var i=0;i<missing.length;i++){
+          var pid=missing[i],p=photos[pid];
+          if(!p||p.thumb||!p.blob) continue;
+          try{
+            var t=await makeThumb(p.blob); /* 过串行闸+B 黑帧校验 */
+            if(t&&photos[pid]===p&&!p.thumb){
+              p.thumb=t;
+              try{ await putPhoto(p); }catch(e){}
+            }
+          }catch(e){}
+        }
+        _observe150.call(self,box);
+      })();
+    }catch(e){ return _observe150.call(self,box); }
+  };
+}
+
+/* ---------- G/H. 面包屑取证 + pending watchdog + 持久存储 ---------- */
+var CRUMB150='sp_mem150_crumb';
+function crumb150(clean){
+  try{
+    var prev={};
+    try{ prev=JSON.parse(localStorage.getItem(CRUMB150)||'{}'); }catch(e){}
+    localStorage.setItem(CRUMB150,JSON.stringify({
+      ts:Date.now(),queue:queueLen150(),
+      photos:(typeof photos!=='undefined')?Object.keys(photos).length:0,
+      view:(typeof cur!=='undefined'&&cur)?cur.view:'',
+      clean:!!clean,errs:prev.errs||[]
+    }).slice(0,1000));
+  }catch(e){}
+}
+window.addEventListener('error',function(e){
+  try{
+    var prev=JSON.parse(localStorage.getItem(CRUMB150)||'{}');
+    prev.errs=(prev.errs||[]).concat(
+      [String((e&&e.message)||'err').slice(0,120)]).slice(-3);
+    localStorage.setItem(CRUMB150,JSON.stringify(prev).slice(0,1000));
+  }catch(_){}
+});
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden) crumb150(false);
+});
+window.addEventListener('pagehide',function(){ crumb150(true); });
+if(typeof window.enqueueSave148==='function'){
+  var _enqueue150=window.enqueueSave148;
+  window.enqueueSave148=function(){
+    var r=_enqueue150.apply(this,arguments);
+    crumb150(false);
+    return r;
+  };
+}
+setTimeout(function(){
+  try{
+    var prev=JSON.parse(localStorage.getItem(CRUMB150)||'{}');
+    if(prev&&prev.queue>0&&!prev.clean){
+      console.warn('[mem150] 上次退出时队列还有 '+prev.queue+' 张未处理完'+
+        (prev.errs&&prev.errs.length?('，JS报错:'+prev.errs.join(' | ')):'，无JS报错(疑进程被杀)'));
+      try{ toast('上次退出时还有 '+prev.queue+' 张在后台保存，已自动续处理',4200); }catch(e){}
+    }
+  }catch(e){}
+  crumb150(false);
+  pruneSyncMap150();
+  try{
+    if(navigator.storage&&navigator.storage.persist)
+      navigator.storage.persist().catch(function(){});
+  }catch(e){}
+},8000);
+[10000,25000].forEach(function(ms){
+  setTimeout(function(){
+    try{
+      var pend=0;
+      if(typeof photos!=='undefined')
+        Object.keys(photos).forEach(function(k){ if(photos[k]&&photos[k].pending)pend++; });
+      if(pend>0)
+        console.warn('[mem150] pending '+pend+' 张，保存队列 '+queueLen150()+
+          '（队列为0且pending不降=启动续处理扑空，见可选原地小改③）');
+      if(queueLen150()===0) crumb150(false);
+    }catch(e){}
+  },ms);
+});
+
+/* ---------- I. 普查 + 连拍模拟（手动调用，不自动跑） ---------- */
+async function census150(){
+  var n=0,blobMB=0,thumbMB=0,pend=0;
+  if(typeof photos!=='undefined'){
+    Object.keys(photos).forEach(function(k){
+      var p=photos[k]; if(!p)return; n++;
+      if(p.blob)blobMB+=p.blob.size/1048576;
+      if(p.thumb)thumbMB+=p.thumb.size/1048576;
+      if(p.pending)pend++;
+    });
+  }
+  var ls={},lsTotal=0;
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var key=localStorage.key(i);
+      var bytes=(key.length+(localStorage.getItem(key)||'').length)*2;
+      ls[key]=Math.round(bytes/102.4)/10; lsTotal+=bytes;
+    }
+  }catch(e){}
+  var est=null;
+  try{
+    if(navigator.storage&&navigator.storage.estimate){
+      var q=await navigator.storage.estimate();
+      est={usageMB:Math.round((q.usage||0)/104857.6)/10,
+           quotaMB:Math.round((q.quota||0)/104857.6)/10,
+           pct:q.quota?Math.round((q.usage||0)/q.quota*1000)/10:null};
+      if(est.pct!=null&&est.pct>80)
+        console.warn('[mem150] 存储已用 '+est.pct+'%，建议导出归档后清理');
+    }
+  }catch(e){}
+  var heap=(performance&&performance.memory)
+    ? Math.round(performance.memory.usedJSHeapSize/104857.6)/10 : null;
+  var out={photos:n,blobMB:Math.round(blobMB*10)/10,
+    thumbMB:Math.round(thumbMB*10)/10,pending:pend,
+    queue:queueLen150(),heavyBusy:heavyBusy150,heavyMax:heavyMax150,
+    liveUrls:(typeof liveUrls!=='undefined'&&liveUrls)?liveUrls.length:null,
+    heapMB:heap,localStorageKB:Math.round(lsTotal/102.4)/10,
+    localStorageByKeyKB:ls,idbEstimate:est};
+  console.log('[mem150] census',out);
+  return out;
+}
+async function simulate150(n,masterBlob){
+  n=n||30;
+  var master=masterBlob||null;
+  if(!master){
+    var c=document.createElement('canvas'); c.width=4096; c.height=3072;
+    var x=c.getContext('2d');
+    x.fillStyle='rgb(238,226,208)'; x.fillRect(0,0,4096,3072); /* 暖底触发归一化 */
+    x.fillStyle='rgb(70,74,80)'; x.fillRect(1100,800,1900,1500);
+    x.fillStyle='rgb(150,40,40)';
+    for(var i=0;i<300;i++)x.fillRect((i*137)%4096,(i*251)%3072,60,40);
+    master=await new Promise(function(r){ c.toBlob(r,'image/jpeg',0.92); });
+    releaseCanvas150(c);
+    if(!master) return {error:'合成图生成失败'};
+  }
+  var samples=[];
+  for(var s=1;s<=n;s++){
+    var t0=Date.now();
+    var out=await normalizeWhite136(master);
+    var th=await makeThumb(out.blob);
+    samples.push({i:s,ms:Date.now()-t0,applied:!!out.applied,
+      outKB:out.blob?Math.round(out.blob.size/1024):0,
+      thumbKB:th?Math.round(th.size/1024):0,
+      heapMB:(performance&&performance.memory)
+        ? Math.round(performance.memory.usedJSHeapSize/104857.6)/10 : null,
+      liveUrls:(typeof liveUrls!=='undefined'&&liveUrls)?liveUrls.length:null,
+      queue:queueLen150()});
+    out=null; th=null; /* 不保留产出，测的是处理本身是否泄漏 */
+  }
+  var warm=samples[Math.min(4,samples.length-1)],last=samples[samples.length-1];
+  var slope=(warm.heapMB!=null&&last.heapMB!=null&&last.i>warm.i)
+    ? Math.round((last.heapMB-warm.heapMB)/(last.i-warm.i)*10*10)/10 : null;
+  var verdict=(slope==null)
+    ? (warm.heapMB==null
+        ? '无 performance.memory，看 liveUrls/queue 是否回落、ms 是否逐张变长'
+        : '样本太少算不了斜率，simulate(30) 再判')
+    : (slope<5?'合格：预热后每10张堆增长 '+slope+'MB (<5MB)'
+               :'不合格：预热后每10张堆增长 '+slope+'MB，仍有泄漏');
+  var res={n:n,masterKB:Math.round(master.size/1024),samples:samples,
+    heapWarmMB:warm.heapMB,heapEndMB:last.heapMB,
+    heapSlopeMBper10:slope,liveUrlsEnd:last.liveUrls,verdict:verdict};
+  console.log('[mem150] simulate',res);
+  return res;
+}
+window.__mem150={census:census150,simulate:simulate150,trim:trimLiveUrls150,
+  heavy:function(){ return {busy:heavyBusy150,max:heavyMax150}; },
+  pruneSyncMap:pruneSyncMap150};
 })();
 </script>
 </body>
