@@ -2,10 +2,10 @@
   "versionCode": 36,
   "versionName": "3.15-pro",
   "minVersionCode": 36,
-  "webBuild": "20261223-146",
+  "webBuild": "20261223-147",
   "minNativeVersionCode": 36,
-  "webTag": "v146",
-  "releaseTag": "v146",
+  "webTag": "v147",
+  "releaseTag": "v147",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v142/shootflow-pro-v142.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v142/shootflow-pro-v142.apk",
   "apkUrls": [
@@ -20,14 +20,14 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v142.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v146/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v146/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v146/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v146/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v146/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v146/index.html",
-    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v146/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v147/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v147/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v147/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v147/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v147/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v147/index.html",
+    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v147/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V146 纯界面版：修拍表拍照无反应——识别全程全局进度提示（第几遍/已匹配数/已用秒数）、引擎与单遍超时明确报错可重试、图片降尺寸防卡死。打开自动刷新，不用安装（需已装V142原生版）。"
+  "notes": "V147 纯界面版：拍表识别准确率提升——只裁第一列料号分三段多遍识别、SAP号不混入、假号过滤，样本表47个料号全识别；拍摄页下滑不再误跳下一个产品，切套装点上一套/下一套按钮。打开自动刷新，不用安装（需已装V142原生版）。"
 }
