@@ -2,10 +2,10 @@
   "versionCode": 37,
   "versionName": "3.16-pro",
   "minVersionCode": 37,
-  "webBuild": "20261223-156",
+  "webBuild": "20261224-157",
   "minNativeVersionCode": 37,
-  "webTag": "v156",
-  "releaseTag": "v156",
+  "webTag": "v157",
+  "releaseTag": "v157",
   "apkUrl": "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v156/shootflow-pro-v156.apk",
   "apkUrlAlt": "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v156/shootflow-pro-v156.apk",
   "apkUrls": [
@@ -20,14 +20,14 @@
     "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/main/shootflow-pro-v156.apk"
   ],
   "webUrls": [
-    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v156/index.html",
-    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v156/index.html",
-    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v156/index.html",
-    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v155/index.html",
-    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v155/index.html",
-    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v155/index.html",
-    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v155/index.html",
+    "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v157/index.html",
+    "https://fastly.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v157/index.html",
+    "https://gcore.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@v157/index.html",
+    "https://cdn.statically.io/gh/ImagineSpaceLab/shootflow-update/v157/index.html",
+    "https://raw.githack.com/ImagineSpaceLab/shootflow-update/v157/index.html",
+    "https://raw.githubusercontent.com/ImagineSpaceLab/shootflow-update/v157/index.html",
+    "https://github.com/ImagineSpaceLab/shootflow-update/raw/v157/index.html",
     "https://cdn.jsdelivr.net/gh/ImagineSpaceLab/shootflow-update@main/index.html"
   ],
-  "notes": "V156 原生版副屏实时取景+预览即时化：副屏直接看主手机摄像头实时画面（640宽约8fps，局域网直连不耗流量），拍完预览确认后点「保存，拍下一面」或重拍；拍完立即推状态和快速小图，预览失败自动重试。需装一次（3.16-pro），数据保留。"
+  "notes": "V157 纯界面：修界面左下角乱码（副屏页字符串未转义）、实时取景帧泵自适应降载、打包时避让防闪退；报表取消每日拍摄时间段、拍摄完成只显示日期。打开自动刷新不用安装。"
 }
